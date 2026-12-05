@@ -1,384 +1,296 @@
-# -*- coding: utf-8 -*-
 import os
-import time
-import html
 import json
-import logging
-from datetime import datetime, timezone, timedelta
-from zoneinfo import ZoneInfo
+import time
 import requests
-from requests.adapters import HTTPAdapter
+from datetime import datetime, timezone, timedelta
 
-TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "").strip()
-CHAT_ID = os.environ.get("CHAT_ID", "").strip()
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+# ==========================================
+# إعدادات المفاتيح والخطة المالية
+# ==========================================
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
+CHAT_ID = os.getenv("CHAT_ID")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-SOL_STATE_FILE = os.path.join(BASE_DIR, "solana_radar_state.json")
+PORTFOLIO_TOTAL = 100
+ENTRY_AMOUNT = 20
+HISTORY_FILE = "sent_tokens.json"
+COOLDOWN_SECONDS = 7200  # منع التكرار لمدة ساعتين (7200 ثانية)
 
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.1-flash-lite-preview"
-GEMINI_FALLBACK_MODELS = [
-    "gemini-2.5-flash-lite",
-    "gemini-3-flash-preview",
-]
-
-DEXSCREENER_BOOSTS_URL = "https://api.dexscreener.com/token-boosts/top/v1"
-DEXSCREENER_PROFILES_URL = "https://api.dexscreener.com/token-profiles/latest/v1"
-DEXSCREENER_TOKENS_URL = "https://api.dexscreener.com/latest/dex/tokens"
-RUGCHECK_REPORT_URL = "https://api.rugcheck.xyz/v1/tokens"
-
-# معايير الفلترة الصارمة لاصطياد الجواهر الصغيرة بأمان
-SOL_BANKROLL_USD = 100.0
-SINGLE_BET_USD = 20.0
-MIN_LIQUIDITY_USD = 18_000.0     # حد أدنى للسيولة لتجنب التلاعب الفوري
-MAX_MARKET_CAP_USD = 2_500_000.0  # عملات صغيرة قابلة لتحقيق 10x إلى 100x
-MIN_VOL_5M_USD = 4_000.0          # نشاط سيولة حي في آخر 5 دقائق
-MIN_VOL_1H_USD = 25_000.0         # زخم تداول قوي في آخر ساعة
-MIN_BUY_PRESSURE_PCT = 62.0       # نسبة صفقات الشراء مقابل البيع (دخول محافظ ذكية)
-MAX_TOKEN_AGE_HOURS = 72.0        # عملات حديثة الانطلاق (أقل من 3 أيام)
-ALERT_COOLDOWN_SEC = 6 * 3600     # عدم تكرار تنبيه نفس العملة خلال 6 ساعات
-
-# كلمات محظورة أخلاقياً
-BLOCKED_KEYWORDS = (
-    "porn", "nsfw", "xxx", "sexy", "bet", "casino", "gambl", "poker",
-    "weed", "cannabis", "vodka", "beer", "wine", "lend", "borrow"
-)
-
-try:
-    CAIRO_TZ = ZoneInfo("Africa/Cairo")
-except Exception:
-    CAIRO_TZ = timezone(timedelta(hours=2))
-
-logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s")
-log = logging.getLogger("SolanaWhaleRadar")
-
-SESSION = requests.Session()
-SESSION.trust_env = False
-SESSION.mount("https://", HTTPAdapter(pool_connections=30, pool_maxsize=30, max_retries=2))
-SESSION.headers.update({"User-Agent": "SolanaWhaleGemsRadar/1.0"})
-
-
-def load_sol_state():
-    if os.path.exists(SOL_STATE_FILE):
+# ==========================================
+# إدارة ذاكرة العملات المرسلة (Smart Cooldown)
+# ==========================================
+def load_history():
+    if os.path.exists(HISTORY_FILE):
         try:
-            with open(SOL_STATE_FILE, "r", encoding="utf-8") as f:
-                data = json.load(f)
-            if isinstance(data, dict):
-                return data
+            with open(HISTORY_FILE, "r", encoding="utf-8") as f:
+                return json.load(f)
         except Exception:
-            pass
-    return {"alerted_tokens": {}}
+            return {}
+    return {}
 
+def save_history(history):
+    now = time.time()
+    # تنظيف السجل من العملات التي مر عليها أكثر من 24 ساعة
+    cleaned = {k: v for k, v in history.items() if now - v.get("timestamp", 0) < 86400}
+    with open(HISTORY_FILE, "w", encoding="utf-8") as f:
+        json.dump(cleaned, f, indent=2)
 
-def save_sol_state(state):
-    now_ts = int(time.time())
-    cleaned = {
-        k: v for k, v in state.get("alerted_tokens", {}).items()
-        if (now_ts - int(v)) < 48 * 3600
-    }
-    state["alerted_tokens"] = cleaned
+def should_notify(ca, current_price, history):
+    if ca not in history:
+        return True
+    last_entry = history[ca]
+    elapsed = time.time() - last_entry.get("timestamp", 0)
+    last_price = last_entry.get("price", 0)
+    # السماح بالتنبيه مرة أخرى فقط بعد ساعتين أو عند صعود السعر +50%
+    if elapsed >= COOLDOWN_SECONDS:
+        return True
+    if last_price > 0 and current_price >= last_price * 1.50:
+        return True
+    return False
+
+# ==========================================
+# فحص أمان العقد عبر RugCheck
+# ==========================================
+def check_rugcheck(ca):
     try:
-        with open(SOL_STATE_FILE, "w", encoding="utf-8") as f:
-            json.dump(state, f, ensure_ascii=False, indent=2)
-    except Exception as e:
-        log.warning(f"تعذر حفظ حالة رادار سولانا: {e}")
+        url = f"https://api.rugcheck.xyz/v1/tokens/{ca}/report/summary"
+        res = requests.get(url, timeout=10)
+        if res.status_code == 200:
+            data = res.json()
+            score = data.get("score", 9999)
+            risks = data.get("risks", [])
+            high_risks = [r for r in risks if r.get("level") in ["danger", "error"]]
+            if not high_risks and score <= 500:
+                return True, "ممتاز (عقد نظيف وسيولة آمنة)"
+            elif not high_risks and score <= 1500:
+                return True, "جيد (مخاطر تقنية منخفضة)"
+        return False, "غير آمن"
+    except Exception:
+        return False, "تعذر الفحص"
 
+# ==========================================
+# تحليل الذكاء الاصطناعي (Gemini)
+# ==========================================
+def get_ai_analysis(token_data):
+    if not GEMINI_API_KEY:
+        return "فرصة مطابقة لشروط السيولة والزخم الشرائي اللحظي مع أمان عقد مرتفع."
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+        prompt = (
+            f"أنت محلل عملات رقمية خبير على شبكة Solana. اكتب تقييماً احترافياً من سطرين فقط باللغة العربية "
+            f"لعملة {token_data['symbol']} بناءً على البيانات التالية: "
+            f"القيمة السوقية {token_data['mc']:,.0f}$، السيولة {token_data['liq']:,.0f}$، "
+            f"نسبة الشراء في آخر ساعة {token_data['buy_ratio_1h']}%، "
+            f"نسبة الشراء في آخر 5 دقائق {token_data['buy_ratio_5m']}%، "
+            f"تغير السعر آخر 5 دقائق {token_data['change_5m']}%، وآخر ساعة {token_data['change_1h']}%. "
+            f"اذكر نقطة القوة وأي مخاطرة باختصار شديد بدون مقدمات."
+        )
+        payload = {"contents": [{"parts": [{"text": prompt}]}]}
+        res = requests.post(url, json=payload, timeout=15)
+        if res.status_code == 200:
+            text = res.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+            return text.replace("\n", " ")
+    except Exception:
+        pass
+    return "زخم شرائي لحظي قوي وسيولة متوازنة مع اجتياز فحص أمان العقد."
+
+# ==========================================
+# جلب وفلترة فرص Solana من DexScreener
+# ==========================================
+def scan_solana_gems():
+    history = load_history()
+    candidates = []
+    seen_cas = set()
+
+    # جلب أحدث العملات النشطة والمُعززة على Solana
+    endpoints = [
+        "https://api.dexscreener.com/token-boosts/latest/v1",
+        "https://api.dexscreener.com/token-boosts/top/v1"
+    ]
+
+    token_addresses = []
+    for ep in endpoints:
+        try:
+            r = requests.get(ep, timeout=12)
+            if r.status_code == 200:
+                for item in r.json():
+                    if item.get("chainId") == "solana":
+                        ca = item.get("tokenAddress")
+                        if ca and ca not in seen_cas:
+                            seen_cas.add(ca)
+                            token_addresses.append(ca)
+        except Exception:
+            continue
+
+    now_ms = time.time() * 1000
+
+    # فحص بيانات الأزواج لكل عملة
+    for i in range(0, len(token_addresses), 25):
+        batch = ",".join(token_addresses[i:i+25])
+        try:
+            res = requests.get(f"https://api.dexscreener.com/latest/dex/tokens/{batch}", timeout=15)
+            if res.status_code != 200:
+                continue
+            pairs = res.json().get("pairs") or []
+        except Exception:
+            continue
+
+        # اختيار الزوج الأعلى سيولة لكل عملة
+        best_pairs = {}
+        for p in pairs:
+            if p.get("chainId") != "solana":
+                continue
+            ca = p.get("baseToken", {}).get("address")
+            liq = float((p.get("liquidity") or {}).get("usd", 0))
+            if ca and liq > float((best_pairs.get(ca, {}).get("liquidity") or {}).get("usd", 0)):
+                best_pairs[ca] = p
+
+        for ca, pair in best_pairs.items():
+            try:
+                price = float(pair.get("priceUsd") or 0)
+                if price <= 0 or not should_notify(ca, price, history):
+                    continue
+
+                liq = float((pair.get("liquidity") or {}).get("usd", 0))
+                mc = float(pair.get("marketCap") or pair.get("fdv") or 0)
+                created_at = pair.get("pairCreatedAt") or now_ms
+                age_hours = max((now_ms - created_at) / (1000 * 3600), 0.1)
+
+                # 1. فلتر السيولة والقيمة السوقية وعمر العملة
+                if liq < 45000 or mc < 80000 or mc > 2500000:
+                    continue
+                if (liq / mc) < 0.12:  # السيولة لا تقل عن 12% من القيمة السوقية
+                    continue
+                if age_hours > 24:
+                    continue
+
+                # 2. فلتر منع النزيف والقمم الهابطة (Anti-Dump)
+                price_change = pair.get("priceChange") or {}
+                change_5m = float(price_change.get("m5") or 0)
+                change_1h = float(price_change.get("h1") or 0)
+                if change_5m < -3.0 or change_1h < -8.0:
+                    continue
+
+                # 3. فلتر تدفق السيولة وضغط الشراء اللحظي (5 دقائق و 1 ساعة)
+                txns = pair.get("txns") or {}
+                tx_5m = txns.get("m5") or {}
+                tx_1h = txns.get("h1") or {}
+
+                buys_5m = int(tx_5m.get("buys") or 0)
+                sells_5m = int(tx_5m.get("sells") or 0)
+                total_5m = buys_5m + sells_5m
+
+                buys_1h = int(tx_1h.get("buys") or 0)
+                sells_1h = int(tx_1h.get("sells") or 0)
+                total_1h = buys_1h + sells_1h
+
+                vol_5m = float((pair.get("volume") or {}).get("m5") or 0)
+
+                if total_5m < 15 or total_1h < 80 or vol_5m < 5000:
+                    continue
+
+                buy_ratio_5m = round((buys_5m / total_5m) * 100)
+                buy_ratio_1h = round((buys_1h / total_1h) * 100)
+
+                if buy_ratio_5m < 60 or buy_ratio_1h < 62:
+                    continue
+
+                # 4. فحص درع الأمان RugCheck
+                is_safe, safety_text = check_rugcheck(ca)
+                if not is_safe:
+                    continue
+
+                base = pair.get("baseToken") or {}
+                token_info = {
+                    "ca": ca,
+                    "name": base.get("name", "Unknown"),
+                    "symbol": base.get("symbol", "TOKEN"),
+                    "dex": pair.get("dexId", "RAYDIUM").upper(),
+                    "price": price,
+                    "mc": mc,
+                    "liq": liq,
+                    "age": round(age_hours, 1),
+                    "change_5m": change_5m,
+                    "change_1h": change_1h,
+                    "buys_1h": buys_1h,
+                    "sells_1h": sells_1h,
+                    "buy_ratio_1h": buy_ratio_1h,
+                    "buy_ratio_5m": buy_ratio_5m,
+                    "vol_5m": vol_5m,
+                    "safety": safety_text,
+                    "score": (buy_ratio_5m * 1.5) + buy_ratio_1h + (vol_5m / 1000)
+                }
+                candidates.append(token_info)
+
+            except Exception:
+                continue
+
+    # ترتيب الفرص حسب الأقوى زخماً واختيار أفضل 3 فرص كحد أقصى
+    candidates.sort(key=lambda x: x["score"], reverse=True)
+    top_gems = candidates[:3]
+
+    if not top_gems:
+        print("لا توجد فرص جديدة مطابقة للشروط الصارمة في هذه الدورة.")
+        return
+
+    # بناء رسالة تليجرام
+    cairo_tz = timezone(timedelta(hours=2))
+    now_str = datetime.now(cairo_tz).strftime("%d-%m-%Y %H:%M")
+
+    msg_lines = [
+        f"💎 <b>رادار محافظ وعملات Solana المطوّر (V2.0) – ({len(top_gems)}) جواهر عالية العائد</b>",
+        f"💼 <b>خطة محفظة الـ {PORTFOLIO_TOTAL}$:</b> ادخل بـ <b>{ENTRY_AMOUNT}$</b> فقط لكل عملة (5 فرص منفصلة) | التوقيت: <code>{now_str}</code>\n"
+    ]
+
+    for idx, t in enumerate(top_gems, 1):
+        ai_note = get_ai_analysis(t)
+        p_2x = t["price"] * 2
+        p_5x = t["price"] * 5
+        p_10x = t["price"] * 10
+        p_sl = t["price"] * 0.65
+
+        dex_url = f"https://dexscreener.com/solana/{t['ca']}"
+        rug_url = f"https://rugcheck.xyz/tokens/{t['ca']}"
+
+        block = (
+            f"<b>{idx}) 🔥 {t['symbol']} ({t['name']}) | منصة: {t['dex']}</b>\n"
+            f"• <b>عقد العملة (CA – اضغط للنسخ):</b>\n<code>{t['ca']}</code>\n"
+            f"• <b>السعر الحالي:</b> <code>{t['price']:.6f}$</code> (5د: <b>{t['change_5m']:+.1f}%</b> | 1س: <b>{t['change_1h']:+.1f}%</b>)\n"
+            f"• <b>القيمة السوقية (MC):</b> {t['mc']:,.0f}$ | <b>السيولة:</b> {t['liq']:,.0f}$ | <b>العمر:</b> {t['age']} ساعة\n"
+            f"• <b>تدفق المحافظ الذكية:</b> 1س شراء <b>{t['buy_ratio_1h']}%</b> ({t['buys_1h']} شراء / {t['sells_1h']} بيع) | 5د شراء <b>{t['buy_ratio_5m']}%</b> | سيولة 5د: <b>{t['vol_5m']:,.0f}$</b>\n"
+            f"• <b>درع الأمان (RugCheck):</b> 🛡️ {t['safety']}\n"
+            f"• <b>قراءة الرادار:</b> {ai_note}\n"
+            f"🎯 <b>خطة المضاعفات (للدخول بـ {ENTRY_AMOUNT}$):</b>\n"
+            f"  1️⃣ <b>سحب رأس المال (2x):</b> بيع 50% عند <code>{p_2x:.6f}$</code> (تسترد الـ {ENTRY_AMOUNT}$ كاملة وتكمل مجاناً)\n"
+            f"  2️⃣ <b>الهدف المتوسط (5x):</b> بيع 25% عند <code>{p_5x:.6f}$</code>\n"
+            f"  3️⃣ <b>ركوب القمة (10x - 100x 🚀):</b> اترك الـ 25% المتبقية من <code>{p_10x:.6f}$</code> فصاعداً\n"
+            f"  🛑 <b>وقف الخسارة:</b> <code>{p_sl:.6f}$</code> (-35%)\n"
+            f"🔗 <a href='{dex_url}'>الشارت الحي على DexScreener</a> | <a href='{rug_url}'>تقرير RugCheck</a>\n"
+        )
+        msg_lines.append(block)
+
+        # تسجيل العملة في الذاكرة لمنع التكرار لمدة ساعتين
+        history[t["ca"]] = {
+            "symbol": t["symbol"],
+            "price": t["price"],
+            "timestamp": time.time()
+        }
+
+    send_telegram("\n".join(msg_lines))
+    save_history(history)
 
 def send_telegram(text):
     if not TELEGRAM_TOKEN or not CHAT_ID:
-        return False
-    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-    try:
-        r = SESSION.post(
-            url,
-            json={
-                "chat_id": CHAT_ID,
-                "text": text[:4000],
-                "parse_mode": "HTML",
-                "disable_web_page_preview": True,
-            },
-            timeout=15,
-        )
-        return r.ok
-    except Exception as e:
-        log.warning(f"فشل إرسال تليجرام: {e}")
-        return False
-
-
-def format_micro_price(price):
-    if price <= 0:
-        return "0"
-    if price < 0.000001:
-        return f"{price:.10f}"
-    if price < 0.0001:
-        return f"{price:.8f}"
-    if price < 0.01:
-        return f"{price:.6f}"
-    return f"{price:.4f}"
-
-
-def is_ethically_clean(name, symbol):
-    combined = f"{name} {symbol}".lower()
-    return not any(kw in combined for kw in BLOCKED_KEYWORDS)
-
-
-def fetch_candidate_solana_addresses():
-    """جلب أحدث العملات الصاعدة والمدعومة بالسيولة على شبكة Solana من DexScreener."""
-    addresses = []
-    for endpoint in (DEXSCREENER_BOOSTS_URL, DEXSCREENER_PROFILES_URL):
-        try:
-            r = SESSION.get(endpoint, timeout=12)
-            if r.ok:
-                items = r.json()
-                if isinstance(items, list):
-                    for it in items:
-                        if str(it.get("chainId", "")).lower() == "solana":
-                            addr = str(it.get("tokenAddress", "")).strip()
-                            if addr and addr not in addresses:
-                                addresses.append(addr)
-        except Exception as e:
-            log.warning(f"تعذر الجلب من {endpoint}: {e}")
-    return addresses[:60]
-
-
-def fetch_dexscreener_pairs(addresses):
-    """جلب بيانات التداول والسيولة الحية وحركة المحافظ لمجموعات من 30 عملة."""
-    pairs_found = []
-    for i in range(0, len(addresses), 30):
-        chunk = ",".join(addresses[i:i + 30])
-        try:
-            r = SESSION.get(f"{DEXSCREENER_TOKENS_URL}/{chunk}", timeout=12)
-            if r.ok:
-                data = r.json()
-                pairs = data.get("pairs") or []
-                if isinstance(pairs, list):
-                    pairs_found.extend(pairs)
-        except Exception as e:
-            log.warning(f"خطأ في قراءة أزواج DexScreener: {e}")
-    return pairs_found
-
-
-def check_rugcheck_safety(mint_address):
-    """فحص أمان العقد الذكي على Solana عبر RugCheck لاستبعاد النصب والاحتيال."""
-    try:
-        r = SESSION.get(f"{RUGCHECK_REPORT_URL}/{mint_address}/report/summary", timeout=10)
-        if not r.ok:
-            return False, "تعذر التحقق من العقد", 0
-
-        rep = r.json()
-        score = int(rep.get("score", 9999))
-        risks = rep.get("risks") or []
-
-        critical_flags = []
-        for risk in risks:
-            r_name = str(risk.get("name", ""))
-            r_level = str(risk.get("level", "")).lower()
-            low_name = r_name.lower()
-            if "mint" in low_name or "freeze" in low_name or "single holder" in low_name or r_level == "danger":
-                critical_flags.append(r_name)
-
-        if critical_flags:
-            return False, f"مخاطر عقد حرجة: {', '.join(critical_flags[:2])}", score
-
-        # RugCheck يعطي تقييماً رقمياً أقل كلما كان العقد أكثر أماناً
-        if score > 1500:
-            return False, f"درجة خطورة مرتفعة ({score})", score
-
-        safety_label = "ممتاز (عقد نظيف وسيولة آمنة)" if score <= 400 else f"جيد مقبول (مؤشر المخاطرة: {score})"
-        return True, safety_label, score
-    except Exception:
-        return False, "فشل الاتصال بخادم RugCheck", 9999
-
-
-def analyze_with_gemini_quick(gem):
-    """تحليل سريع بالذكاء الاصطناعي لفرصة الجوهرة وخطة سحب رأس المال."""
-    if not GEMINI_API_KEY:
-        return (
-            f"تدفق شراء محافظ نشط بنسبة {gem['buy_pct_1h']:.0f}% خلال الساعة الأخيرة "
-            f"مع سيولة {gem['liquidity_usd']:,.0f}$ وقيمة سوقية صغيرة تسمح بمضاعفات قوية."
-        )
-
-    prompt = f"""
-أنت محلل مخاطر متخصص في عملات شبكة Solana الصغيرة (Micro-Cap Gems).
-اكتب قراءة سريعة من سطرين بالعربية لفرصة عملة {gem['symbol']} ({gem['name']}):
-- السعر: {gem['price_str']}$ | القيمة السوقية: {gem['mc_usd']:,.0f}$ | السيولة: {gem['liquidity_usd']:,.0f}$
-- حجم التداول (5د / 1س): {gem['vol_5m']:,.0f}$ / {gem['vol_1h']:,.0f}$
-- نسبة صفقات الشراء آخر ساعة: {gem['buy_pct_1h']:.1f}% ({gem['buys_1h']} شراء مقابل {gem['sells_1h']} بيع)
-- فحص الأمان (RugCheck): {gem['safety_note']}
-أرجع JSON فقط: {{"read_ar": "قراءة مختصرة وواضحة للمحافظ والمخاطرة"}}
-"""
-    headers = {"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"}
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
-    }
-    for model in ([GEMINI_MODEL] + GEMINI_FALLBACK_MODELS):
-        if not model:
-            continue
-        try:
-            r = SESSION.post(
-                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                headers=headers,
-                json=payload,
-                timeout=15,
-            )
-            if r.ok:
-                txt = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip().strip("`")
-                if txt.lower().startswith("json"):
-                    txt = txt[4:].strip()
-                data = json.loads(txt)
-                if isinstance(data, dict) and data.get("read_ar"):
-                    return str(data["read_ar"]).strip()
-        except Exception:
-            continue
-    return "تدفق شراء قوي من المحافظ الذكية مع اجتياز فحص أمان العقد."
-
-
-def main():
-    state = load_sol_state()
-    alerted = state.setdefault("alerted_tokens", {})
-    now_ts = int(time.time())
-    now_ms = now_ts * 1000
-
-    log.info("🚀 بدء دورة رادار محافظ وعملات Solana المستقل...")
-    addresses = fetch_candidate_solana_addresses()
-    if not addresses:
-        log.info("لم يتم العثور على عملات مرشحة في هذه الدورة.")
+        print("بيانات تليجرام غير مكتملة.")
         return
-
-    raw_pairs = fetch_dexscreener_pairs(addresses)
-    best_by_token = {}
-
-    for p in raw_pairs:
-        if str(p.get("chainId", "")).lower() != "solana":
-            continue
-        base_tok = p.get("baseToken") or {}
-        quote_tok = p.get("quoteToken") or {}
-        mint = str(base_tok.get("address", "")).strip()
-        symbol = str(base_tok.get("symbol", "")).strip()
-        name = str(base_tok.get("name", symbol)).strip()
-        quote_sym = str(quote_tok.get("symbol", "")).upper()
-
-        if not mint or not symbol or quote_sym not in ("SOL", "USDC", "USDT"):
-            continue
-        if (now_ts - int(alerted.get(mint, 0))) < ALERT_COOLDOWN_SEC:
-            continue
-        if not is_ethically_clean(name, symbol):
-            continue
-
-        liq_usd = float((p.get("liquidity") or {}).get("usd", 0))
-        mc_usd = float(p.get("marketCap") or p.get("fdv") or 0)
-        vol_obj = p.get("volume") or {}
-        vol_5m = float(vol_obj.get("m5", 0))
-        vol_1h = float(vol_obj.get("h1", 0))
-        vol_24h = float(vol_obj.get("h24", 0))
-
-        txns_1h = (p.get("txns") or {}).get("h1") or {}
-        buys_1h = int(txns_1h.get("buys", 0))
-        sells_1h = int(txns_1h.get("sells", 0))
-        total_txns_1h = buys_1h + sells_1h
-        buy_pct_1h = (buys_1h / total_txns_1h * 100.0) if total_txns_1h > 0 else 0.0
-
-        chg_obj = p.get("priceChange") or {}
-        chg_5m = float(chg_obj.get("m5", 0))
-        chg_1h = float(chg_obj.get("h1", 0))
-        price_usd = float(p.get("priceUsd", 0))
-
-        created_ms = int(p.get("pairCreatedAt") or 0)
-        age_hours = ((now_ms - created_ms) / 3_600_000.0) if created_ms > 0 else 24.0
-
-        # شروط الفلترة الكمية لاكتشاف انفجار السيولة المبكر
-        if price_usd <= 0 or liq_usd < MIN_LIQUIDITY_USD:
-            continue
-        if mc_usd <= 0 or mc_usd > MAX_MARKET_CAP_USD:
-            continue
-        if vol_5m < MIN_VOL_5M_USD or vol_1h < MIN_VOL_1H_USD:
-            continue
-        if total_txns_1h < 40 or buy_pct_1h < MIN_BUY_PRESSURE_PCT:
-            continue
-        if age_hours > MAX_TOKEN_AGE_HOURS:
-            continue
-
-        # الاحتفاظ بالزوج الأعلى سيولة لنفس العملة
-        if mint not in best_by_token or liq_usd > best_by_token[mint]["liquidity_usd"]:
-            best_by_token[mint] = {
-                "mint": mint,
-                "symbol": symbol,
-                "name": name,
-                "dex": str(p.get("dexId", "raydium")).upper(),
-                "pair_url": str(p.get("url", f"https://dexscreener.com/solana/{mint}")),
-                "price_usd": price_usd,
-                "price_str": format_micro_price(price_usd),
-                "liquidity_usd": liq_usd,
-                "mc_usd": mc_usd,
-                "vol_5m": vol_5m,
-                "vol_1h": vol_1h,
-                "vol_24h": vol_24h,
-                "buys_1h": buys_1h,
-                "sells_1h": sells_1h,
-                "buy_pct_1h": buy_pct_1h,
-                "chg_5m": chg_5m,
-                "chg_1h": chg_1h,
-                "age_hours": round(age_hours, 1),
-            }
-
-    candidates = sorted(
-        best_by_token.values(),
-        key=lambda x: (x["buy_pct_1h"], x["vol_5m"]),
-        reverse=True,
-    )
-
-    verified_gems = []
-    for gem in candidates[:8]:
-        is_safe, safety_note, rug_score = check_rugcheck_safety(gem["mint"])
-        if not is_safe:
-            log.info(f"🛡️ استبعاد {gem['symbol']} ({gem['mint'][:6]}...): {safety_note}")
-            continue
-        gem["safety_note"] = safety_note
-        gem["rug_score"] = rug_score
-        gem["ai_read"] = analyze_with_gemini_quick(gem)
-        verified_gems.append(gem)
-        if len(verified_gems) >= 2:  # إرسال أقوى جوهرتين فقط في الدورة
-            break
-
-    if verified_gems:
-        now_str = datetime.now(CAIRO_TZ).strftime("%Y-%m-%d %H:%M")
-        msgs = [
-            f"💎 <b>رادار محافظ وعملات Solana المستقل — ({len(verified_gems)}) جواهر عالية العائد</b>",
-            f"💼 <b>خطة محفظة الـ 100$:</b> ادخل بـ <b>{SINGLE_BET_USD:.0f}$ فقط</b> لكل عملة (5 فرص منفصلة) | التوقيت: {now_str}\n",
-        ]
-        for idx, g in enumerate(verified_gems, 1):
-            p = g["price_usd"]
-            tp_2x = format_micro_price(p * 2.0)
-            tp_5x = format_micro_price(p * 5.0)
-            tp_10x = format_micro_price(p * 10.0)
-            sl_p = format_micro_price(p * 0.65)  # وقف خسارة -35% لتقلبات سولانا
-
-            msgs.append(
-                f"<b>{idx}) 🔥 {html.escape(g['symbol'])} ({html.escape(g['name'])})</b> | منصة: <b>{g['dex']}</b>\n"
-                f"• <b>عقد العملة (CA — اضغط للنسخ):</b>\n<code>{g['mint']}</code>\n"
-                f"• <b>السعر الحالي:</b> <code>${g['price_str']}</code> (5د: <b>{g['chg_5m']:+.1f}%</b> | 1س: <b>{g['chg_1h']:+.1f}%</b>)\n"
-                f"• <b>القيمة السوقية (MC):</b> <b>${g['mc_usd']:,.0f}</b> | <b>السيولة:</b> <b>${g['liquidity_usd']:,.0f}</b> | العمر: <b>{g['age_hours']} ساعة</b>\n"
-                f"• <b>تدفق المحافظ الذكية (1س):</b> شراء <b>{g['buy_pct_1h']:.0f}%</b> ({g['buys_1h']} شراء / {g['sells_1h']} بيع) | سيولة 5د: <b>${g['vol_5m']:,.0f}</b>\n"
-                f"• <b>درع الأمان (RugCheck):</b> 🛡️ {html.escape(g['safety_note'])}\n"
-                f"• <b>قراءة الرادار:</b> {html.escape(g['ai_read'])}\n"
-                f"🎯 <b>خطة المضاعفات (للدخول بـ 20$):</b>\n"
-                f"   1️⃣ <b>سحب رأس المال (2x):</b> بيع 50% عند <code>${tp_2x}</code> (تسترد الـ 20$ كاملة وتكمل مجاناً)\n"
-                f"   2️⃣ <b>الهدف المتوسط (5x):</b> بيع 25% عند <code>${tp_5x}</code>\n"
-                f"   3️⃣ <b>ركوب القمة (10x - 100x 🚀):</b> اترك الـ 25% المتبقية من <code>${tp_10x}</code> فصاعداً\n"
-                f"   🛑 <b>وقف الخسارة:</b> <code>${sl_p}</code> (-35%)\n"
-                f"🔗 <a href=\"{g['pair_url']}\">الشارت الحي على DexScreener</a> | "
-                f"<a href=\"https://rugcheck.xyz/tokens/{g['mint']}\">تقرير RugCheck</a>\n"
-            )
-            alerted[g["mint"]] = now_ts
-
-        send_telegram("\n".join(msgs))
-        log.info(f"✅ تم إرسال {len(verified_gems)} فرص Solana عالية العائد.")
-    else:
-        log.info("لا توجد عملات على Solana اجتازت فلتر المحافظ + أمان RugCheck في هذه الدورة.")
-
-    save_sol_state(state)
-
+    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    payload = {
+        "chat_id": CHAT_ID,
+        "text": text,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": True
+    }
+    requests.post(url, json=payload, timeout=15)
 
 if __name__ == "__main__":
-    main()
+    scan_solana_gems()
