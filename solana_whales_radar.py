@@ -5,7 +5,7 @@ import requests
 from datetime import datetime, timezone, timedelta
 
 # ==========================================
-# إعدادات المفاتيح والخطة المالية (V3.0)
+# إعدادات المفاتيح والخطة المالية (V3.1)
 # ==========================================
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
@@ -86,10 +86,12 @@ def discover_winning_wallets(top_pairs, wallets_db):
                     if isinstance(k, dict) and k.get("signer"):
                         signer = k.get("pubkey")
                         break
+                    elif isinstance(k, str):
+                        signer = k
+                        break
                 if not signer or len(signer) < 32:
                     continue
 
-                # التحقق من أن المحفظة حققت شراءً فعلياً للتوكن
                 post_tokens = result.get("meta", {}).get("postTokenBalances") or []
                 bought_mint = None
                 for tb in post_tokens:
@@ -111,13 +113,12 @@ def discover_winning_wallets(top_pairs, wallets_db):
         except Exception:
             continue
 
-    # الاحتفاظ بأفضل 40 محفظة نشطة ورابحة فقط
     sorted_w = sorted(wallets_db.items(), key=lambda x: (x[1].get("wins", 0), x[1].get("last_seen", 0)), reverse=True)
     return dict(sorted_w[:40])
 
 def scan_smart_wallets_buys(wallets_db):
     """يفحص أحدث مشتريات المحافظ الرابحة المحفوظة في القائمة"""
-    smart_buys = {}  # ca -> list of wallets
+    smart_buys = {}
     active_wallets = list(wallets_db.keys())[:20]
 
     for wallet in active_wallets:
@@ -133,7 +134,6 @@ def scan_smart_wallets_buys(wallets_db):
             for s in sigs[:3]:
                 if s.get("err"):
                     continue
-                # فحص المعاملات التي تمت خلال آخر 45 دقيقة فقط
                 block_time = s.get("blockTime") or 0
                 if time.time() - block_time > 2700:
                     continue
@@ -164,28 +164,36 @@ def scan_smart_wallets_buys(wallets_db):
     return {k: list(v) for k, v in smart_buys.items()}
 
 # ==========================================
-# 3. فحص أمان العقد (RugCheck) والذكاء الاصطناعي
+# 3. فحص أمان العقد والمطلعين (RugCheck + Insiders Filter)
 # ==========================================
-def check_rugcheck(ca):
+def check_rugcheck_strict(ca):
+    """يفحص التقرير الكامل ويستبعد أي عملة بها مخاطر أو شبكات Insiders"""
     try:
-        url = f"https://api.rugcheck.xyz/v1/tokens/{ca}/report/summary"
-        res = requests.get(url, timeout=10)
+        url = f"https://api.rugcheck.xyz/v1/tokens/{ca}/report"
+        res = requests.get(url, timeout=12)
         if res.status_code == 200:
             data = res.json()
             score = data.get("score", 9999)
-            risks = data.get("risks", [])
-            high_risks = [r for r in risks if r.get("level") in ["danger", "error"]]
+            risks = data.get("risks") or []
+            high_risks = [r for r in risks if r.get("level") in ["danger", "error", "warn"]]
+
+            # فحص شبكات المطلعين (Insiders)
+            insiders = data.get("insiderNetworks") or []
+            if len(insiders) > 0:
+                return False, f"مرفوض (رصد {len(insiders)} شبكات Insiders)"
+
+            # التحقق من خلو المخاطر ودرجة الأمان
             if not high_risks and score <= 600:
-                return True, "ممتاز (عقد نظيف وسيولة آمنة)"
-            elif not high_risks and score <= 1500:
-                return True, "جيد (مخاطر تقنية منخفضة)"
+                return True, "ممتاز (عقد نظيف | 0 Insiders)"
+            elif len([r for r in risks if r.get("level") in ["danger", "error"]]) == 0 and score <= 1000:
+                return True, "جيد (مخاطر منخفضة | 0 Insiders)"
         return False, "غير آمن"
     except Exception:
         return False, "تعذر الفحص"
 
 def get_ai_analysis(t):
     if not GEMINI_API_KEY:
-        return "عملة يانصيب مبكرة ذات زخم شرائي عالٍ وأمان عقد ممتاز."
+        return "عملة يانصيب مبكرة خالية من شبكات المطلعين ذات زخم شرائي عالٍ."
     try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
         wallet_note = f"تم رصد شراء من {len(t['smart_wallets'])} محفظة رابحة." if t["smart_wallets"] else "زخم حيتان مبكر."
@@ -200,7 +208,7 @@ def get_ai_analysis(t):
             return res.json()["candidates"][0]["content"]["parts"][0]["text"].strip().replace("\n", " ")
     except Exception:
         pass
-    return "دخول مبكر في منطقة الماركت كاب الصغير مع تفوق واضح للمشترين."
+    return "دخول مبكر في منطقة الماركت كاب الصغير مع تفوق واضح للمشترين وخلو من المطلعين."
 
 # ==========================================
 # 4. المحرك الهجين (المحافظ الرابحة + جواهر اليانصيب)
@@ -209,11 +217,9 @@ def run_hybrid_radar():
     history = load_json(HISTORY_FILE, {})
     wallets_db = load_json(WALLETS_FILE, {})
 
-    # أولاً: فحص مشتريات المحافظ الرابحة المسجلة مسبقاً
     smart_wallet_hits = scan_smart_wallets_buys(wallets_db)
     candidate_cas = set(smart_wallet_hits.keys())
 
-    # ثانياً: جلب أحدث عملات البدايات من DexScreener
     for ep in [
         "https://api.dexscreener.com/token-boosts/latest/v1",
         "https://api.dexscreener.com/token-profiles/latest/v1"
@@ -263,8 +269,7 @@ def run_hybrid_radar():
                 change_5m = float(price_change.get("m5") or 0)
                 change_1h = float(price_change.get("h1") or 0)
 
-                # جمع العملات الصاعدة بقوة لاستخراج المحافظ الرابحة منها لاحقاً
-                if change_1h >= 80 and liq >= 25000:
+                if change_1h >= 50 and liq >= 20000:
                     all_valid_pairs.append(pair)
 
                 if price <= 0 or not should_notify(ca, price, history):
@@ -273,15 +278,12 @@ def run_hybrid_radar():
                 matched_wallets = smart_wallet_hits.get(ca, [])
                 is_wallet_pick = len(matched_wallets) > 0
 
-                # شروط اليانصيب المبكر (ماركت كاب 45k إلى 200k + عمر أقل من 2.5 ساعة)
-                # أو مرونة أوسع قليلاً إذا اشترتها محفظة رابحة (حتى 350k)
                 max_mc = 350000 if is_wallet_pick else 200000
                 if liq < 18000 or mc < 45000 or mc > max_mc:
                     continue
                 if age_hours > 2.5:
                     continue
 
-                # فلتر منع النزيف والقمم الهابطة
                 if change_5m < -3.0 or change_1h < -5.0:
                     continue
 
@@ -308,7 +310,8 @@ def run_hybrid_radar():
                 if buy_ratio_5m < 62 or buy_ratio_1h < 60:
                     continue
 
-                is_safe, safety_text = check_rugcheck(ca)
+                # الفحص الصارم (أمان العقد + استبعاد Insiders)
+                is_safe, safety_text = check_rugcheck_strict(ca)
                 if not is_safe:
                     continue
 
@@ -338,7 +341,6 @@ def run_hybrid_radar():
             except Exception:
                 continue
 
-    # تحديث قاعدة بيانات المحافظ الرابحة تلقائياً من العملات المنفجرة
     updated_wallets = discover_winning_wallets(all_valid_pairs, wallets_db)
     save_json(WALLETS_FILE, updated_wallets)
 
@@ -346,15 +348,15 @@ def run_hybrid_radar():
     top_gems = final_gems[:3]
 
     if not top_gems:
-        print(f"تم فحص السوق وتحديث {len(updated_wallets)} محفظة رابحة. لا توجد فرص يانصيب مطابقة حالياً.")
+        print(f"تم فحص السوق وتحديث {len(updated_wallets)} محفظة رابحة. لا توجد فرص نظيفة مطابقة حالياً.")
         return
 
     cairo_tz = timezone(timedelta(hours=2))
     now_str = datetime.now(cairo_tz).strftime("%d-%m-%Y %H:%M")
 
     msg_lines = [
-        f"🎰 <b>رادار اليانصيب والمحافظ الرابحة (V3.0) – ({len(top_gems)}) جواهر مبكرة</b>",
-        f"💼 <b>خطة محفظة الـ {PORTFOLIO_TOTAL}$:</b> ادخل بـ <b>{ENTRY_AMOUNT}$</b> فقط لكل عملة (10 طلقات منفصلة) | قاعدة المحافظ الرابحة: <b>{len(updated_wallets)} محفظة</b> | <code>{now_str}</code>\n"
+        f"🎰 <b>رادار اليانصيب والمحافظ الرابحة (V3.1) – ({len(top_gems)}) جواهر نظيفة</b>",
+        f"💼 <b>خطة محفظة الـ {PORTFOLIO_TOTAL}$:</b> ادخل بـ <b>{ENTRY_AMOUNT}$</b> فقط لكل عملة (10 طلقات) | المحافظ الرابحة: <b>{len(updated_wallets)} محفظة</b> | <code>{now_str}</code>\n"
     ]
 
     for idx, t in enumerate(top_gems, 1):
@@ -378,7 +380,7 @@ def run_hybrid_radar():
             f"<b>{idx}) 🔥 {t['symbol']} ({t['name']}) | منصة: {t['dex']}</b>\n"
             f"• {source_tag}\n"
             f"• <b>عقد العملة (CA – اضغط للنسخ):</b>\n<code>{t['ca']}</code>\n"
-            f"• <b>السعر الحالي:</b> <code>{t['price']:.6f}$</code> (5د: <b>{t['change_5m']:+.1f}%</b> | 1س: <b>{t['change_1h']:+.1f}%</b>)\n"
+            f"• <b>سعر الدخول المقترح:</b> <code>{t['price']:.6f}$</code> (5د: <b>{t['change_5m']:+.1f}%</b> | 1س: <b>{t['change_1h']:+.1f}%</b>)\n"
             f"• <b>الماركت كاب (MC):</b> <b>{t['mc']:,.0f}$</b> | <b>السيولة:</b> {t['liq']:,.0f}$ | <b>العمر:</b> {t['age']} ساعة\n"
             f"• <b>تدفق السيولة:</b> 5د شراء <b>{t['buy_ratio_5m']}%</b> ({t['vol_5m']:,.0f}$) | 1س شراء <b>{t['buy_ratio_1h']}%</b> ({t['buys_1h']} شراء / {t['sells_1h']} بيع)\n"
             f"• <b>درع الأمان (RugCheck):</b> 🛡️ {t['safety']}\n"
@@ -398,7 +400,6 @@ def run_hybrid_radar():
             "timestamp": time.time()
         }
 
-    # تنظيف السجل القديم وحفظه
     now_ts = time.time()
     cleaned_hist = {k: v for k, v in history.items() if now_ts - v.get("timestamp", 0) < 86400}
     save_json(HISTORY_FILE, cleaned_hist)
