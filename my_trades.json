@@ -31,9 +31,11 @@
     "dex": "PUMPSWAP",
     "strategy": "NEWBORN_GEM",
     "entry_price": 7.505e-05,
-    "status": "open",
+    "status": "closed",
     "source": "auto_radar",
-    "alerted": [],
+    "alerted": [
+      "sl"
+    ],
     "opened_at": "2026-12-06 21:40"
   }
 ]
