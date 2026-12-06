@@ -5,21 +5,22 @@ import requests
 from datetime import datetime, timezone, timedelta
 
 # ==========================================
-# إعدادات المفاتيح والخطة المالية (V4.0 - الإصدار الاحترافي المحصّن)
+# إعدادات المفاتيح والخطة المالية (V5.2 - الاستراتيجية الأصلية + التقرير الإحصائي /stats)
 # ==========================================
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-# يمكنك إضافة SOLANA_RPC_URL في GitHub Secrets من Helius مجاناً أو تركه على الافتراضي
 SOLANA_RPC = os.getenv("SOLANA_RPC_URL") or "https://api.mainnet-beta.solana.com"
 
 PORTFOLIO_TOTAL = 100
-ENTRY_AMOUNT = 10      # 10 طلقات × 10$
-MIN_LIQUIDITY = 11000  # الحد الأدنى للسيولة 11,000$
+ENTRY_AMOUNT = 10          # 10 طلقات × 10$
+MIN_LIQUIDITY = 11000      # الحد الأدنى للسيولة 11,000$
+FEE_PCT = 2.0              # خصم تقديري 2% لرسوم الشبكة والمنصة عند تسجيل الإحصائيات
 HISTORY_FILE = "sent_tokens.json"
 WALLETS_FILE = "smart_wallets.json"
 TRADES_FILE = "my_trades.json"
-COOLDOWN_SECONDS = 7200
+STATS_FILE = "stats.json"
+COOLDOWN_SECONDS = 21600   # منع تكرار إرسال نفس العملة لمدة 6 ساعات
 
 SOL_MINT = "So11111111111111111111111111111111111111112"
 USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
@@ -27,10 +28,9 @@ USDT_MINT = "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
 IGNORED_MINTS = {SOL_MINT, USDC_MINT, USDT_MINT}
 
 # ==========================================
-# 1. أدوات المساعدة وتنسيق الأسعار الدقيقة
+# 1. أدوات المساعدة وتنسيق الأسعار
 # ==========================================
 def fmt_price(p):
-    """تنسيق ديناميكي للأسعار يحفظ الأصفار العشرية الدقيقة لعملات الميم"""
     if p <= 0:
         return "0.00"
     if p >= 0.01:
@@ -55,38 +55,149 @@ def save_json(path, data):
 def should_notify(ca, current_price, history):
     if ca not in history:
         return True
-    last = history[ca]
-    elapsed = time.time() - last.get("timestamp", 0)
-    last_price = last.get("price", 0)
-    if elapsed >= COOLDOWN_SECONDS:
-        return True
-    if last_price > 0 and current_price >= last_price * 1.50:
-        return True
-    return False
+    elapsed = time.time() - history[ca].get("timestamp", 0)
+    return elapsed >= COOLDOWN_SECONDS
 
-def rpc_batch_transactions(signatures):
-    """جلب تفاصيل عدة معاملات في طلب RPC واحد (Batch) لتجنب حظر 429"""
-    if not signatures:
-        return []
-    batch_payload = [
-        {
-            "jsonrpc": "2.0",
-            "id": i,
-            "method": "getTransaction",
-            "params": [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}]
-        }
-        for i, sig in enumerate(signatures)
-    ]
+def send_telegram(text):
+    if not TELEGRAM_TOKEN or not CHAT_ID:
+        return
+    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
     try:
-        res = requests.post(SOLANA_RPC, json=batch_payload, timeout=15)
-        if res.status_code == 200 and isinstance(res.json(), list):
-            return [item.get("result") for item in res.json() if item.get("result")]
+        requests.post(url, json={
+            "chat_id": CHAT_ID,
+            "text": text,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": True
+        }, timeout=15)
     except Exception:
         pass
-    return []
 
 # ==========================================
-# 2. مراقب صفقاتك المفتوحة مع الإغلاق التلقائي
+# 2. نظام الإحصائيات الدائم والرد على أمر /stats
+# ==========================================
+def init_stats():
+    return {
+        "last_update_id": 0,
+        "closed_trades": []
+    }
+
+def record_closed_trade(symbol, dex, strategy, entry_price, exit_price):
+    stats = load_json(STATS_FILE, init_stats())
+    raw_pct = ((exit_price - entry_price) / entry_price) * 100
+    net_pct = round(raw_pct - FEE_PCT, 2)
+
+    if net_pct > 5.0:
+        outcome = "win"
+    elif net_pct >= -2.0:
+        outcome = "breakeven"
+    else:
+        outcome = "loss"
+
+    stats["closed_trades"].append({
+        "symbol": symbol,
+        "dex": dex,
+        "strategy": strategy,
+        "entry": entry_price,
+        "exit": exit_price,
+        "net_pct": net_pct,
+        "outcome": outcome,
+        "closed_at": datetime.now(timezone(timedelta(hours=2))).strftime("%Y-%m-%d %H:%M")
+    })
+    save_json(STATS_FILE, stats)
+
+def build_stats_report():
+    stats = load_json(STATS_FILE, init_stats())
+    trades = stats.get("closed_trades", [])
+
+    if not trades:
+        return (
+            "📊 <b>التقرير الإحصائي الدائم بعد خصم العمولات — Solana Sniper V5.2</b>\n\n"
+            "• لا توجد صفقات مغلقة مسجلة بعد.\n"
+            "• أضف صفقاتك في <code>my_trades.json</code> وسيتم حساب الأرباح الصافية ونسبة النجاح تلقائياً عند الإغلاق!"
+        )
+
+    total = len(trades)
+    wins = [t for t in trades if t["outcome"] == "win"]
+    losses = [t for t in trades if t["outcome"] == "loss"]
+    breakevens = [t for t in trades if t["outcome"] == "breakeven"]
+
+    win_rate = round((len(wins) / total) * 100, 1)
+    total_net_pct = round(sum(t["net_pct"] for t in trades), 2)
+    avg_win = round(sum(t["net_pct"] for t in wins) / len(wins), 2) if wins else 0.0
+    avg_loss = round(sum(t["net_pct"] for t in losses) / len(losses), 2) if losses else 0.0
+
+    dex_map = {}
+    for t in trades:
+        d = t.get("dex", "PUMPSWAP")
+        dex_map.setdefault(d, []).append(t)
+
+    dex_lines = []
+    for d, d_trades in dex_map.items():
+        dw = len([x for x in d_trades if x["outcome"] == "win"])
+        dl = len([x for x in d_trades if x["outcome"] == "loss"])
+        d_rate = round((dw / len(d_trades)) * 100)
+        d_net = round(sum(x["net_pct"] for x in d_trades), 2)
+        dex_lines.append(f"• {d}: {dw} ربح / {dl} خسارة ({d_rate}%) | صافي: <b>{d_net:+.2f}%</b>")
+
+    strat_map = {}
+    for t in trades:
+        s = t.get("strategy", "NEWBORN_GEM")
+        strat_map.setdefault(s, []).append(t)
+
+    strat_lines = []
+    for s, s_trades in strat_map.items():
+        sw = len([x for x in s_trades if x["outcome"] == "win"])
+        sl = len([x for x in s_trades if x["outcome"] == "loss"])
+        s_rate = round((sw / len(s_trades)) * 100)
+        s_net = round(sum(x["net_pct"] for x in s_trades), 2)
+        strat_lines.append(f"• {s}: {sw}W/{sl}L ({s_rate}%) | <b>{s_net:+.2f}%</b>")
+
+    return (
+        f"📊 <b>التقرير الإحصائي الدائم بعد خصم العمولات — Solana Sniper V5.2</b>\n\n"
+        f"• إجمالي الصفقات المغلقة: <b>{total}</b> (ربح: <b>{len(wins)}</b> ✅ | خسارة: <b>{len(losses)}</b> 🔴 | تعادل: <b>{len(breakevens)}</b> 🔒)\n"
+        f"• نسبة النجاح الصافية: <b>{win_rate}%</b>\n"
+        f"• صافي الربح التراكمي (بعد خصم {FEE_PCT}% رسوم): <b>{total_net_pct:+.2f}%</b>\n"
+        f"• متوسط الصفقة الرابحة: <b>{avg_win:+.2f}%</b> | الخاسرة: <b>{avg_loss:+.2f}%</b>\n\n"
+        f"🏛️ <b>الأداء حسب المنصة:</b>\n" + "\n".join(dex_lines) + "\n\n"
+        f"🎯 <b>أبرز الاستراتيجيات:</b>\n" + "\n".join(strat_lines)
+    )
+
+def check_telegram_commands():
+    if not TELEGRAM_TOKEN or not CHAT_ID:
+        return
+    stats = load_json(STATS_FILE, init_stats())
+    last_id = stats.get("last_update_id", 0)
+
+    try:
+        url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/getUpdates"
+        res = requests.get(url, params={"offset": last_id + 1, "timeout": 5}, timeout=10)
+        if res.status_code == 200:
+            updates = res.json().get("result") or []
+            max_id = last_id
+            send_report = False
+
+            for u in updates:
+                uid = u.get("update_id", 0)
+                if uid > max_id:
+                    max_id = uid
+                msg = u.get("message") or {}
+                chat_id_str = str((msg.get("chat") or {}).get("id", ""))
+                text = (msg.get("text") or "").strip().lower()
+
+                if chat_id_str == str(CHAT_ID) and text in ["/stats", "stats", "احصائيات", "تقرير"]:
+                    send_report = True
+
+            if max_id > last_id:
+                stats["last_update_id"] = max_id
+                save_json(STATS_FILE, stats)
+
+            if send_report:
+                send_telegram(build_stats_report())
+    except Exception:
+        pass
+
+# ==========================================
+# 3. مراقب الصفقات بالاستراتيجية الأصلية (2x / 5x / 20x / SL -35%)
 # ==========================================
 def monitor_active_trades():
     trades = load_json(TRADES_FILE, [])
@@ -97,7 +208,6 @@ def monitor_active_trades():
     alerts = []
 
     for trade in trades:
-        # تخطي الصفقات المغلقة لتوفير طلبات الشبكة
         if trade.get("status") == "closed":
             updated_trades.append(trade)
             continue
@@ -105,6 +215,8 @@ def monitor_active_trades():
         ca = trade.get("ca", "").strip()
         entry_price = float(trade.get("entry_price") or 0)
         symbol = trade.get("symbol", "TOKEN")
+        dex = trade.get("dex", "PUMPSWAP")
+        strategy = trade.get("strategy", "NEWBORN_GEM")
         alerted = trade.get("alerted", [])
 
         if not ca or entry_price <= 0:
@@ -119,49 +231,57 @@ def monitor_active_trades():
                     best_p = max(pairs, key=lambda x: float((x.get("liquidity") or {}).get("usd", 0)))
                     curr_price = float(best_p.get("priceUsd") or 0)
                     symbol = (best_p.get("baseToken") or {}).get("symbol", symbol)
+                    dex = best_p.get("dexId", dex).upper()
                     trade["symbol"] = symbol
+                    trade["dex"] = dex
 
                     if curr_price > 0:
                         mult = curr_price / entry_price
                         pct = (mult - 1) * 100
                         dex_url = f"https://dexscreener.com/solana/{ca}"
 
+                        # 1) ضربة اليانصيب 20x
                         if mult >= 20.0 and "20x" not in alerted:
                             alerts.append(
-                                f"💎 <b>ضربة اليانصيب (20x) تحققت! — {symbol}</b>\n"
+                                f"💎 <b>ضربة اليانصيب (20x) تحققت! — {symbol} ({dex})</b>\n"
                                 f"• دخولك: <code>{fmt_price(entry_price)}$</code> ⬅️ الآن: <code>{fmt_price(curr_price)}$</code> (<b>+{pct:,.0f}%</b>)\n"
-                                f"• <b>القرار:</b> اجنِ أرباحك الآن واستمتع بالمضاعفات! 🚀 (تم إغلاق مراقبة الصفقة)\n"
+                                f"• <b>القرار:</b> اجنِ أرباحك الآن واستمتع بالمضاعفات! 🚀 (تم تسجيل الصفقة في الإحصائيات)\n"
                                 f"🔗 <a href='{dex_url}'>افتح الشارت للبيع فوراً</a>"
                             )
                             alerted.append("20x")
+                            record_closed_trade(symbol, dex, strategy, entry_price, curr_price)
                             trade["status"] = "closed"
 
+                        # 2) الهدف الثاني 5x
                         elif mult >= 5.0 and "5x" not in alerted:
                             alerts.append(
-                                f"🚀 <b>الهدف الثاني (5x) تحقق! — {symbol}</b>\n"
+                                f"🚀 <b>الهدف الثاني (5x) تحقق! — {symbol} ({dex})</b>\n"
                                 f"• دخولك: <code>{fmt_price(entry_price)}$</code> ⬅️ الآن: <code>{fmt_price(curr_price)}$</code> (<b>+{pct:,.0f}%</b>)\n"
                                 f"• <b>القرار:</b> بع <b>25%</b> من الكمية الآن واترك الباقي لـ 20x!\n"
                                 f"🔗 <a href='{dex_url}'>افتح الشارت للبيع</a>"
                             )
                             alerted.append("5x")
 
+                        # 3) هدف تأمين رأس المال 2x
                         elif mult >= 2.0 and "2x" not in alerted:
                             alerts.append(
-                                f"🎯 <b>مبروك! هدف تأمين رأس المال (2x) تحقق! — {symbol}</b>\n"
+                                f"🎯 <b>مبروك! هدف تأمين رأس المال (2x) تحقق! — {symbol} ({dex})</b>\n"
                                 f"• دخولك: <code>{fmt_price(entry_price)}$</code> ⬅️ الآن: <code>{fmt_price(curr_price)}$</code> (<b>+{pct:,.0f}%</b>)\n"
                                 f"• <b>القرار:</b> بع <b>50%</b> الآن لاسترداد رأس مالك (<b>{ENTRY_AMOUNT}$</b>) وأكمل مجاناً!\n"
                                 f"🔗 <a href='{dex_url}'>افتح الشارت للبيع</a>"
                             )
                             alerted.append("2x")
 
+                        # 4) وقف الخسارة الأصلي -35% (فقط لو لسه ما حققتش 2x)
                         elif mult <= 0.65 and "sl" not in alerted and "2x" not in alerted:
                             alerts.append(
-                                f"🛑 <b>تنبيه وقف الخسارة (-35%) — {symbol}</b>\n"
+                                f"🛑 <b>تنبيه وقف الخسارة (-35%) — {symbol} ({dex})</b>\n"
                                 f"• دخولك: <code>{fmt_price(entry_price)}$</code> ⬅️ الآن: <code>{fmt_price(curr_price)}$</code> (<b>{pct:.1f}%</b>)\n"
-                                f"• <b>القرار:</b> العملة كسرت حد الأمان، اخرج لحماية باقي رأس المال. (تم إغلاق مراقبة الصفقة)\n"
+                                f"• <b>القرار:</b> العملة كسرت حد الأمان (-35%)، اخرج لحماية باقي رأس المال.\n"
                                 f"🔗 <a href='{dex_url}'>افتح الشارت</a>"
                             )
                             alerted.append("sl")
+                            record_closed_trade(symbol, dex, strategy, entry_price, curr_price)
                             trade["status"] = "closed"
 
                         trade["alerted"] = alerted
@@ -171,14 +291,32 @@ def monitor_active_trades():
         updated_trades.append(trade)
 
     save_json(TRADES_FILE, updated_trades)
-    for alert_msg in alerts:
-        send_telegram("🔔 <b>تنبيه عاجل من مراقب صفقاتك:</b>\n\n" + alert_msg)
+    if alerts:
+        send_telegram("🔔 <b>تنبيه عاجل من مراقب صفقاتك:</b>\n\n" + "\n\n".join(alerts))
 
 # ==========================================
-# 3. محرك المحافظ الرابحة (Batch RPC + تأكيد الشراء الفعلي)
+# 4. محرك المحافظ الرابحة (Batch RPC)
 # ==========================================
+def rpc_batch_transactions(signatures):
+    if not signatures:
+        return []
+    batch_payload = [
+        {
+            "jsonrpc": "2.0", "id": i,
+            "method": "getTransaction",
+            "params": [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}]
+        }
+        for i, sig in enumerate(signatures)
+    ]
+    try:
+        res = requests.post(SOLANA_RPC, json=batch_payload, timeout=15)
+        if res.status_code == 200 and isinstance(res.json(), list):
+            return [item.get("result") for item in res.json() if item.get("result")]
+    except Exception:
+        pass
+    return []
+
 def discover_winning_wallets(top_pairs, wallets_db):
-    """يستخرج المحافظ التي اشترت فعلياً (post_amt > pre_amt) في العملات الصاعدة"""
     for pair in top_pairs[:6]:
         pair_addr = pair.get("pairAddress")
         target_ca = (pair.get("baseToken") or {}).get("address")
@@ -211,17 +349,11 @@ def discover_winning_wallets(top_pairs, wallets_db):
                 pre_tb = meta.get("preTokenBalances") or []
                 post_tb = meta.get("postTokenBalances") or []
 
-                pre_amt = 0.0
-                for tb in pre_tb:
-                    if tb.get("owner") == signer and tb.get("mint") == target_ca:
-                        pre_amt = float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
+                pre_amt = sum(float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
+                              for tb in pre_tb if tb.get("owner") == signer and tb.get("mint") == target_ca)
+                post_amt = sum(float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
+                               for tb in post_tb if tb.get("owner") == signer and tb.get("mint") == target_ca)
 
-                post_amt = 0.0
-                for tb in post_tb:
-                    if tb.get("owner") == signer and tb.get("mint") == target_ca:
-                        post_amt = float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
-
-                # تسجيل المحفظة فقط إذا زاد رصيدها (عملية شراء مؤكدة وليست بيع)
                 if post_amt > pre_amt:
                     if signer not in wallets_db:
                         wallets_db[signer] = {
@@ -276,7 +408,7 @@ def scan_smart_wallets_buys(wallets_db):
     return {k: list(v) for k, v in smart_buys.items()}
 
 # ==========================================
-# 4. فحص أمان العقد والمطلعين وقفل السيولة
+# 5. فحص أمان العقد والمطلعين وقفل السيولة
 # ==========================================
 def check_rugcheck_strict(ca, require_full_lock=False):
     try:
@@ -332,9 +464,10 @@ def get_ai_analysis(t):
     return "رصد مبكر في منطقة الماركت كاب الصغير مع تفوق المشترين وخلو تام من المطلعين."
 
 # ==========================================
-# 5. المحرك الشامل
+# 6. المحرك الرئيسي
 # ==========================================
 def run_hybrid_radar():
+    check_telegram_commands()
     monitor_active_trades()
 
     history = load_json(HISTORY_FILE, {})
@@ -500,9 +633,8 @@ def run_hybrid_radar():
     cairo_tz = timezone(timedelta(hours=2))
     now_str = datetime.now(cairo_tz).strftime("%d-%m-%Y %H:%M")
 
-    # إرسال ترويسة التقرير أولاً ثم كل جوهرة في رسالة مستقلة لتجنب حد 4096 حرفاً
     header = (
-        f"🎰 <b>رادار المواليد الجدد والمحافظ الرابحة (V4.0) — ({len(top_gems)}) جواهر نظيفة</b>\n"
+        f"🎰 <b>رادار المواليد الجدد والمحافظ الرابحة (V5.2) — ({len(top_gems)}) جواهر نظيفة</b>\n"
         f"💼 <b>خطة محفظة الـ {PORTFOLIO_TOTAL}$:</b> ادخل بـ <b>{ENTRY_AMOUNT}$</b> فقط لكل عملة | المحافظ الرابحة: <b>{len(updated_wallets)} محفظة</b> | <code>{now_str}</code>"
     )
     send_telegram(header)
@@ -556,17 +688,6 @@ def run_hybrid_radar():
     now_ts = time.time()
     cleaned_hist = {k: v for k, v in history.items() if now_ts - v.get("timestamp", 0) < 86400}
     save_json(HISTORY_FILE, cleaned_hist)
-
-def send_telegram(text):
-    if not TELEGRAM_TOKEN or not CHAT_ID:
-        return
-    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-    requests.post(url, json={
-        "chat_id": CHAT_ID,
-        "text": text,
-        "parse_mode": "HTML",
-        "disable_web_page_preview": True
-    }, timeout=15)
 
 if __name__ == "__main__":
     run_hybrid_radar()
