@@ -10,6 +10,16 @@
       "net_pct": -47.98,
       "outcome": "loss",
       "closed_at": "2026-12-06 20:40"
+    },
+    {
+      "symbol": "PQC",
+      "dex": "PUMPSWAP",
+      "strategy": "SMART_WALLET",
+      "entry": 0.0003079,
+      "exit": 0.0001937,
+      "net_pct": -39.09,
+      "outcome": "loss",
+      "closed_at": "2026-12-06 21:30"
     }
   ]
 }
