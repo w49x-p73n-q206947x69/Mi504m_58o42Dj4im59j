@@ -13,5 +13,10 @@
     "symbol": "worth",
     "price": 0.0001212,
     "timestamp": 1796514314.219208
+  },
+  "FZn8YubMe7q8GKQGB4SKr4gPxYczi2v7asu4sxnWpump": {
+    "symbol": "NYSE",
+    "price": 0.0001402,
+    "timestamp": 1796580319.730616
   }
 }

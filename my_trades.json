@@ -1,0 +1,13 @@
+[
+  {
+    "ca": "FZn8YubMe7q8GKQGB4SKr4gPxYczi2v7asu4sxnWpump",
+    "symbol": "NYSE",
+    "dex": "PUMPSWAP",
+    "strategy": "MOMENTUM_GEM",
+    "entry_price": 0.0001402,
+    "status": "open",
+    "source": "auto_radar",
+    "alerted": [],
+    "opened_at": "2026-12-06 20:05"
+  }
+]
