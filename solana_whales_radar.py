@@ -5,16 +5,18 @@ import requests
 from datetime import datetime, timezone, timedelta
 
 # ==========================================
-# إعدادات المفاتيح والخطة المالية (V3.1)
+# إعدادات المفاتيح والخطة المالية (V3.4 - الرادار + مراقب الأهداف)
 # ==========================================
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 PORTFOLIO_TOTAL = 100
-ENTRY_AMOUNT = 10  # تقسيم الـ 100$ لـ 10 طلقات × 10$ لصيد اليانصيب
+ENTRY_AMOUNT = 10  # 10 طلقات × 10$
+MIN_LIQUIDITY = 11000  # الحد الأدنى للسيولة 11,000$
 HISTORY_FILE = "sent_tokens.json"
 WALLETS_FILE = "smart_wallets.json"
+TRADES_FILE = "my_trades.json"  # ملف صفقاتك المفتوحة لمراقبة الأهداف
 COOLDOWN_SECONDS = 7200  # منع التكرار لمدة ساعتين
 
 SOLANA_RPC = "https://api.mainnet-beta.solana.com"
@@ -24,7 +26,7 @@ USDT_MINT = "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
 IGNORED_MINTS = {SOL_MINT, USDC_MINT, USDT_MINT}
 
 # ==========================================
-# 1. إدارة ذاكرة العملات والمحافظ الذكية
+# 1. إدارة ذاكرة العملات والمحافظ والصفقات
 # ==========================================
 def load_json(path, default):
     if os.path.exists(path):
@@ -52,11 +54,97 @@ def should_notify(ca, current_price, history):
     return False
 
 # ==========================================
-# 2. محرك اكتشاف ومراقبة المحافظ الرابحة (Smart Money)
+# 2. مراقب صفقاتك المفتوحة وتنبيهات الأهداف (Trade Monitor)
+# ==========================================
+def monitor_active_trades():
+    """يراقب العملات الموجودة في my_trades.json ويبعت تنبيه فوري عند ضرب الأهداف أو وقف الخسارة"""
+    trades = load_json(TRADES_FILE, [])
+    if not trades:
+        return
+
+    updated_trades = []
+    alerts = []
+
+    for trade in trades:
+        ca = trade.get("ca", "").strip()
+        entry_price = float(trade.get("entry_price") or 0)
+        symbol = trade.get("symbol", "TOKEN")
+        alerted = trade.get("alerted", [])
+
+        if not ca or entry_price <= 0:
+            updated_trades.append(trade)
+            continue
+
+        try:
+            res = requests.get(f"https://api.dexscreener.com/latest/dex/tokens/{ca}", timeout=12)
+            if res.status_code == 200:
+                pairs = [p for p in (res.json().get("pairs") or []) if p.get("chainId") == "solana"]
+                if pairs:
+                    best_p = max(pairs, key=lambda x: float((x.get("liquidity") or {}).get("usd", 0)))
+                    curr_price = float(best_p.get("priceUsd") or 0)
+                    symbol = (best_p.get("baseToken") or {}).get("symbol", symbol)
+                    trade["symbol"] = symbol
+
+                    if curr_price > 0:
+                        mult = curr_price / entry_price
+                        pct = (mult - 1) * 100
+                        dex_url = f"https://dexscreener.com/solana/{ca}"
+
+                        # 1) فحص ضربة اليانصيب 20x
+                        if mult >= 20.0 and "20x" not in alerted:
+                            alerts.append(
+                                f"💎 <b>ضربة اليانصيب (20x) تحققت! — {symbol}</b>\n"
+                                f"• سعر دخولك: <code>{entry_price:.6f}$</code> ⬅️ السعر الآن: <code>{curr_price:.6f}$</code> (<b>+{pct:,.0f}%</b>)\n"
+                                f"• <b>القرار:</b> اجنِ أرباحك الآن واستمتع بالمضاعفات! 🚀\n"
+                                f"🔗 <a href='{dex_url}'>افتح الشارت للبيع فوراً</a>"
+                            )
+                            alerted.append("20x")
+
+                        # 2) فحص الهدف الثاني 5x
+                        elif mult >= 5.0 and "5x" not in alerted:
+                            alerts.append(
+                                f"🚀 <b>الهدف الثاني (5x) تحقق! — {symbol}</b>\n"
+                                f"• سعر دخولك: <code>{entry_price:.6f}$</code> ⬅️ السعر الآن: <code>{curr_price:.6f}$</code> (<b>+{pct:,.0f}%</b>)\n"
+                                f"• <b>القرار:</b> بع <b>25%</b> من الكمية الآن واترك الباقي لـ 20x!\n"
+                                f"🔗 <a href='{dex_url}'>افتح الشارت للبيع</a>"
+                            )
+                            alerted.append("5x")
+
+                        # 3) فحص هدف تأمين رأس المال 2x
+                        elif mult >= 2.0 and "2x" not in alerted:
+                            alerts.append(
+                                f"🎯 <b>مبروك! هدف تأمين رأس المال (2x) تحقق! — {symbol}</b>\n"
+                                f"• سعر دخولك: <code>{entry_price:.6f}$</code> ⬅️ السعر الآن: <code>{curr_price:.6f}$</code> (<b>+{pct:,.0f}%</b>)\n"
+                                f"• <b>القرار:</b> بع <b>50%</b> من الكمية الآن لاسترداد رأس مالك (<b>{ENTRY_AMOUNT}$</b>) وأكمل مجاناً!\n"
+                                f"🔗 <a href='{dex_url}'>افتح الشارت للبيع</a>"
+                            )
+                            alerted.append("2x")
+
+                        # 4) فحص وقف الخسارة -35% (فقط لو لسه ما حققتش 2x)
+                        elif mult <= 0.65 and "sl" not in alerted and "2x" not in alerted:
+                            alerts.append(
+                                f"🛑 <b>تنبيه وقف الخسارة (-35%) — {symbol}</b>\n"
+                                f"• سعر دخولك: <code>{entry_price:.6f}$</code> ⬅️ السعر الآن: <code>{curr_price:.6f}$</code> (<b>{pct:.1f}%</b>)\n"
+                                f"• <b>القرار:</b> العملة كسرت حد الأمان، اخرج لحماية باقي رأس المال.\n"
+                                f"🔗 <a href='{dex_url}'>افتح الشارت</a>"
+                            )
+                            alerted.append("sl")
+
+                        trade["alerted"] = alerted
+        except Exception:
+            pass
+
+        updated_trades.append(trade)
+
+    save_json(TRADES_FILE, updated_trades)
+    if alerts:
+        send_telegram("🔔 <b>تنبيه عاجل من مراقب صفقاتك:</b>\n\n" + "\n\n".join(alerts))
+
+# ==========================================
+# 3. محرك اكتشاف ومراقبة المحافظ الرابحة (Smart Money)
 # ==========================================
 def discover_winning_wallets(top_pairs, wallets_db):
-    """يكتشف المحافظ التي اشترت مبكراً في العملات الصاعدة ويحفظها في smart_wallets.json"""
-    for pair in top_pairs[:8]:
+    for pair in top_pairs[:10]:
         pair_addr = pair.get("pairAddress")
         if not pair_addr:
             continue
@@ -117,7 +205,6 @@ def discover_winning_wallets(top_pairs, wallets_db):
     return dict(sorted_w[:40])
 
 def scan_smart_wallets_buys(wallets_db):
-    """يفحص أحدث مشتريات المحافظ الرابحة المحفوظة في القائمة"""
     smart_buys = {}
     active_wallets = list(wallets_db.keys())[:20]
 
@@ -135,7 +222,7 @@ def scan_smart_wallets_buys(wallets_db):
                 if s.get("err"):
                     continue
                 block_time = s.get("blockTime") or 0
-                if time.time() - block_time > 2700:
+                if time.time() - block_time > 3600:
                     continue
 
                 tx_payload = {
@@ -164,10 +251,9 @@ def scan_smart_wallets_buys(wallets_db):
     return {k: list(v) for k, v in smart_buys.items()}
 
 # ==========================================
-# 3. فحص أمان العقد والمطلعين (RugCheck + Insiders Filter)
+# 4. فحص أمان العقد والمطلعين وقفل السيولة
 # ==========================================
-def check_rugcheck_strict(ca):
-    """يفحص التقرير الكامل ويستبعد أي عملة بها مخاطر أو شبكات Insiders"""
+def check_rugcheck_strict(ca, require_full_lock=False):
     try:
         url = f"https://api.rugcheck.xyz/v1/tokens/{ca}/report"
         res = requests.get(url, timeout=12)
@@ -177,14 +263,24 @@ def check_rugcheck_strict(ca):
             risks = data.get("risks") or []
             high_risks = [r for r in risks if r.get("level") in ["danger", "error", "warn"]]
 
-            # فحص شبكات المطلعين (Insiders)
             insiders = data.get("insiderNetworks") or []
             if len(insiders) > 0:
                 return False, f"مرفوض (رصد {len(insiders)} شبكات Insiders)"
 
-            # التحقق من خلو المخاطر ودرجة الأمان
+            markets = data.get("markets") or []
+            lp_locked_pct = 0
+            for m in markets:
+                lp = m.get("lp") or {}
+                pct = float(lp.get("lpLockedPct") or 0)
+                if pct > lp_locked_pct:
+                    lp_locked_pct = pct
+
+            if require_full_lock and lp_locked_pct < 95:
+                return False, f"مرفوض (السيولة غير مقفولة بالكامل: {lp_locked_pct:.0f}%)"
+
             if not high_risks and score <= 600:
-                return True, "ممتاز (عقد نظيف | 0 Insiders)"
+                lock_txt = f"سيولة مقفولة {lp_locked_pct:.0f}%" if lp_locked_pct > 0 else "عقد نظيف"
+                return True, f"ممتاز ({lock_txt} | 0 Insiders)"
             elif len([r for r in risks if r.get("level") in ["danger", "error"]]) == 0 and score <= 1000:
                 return True, "جيد (مخاطر منخفضة | 0 Insiders)"
         return False, "غير آمن"
@@ -193,14 +289,14 @@ def check_rugcheck_strict(ca):
 
 def get_ai_analysis(t):
     if not GEMINI_API_KEY:
-        return "عملة يانصيب مبكرة خالية من شبكات المطلعين ذات زخم شرائي عالٍ."
+        return "عملة جديدة نظيفة خالية من شبكات المطلعين ذات زخم شرائي مبكر."
     try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
-        wallet_note = f"تم رصد شراء من {len(t['smart_wallets'])} محفظة رابحة." if t["smart_wallets"] else "زخم حيتان مبكر."
+        status_note = "مولود جديد في أول دقائق الإنشاء!" if t["is_newborn"] else "زخم شراء مبكر."
         prompt = (
             f"أنت خبير عملات ميم مبكرة على Solana. اكتب تقييماً حاسماً من سطرين بالعربية لعملة {t['symbol']}: "
-            f"ماركت كاب {t['mc']:,.0f}$، سيولة {t['liq']:,.0f}$، عمر {t['age']} ساعة، "
-            f"شراء آخر 5 دقائق {t['buy_ratio_5m']}%، تغير 5د {t['change_5m']}%، {wallet_note} "
+            f"{status_note} ماركت كاب {t['mc']:,.0f}$، سيولة {t['liq']:,.0f}$، عمر {t['age_mins']} دقيقة، "
+            f"شراء آخر 5 دقائق {t['buy_ratio_5m']}%، تغير 5د {t['change_5m']}%. "
             f"اذكر فرصة المضاعفات والمخاطرة باختصار شديد بدون مقدمات."
         )
         res = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=15)
@@ -208,12 +304,15 @@ def get_ai_analysis(t):
             return res.json()["candidates"][0]["content"]["parts"][0]["text"].strip().replace("\n", " ")
     except Exception:
         pass
-    return "دخول مبكر في منطقة الماركت كاب الصغير مع تفوق واضح للمشترين وخلو من المطلعين."
+    return "رصد مبكر في منطقة الماركت كاب الصغير مع تفوق المشترين وخلو تام من المطلعين."
 
 # ==========================================
-# 4. المحرك الهجين (المحافظ الرابحة + جواهر اليانصيب)
+# 5. المحرك الشامل
 # ==========================================
 def run_hybrid_radar():
+    # أولاً: فحص الصفقات المفتوحة وإرسال تنبيه فوري عند ضرب الأهداف
+    monitor_active_trades()
+
     history = load_json(HISTORY_FILE, {})
     wallets_db = load_json(WALLETS_FILE, {})
 
@@ -221,8 +320,9 @@ def run_hybrid_radar():
     candidate_cas = set(smart_wallet_hits.keys())
 
     for ep in [
+        "https://api.dexscreener.com/token-profiles/latest/v1",
         "https://api.dexscreener.com/token-boosts/latest/v1",
-        "https://api.dexscreener.com/token-profiles/latest/v1"
+        "https://api.dexscreener.com/token-boosts/top/v1"
     ]:
         try:
             r = requests.get(ep, timeout=12)
@@ -230,6 +330,18 @@ def run_hybrid_radar():
                 for item in r.json():
                     if item.get("chainId") == "solana" and item.get("tokenAddress"):
                         candidate_cas.add(item["tokenAddress"])
+        except Exception:
+            continue
+
+    for query in ["pumpswap", "pump", "raydium", "sol"]:
+        try:
+            r = requests.get(f"https://api.dexscreener.com/latest/dex/search?q={query}", timeout=12)
+            if r.status_code == 200:
+                for p in (r.json().get("pairs") or []):
+                    if p.get("chainId") == "solana":
+                        ca = (p.get("baseToken") or {}).get("address")
+                        if ca:
+                            candidate_cas.add(ca)
         except Exception:
             continue
 
@@ -263,13 +375,14 @@ def run_hybrid_radar():
                 liq = float((pair.get("liquidity") or {}).get("usd", 0))
                 mc = float(pair.get("marketCap") or pair.get("fdv") or 0)
                 created_at = pair.get("pairCreatedAt") or now_ms
-                age_hours = max((now_ms - created_at) / (1000 * 3600), 0.05)
+                age_mins = max(round((now_ms - created_at) / (1000 * 60), 1), 1.0)
+                age_hours = round(age_mins / 60.0, 2)
 
                 price_change = pair.get("priceChange") or {}
                 change_5m = float(price_change.get("m5") or 0)
                 change_1h = float(price_change.get("h1") or 0)
 
-                if change_1h >= 50 and liq >= 20000:
+                if change_1h >= 40 and liq >= MIN_LIQUIDITY and age_hours <= 12:
                     all_valid_pairs.append(pair)
 
                 if price <= 0 or not should_notify(ca, price, history):
@@ -277,11 +390,12 @@ def run_hybrid_radar():
 
                 matched_wallets = smart_wallet_hits.get(ca, [])
                 is_wallet_pick = len(matched_wallets) > 0
+                is_newborn = age_mins <= 45
 
-                max_mc = 350000 if is_wallet_pick else 200000
-                if liq < 18000 or mc < 45000 or mc > max_mc:
+                max_mc = 350000 if is_wallet_pick else 220000
+                if liq < MIN_LIQUIDITY or mc < 35000 or mc > max_mc:
                     continue
-                if age_hours > 2.5:
+                if age_hours > 4.0:
                     continue
 
                 if change_5m < -3.0 or change_1h < -5.0:
@@ -301,22 +415,28 @@ def run_hybrid_radar():
 
                 vol_5m = float((pair.get("volume") or {}).get("m5") or 0)
 
-                if total_5m < 12 or total_1h < 50 or vol_5m < 4000:
-                    continue
+                if is_newborn:
+                    if total_5m < 8 or vol_5m < 2000:
+                        continue
+                    buy_ratio_5m = round((buys_5m / total_5m) * 100)
+                    buy_ratio_1h = round((buys_1h / max(total_1h, 1)) * 100)
+                    if buy_ratio_5m < 58:
+                        continue
+                else:
+                    if total_5m < 10 or total_1h < 40 or vol_5m < 3000:
+                        continue
+                    buy_ratio_5m = round((buys_5m / total_5m) * 100)
+                    buy_ratio_1h = round((buys_1h / total_1h) * 100)
+                    if buy_ratio_5m < 60 or buy_ratio_1h < 58:
+                        continue
 
-                buy_ratio_5m = round((buys_5m / total_5m) * 100)
-                buy_ratio_1h = round((buys_1h / total_1h) * 100)
-
-                if buy_ratio_5m < 62 or buy_ratio_1h < 60:
-                    continue
-
-                # الفحص الصارم (أمان العقد + استبعاد Insiders)
-                is_safe, safety_text = check_rugcheck_strict(ca)
+                is_safe, safety_text = check_rugcheck_strict(ca, require_full_lock=is_newborn)
                 if not is_safe:
                     continue
 
                 base = pair.get("baseToken") or {}
-                score = (len(matched_wallets) * 150) + (buy_ratio_5m * 1.5) + buy_ratio_1h + (vol_5m / 800)
+                newborn_bonus = 120 if is_newborn else 0
+                score = newborn_bonus + (len(matched_wallets) * 150) + (buy_ratio_5m * 1.5) + (vol_5m / 800)
 
                 final_gems.append({
                     "ca": ca,
@@ -326,7 +446,9 @@ def run_hybrid_radar():
                     "price": price,
                     "mc": mc,
                     "liq": liq,
-                    "age": round(age_hours, 1),
+                    "age_mins": age_mins,
+                    "age": age_hours,
+                    "is_newborn": is_newborn,
                     "change_5m": change_5m,
                     "change_1h": change_1h,
                     "buys_1h": buys_1h,
@@ -348,15 +470,15 @@ def run_hybrid_radar():
     top_gems = final_gems[:3]
 
     if not top_gems:
-        print(f"تم فحص السوق وتحديث {len(updated_wallets)} محفظة رابحة. لا توجد فرص نظيفة مطابقة حالياً.")
+        print(f"تم فحص {len(ca_list)} عملة وتحديث {len(updated_wallets)} محفظة رابحة. لا توجد عملات جديدة نظيفة مطابقة حالياً.")
         return
 
     cairo_tz = timezone(timedelta(hours=2))
     now_str = datetime.now(cairo_tz).strftime("%d-%m-%Y %H:%M")
 
     msg_lines = [
-        f"🎰 <b>رادار اليانصيب والمحافظ الرابحة (V3.1) – ({len(top_gems)}) جواهر نظيفة</b>",
-        f"💼 <b>خطة محفظة الـ {PORTFOLIO_TOTAL}$:</b> ادخل بـ <b>{ENTRY_AMOUNT}$</b> فقط لكل عملة (10 طلقات) | المحافظ الرابحة: <b>{len(updated_wallets)} محفظة</b> | <code>{now_str}</code>\n"
+        f"🎰 <b>رادار المواليد الجدد والمحافظ الرابحة (V3.4) – ({len(top_gems)}) جواهر نظيفة</b>",
+        f"💼 <b>خطة محفظة الـ {PORTFOLIO_TOTAL}$:</b> ادخل بـ <b>{ENTRY_AMOUNT}$</b> فقط لكل عملة | المحافظ الرابحة: <b>{len(updated_wallets)} محفظة</b> | <code>{now_str}</code>\n"
     ]
 
     for idx, t in enumerate(top_gems, 1):
@@ -369,19 +491,23 @@ def run_hybrid_radar():
         dex_url = f"https://dexscreener.com/solana/{t['ca']}"
         rug_url = f"https://rugcheck.xyz/tokens/{t['ca']}"
 
-        if t["smart_wallets"]:
+        if t["is_newborn"]:
+            source_tag = f"🍼 <b>مولود جديد نظيف (عمره {t['age_mins']:.0f} دقيقة فقط!):</b> تم رصده لحظة الإنشاء"
+        elif t["smart_wallets"]:
             w_sample = t["smart_wallets"][0]
             gmgn_url = f"https://gmgn.ai/sol/address/{w_sample}"
-            source_tag = f"🐋 <b>إشارة محفظة رابحة ({len(t['smart_wallets'])}):</b> <a href='{gmgn_url}'>{w_sample[:6]}...{w_sample[-4:]}</a> (اضغط لفحص أرباحها)"
+            source_tag = f"🐋 <b>إشارة محفظة رابحة ({len(t['smart_wallets'])}):</b> <a href='{gmgn_url}'>{w_sample[:6]}...{w_sample[-4:]}</a>"
         else:
             source_tag = "🚀 <b>رصد مبكر:</b> انفجار زخم شراء في منطقة الماركت كاب الصغير"
+
+        age_display = f"{t['age_mins']:.0f} دقيقة" if t["age_mins"] < 60 else f"{t['age']} ساعة"
 
         block = (
             f"<b>{idx}) 🔥 {t['symbol']} ({t['name']}) | منصة: {t['dex']}</b>\n"
             f"• {source_tag}\n"
             f"• <b>عقد العملة (CA – اضغط للنسخ):</b>\n<code>{t['ca']}</code>\n"
             f"• <b>سعر الدخول المقترح:</b> <code>{t['price']:.6f}$</code> (5د: <b>{t['change_5m']:+.1f}%</b> | 1س: <b>{t['change_1h']:+.1f}%</b>)\n"
-            f"• <b>الماركت كاب (MC):</b> <b>{t['mc']:,.0f}$</b> | <b>السيولة:</b> {t['liq']:,.0f}$ | <b>العمر:</b> {t['age']} ساعة\n"
+            f"• <b>الماركت كاب (MC):</b> <b>{t['mc']:,.0f}$</b> | <b>السيولة:</b> {t['liq']:,.0f}$ | <b>العمر:</b> {age_display}\n"
             f"• <b>تدفق السيولة:</b> 5د شراء <b>{t['buy_ratio_5m']}%</b> ({t['vol_5m']:,.0f}$) | 1س شراء <b>{t['buy_ratio_1h']}%</b> ({t['buys_1h']} شراء / {t['sells_1h']} بيع)\n"
             f"• <b>درع الأمان (RugCheck):</b> 🛡️ {t['safety']}\n"
             f"• <b>قراءة الرادار:</b> {ai_note}\n"
