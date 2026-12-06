@@ -1,4 +1,15 @@
 {
   "last_update_id": 477393825,
-  "closed_trades": []
+  "closed_trades": [
+    {
+      "symbol": "NYSE",
+      "dex": "PUMPSWAP",
+      "strategy": "MOMENTUM_GEM",
+      "entry": 0.0001402,
+      "exit": 7.573e-05,
+      "net_pct": -47.98,
+      "outcome": "loss",
+      "closed_at": "2026-12-06 20:40"
+    }
+  ]
 }

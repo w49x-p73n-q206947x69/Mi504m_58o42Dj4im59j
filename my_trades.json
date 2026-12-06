@@ -5,9 +5,22 @@
     "dex": "PUMPSWAP",
     "strategy": "MOMENTUM_GEM",
     "entry_price": 0.0001402,
+    "status": "closed",
+    "source": "auto_radar",
+    "alerted": [
+      "sl"
+    ],
+    "opened_at": "2026-12-06 20:05"
+  },
+  {
+    "ca": "DoHoFUfQsY5tKdeiPQhbeLit64WXoxNsvmhcB4Ctpump",
+    "symbol": "PQC",
+    "dex": "PUMPSWAP",
+    "strategy": "SMART_WALLET",
+    "entry_price": 0.0003079,
     "status": "open",
     "source": "auto_radar",
     "alerted": [],
-    "opened_at": "2026-12-06 20:05"
+    "opened_at": "2026-12-06 20:40"
   }
 ]

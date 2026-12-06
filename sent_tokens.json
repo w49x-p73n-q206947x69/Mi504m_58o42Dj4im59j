@@ -18,5 +18,10 @@
     "symbol": "NYSE",
     "price": 0.0001402,
     "timestamp": 1796580319.730616
+  },
+  "DoHoFUfQsY5tKdeiPQhbeLit64WXoxNsvmhcB4Ctpump": {
+    "symbol": "PQC",
+    "price": 0.0003079,
+    "timestamp": 1796582420.8730001
   }
 }
