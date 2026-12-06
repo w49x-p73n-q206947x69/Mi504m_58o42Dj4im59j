@@ -24,5 +24,16 @@
       "sl"
     ],
     "opened_at": "2026-12-06 20:40"
+  },
+  {
+    "ca": "E1euZXxmhJU67yQ1TkrDm4X3uSmwXJruqQWEgJZPpump",
+    "symbol": "Zanara",
+    "dex": "PUMPSWAP",
+    "strategy": "NEWBORN_GEM",
+    "entry_price": 7.505e-05,
+    "status": "open",
+    "source": "auto_radar",
+    "alerted": [],
+    "opened_at": "2026-12-06 21:40"
   }
 ]
