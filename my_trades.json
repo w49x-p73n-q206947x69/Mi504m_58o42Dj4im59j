@@ -59,7 +59,9 @@
     "entry_price": 0.0001863,
     "status": "open",
     "source": "auto_radar",
-    "alerted": [],
+    "alerted": [
+      "2x"
+    ],
     "opened_at": "2026-12-07 02:55"
   },
   {
