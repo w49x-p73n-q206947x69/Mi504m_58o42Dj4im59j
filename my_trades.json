@@ -83,9 +83,11 @@
     "dex": "PUMPSWAP",
     "strategy": "MOMENTUM_GEM",
     "entry_price": 9.406e-05,
-    "status": "open",
+    "status": "closed",
     "source": "auto_radar",
-    "alerted": [],
+    "alerted": [
+      "sl"
+    ],
     "opened_at": "2026-12-07 04:43"
   }
 ]

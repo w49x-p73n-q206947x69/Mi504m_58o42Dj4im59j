@@ -50,6 +50,16 @@
       "net_pct": -38.77,
       "outcome": "loss",
       "closed_at": "2026-12-07 03:10"
+    },
+    {
+      "symbol": "BITCOINER",
+      "dex": "PUMPSWAP",
+      "strategy": "MOMENTUM_GEM",
+      "entry": 9.406e-05,
+      "exit": 5.765e-05,
+      "net_pct": -40.71,
+      "outcome": "loss",
+      "closed_at": "2026-12-07 04:55"
     }
   ]
 }
