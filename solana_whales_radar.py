@@ -12,7 +12,7 @@ except Exception:
     CAIRO_TZ = timezone(timedelta(hours=2))
 
 # ==========================================
-# إعدادات المفاتيح والخطة المالية (V6.6 - توسيع المسح 200+ عملة + حساب الدولار + أهداف ديناميكية)
+# إعدادات المفاتيح والخطة المالية (V6.7 - الفلتر المتوازن + مسح 200+ عملة + حساب الدولار)
 # ==========================================
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
@@ -22,7 +22,7 @@ SOLANA_RPC = os.getenv("SOLANA_RPC_URL") or "https://api.mainnet-beta.solana.com
 PORTFOLIO_TOTAL = 100.0    # رأس المال الأساسي 100$
 ENTRY_AMOUNT = 10.0        # 10 طلقات × 10$ للطلقة
 MAX_OPEN_TRADES = 10       # الحد الأقصى للصفقات المفتوحة بالتوازي (10 × 10$ = 100$)
-MIN_LIQUIDITY = 8500       # الحد الأدنى للسيولة 8,500$
+MIN_LIQUIDITY = 6500       # الحد الأدنى المتوازن للسيولة 6,500$
 FEE_PCT = 2.0              # خصم تقديري 2% لرسوم الشبكة والمنصة
 HISTORY_FILE = "sent_tokens.json"
 WALLETS_FILE = "smart_wallets.json"
@@ -156,7 +156,7 @@ def auto_reset_old_records_once():
     save_json(TRADES_FILE, [])
     save_json(HISTORY_FILE, {})
     send_telegram(
-        f"🧹 <b>تمت الترقية وتصفير السجل تلقائياً (V6.6)!</b>\n"
+        f"🧹 <b>تمت الترقية وتصفير السجل تلقائياً (V6.7)!</b>\n"
         f"• رأس المال الأساسي: <b>{PORTFOLIO_TOTAL:.2f}$</b> (سقف <b>{MAX_OPEN_TRADES}</b> صفقات × <b>{ENTRY_AMOUNT:.0f}$</b>)\n"
         f"• الصفقات المسجلة: <b>0</b> | صافي الربح التراكمي: <b>0.00$</b>"
     )
@@ -322,7 +322,7 @@ def build_stats_report():
 
     if not closed:
         return (
-            "📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V6.6</b>\n\n"
+            "📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V6.7</b>\n\n"
             f"• رأس المال الأساسي: <b>{start_cap:.2f}$</b>\n"
             f"• الرصيد التراكمي الحالي: <b>{start_cap:.2f}$</b> (<b>+0.00$</b>)\n"
             f"• الصفقات المفتوحة حالياً: <b>{open_count}/{MAX_OPEN_TRADES}</b> (مستثمر: <b>{allocated_usd:.0f}$</b>) | المغلقة: <b>0</b>\n\n"
@@ -372,7 +372,7 @@ def build_stats_report():
     bal_icon = "📈" if total_net_usd >= 0 else "📉"
 
     return (
-        f"📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V6.6</b>\n\n"
+        f"📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V6.7</b>\n\n"
         f"• رأس المال الأساسي: <b>{start_cap:.2f}$</b>\n"
         f"• {bal_icon} <b>الرصيد التراكمي الحالي: {current_balance:.2f}$</b> (صافي الربح/الخسارة: <b>{total_net_usd:+.2f}$</b>)\n"
         f"• إجمالي الصفقات المغلقة: <b>{total}</b> (ربح: <b>{len(wins)}</b> ✅ | خسارة: <b>{len(losses)}</b> 🔴 | تعادل: <b>{len(breakevens)}</b> 🔒)\n"
@@ -918,7 +918,7 @@ def scan_all_smart_wallets(wallets_db, vip_db):
     return {k: list(v) for k, v in smart_buys.items()}, {k: list(v) for k, v in vip_buys.items()}
 
 # ==========================================
-# 5. فحص أمان العقد الصارم
+# 5. فحص أمان العقد الصارم المتوازن
 # ==========================================
 def check_rugcheck_strict(ca, require_full_lock=False):
     try:
@@ -956,7 +956,7 @@ def check_rugcheck_strict(ca, require_full_lock=False):
                 return False, f"مرفوض (السيولة غير مقفولة بالكامل: {lp_locked_pct:.0f}%)"
 
             high_risks = [r for r in risks if r.get("level") in ["danger", "error"]]
-            if not high_risks and score <= 1000:
+            if not high_risks and score <= 2500:
                 lock_txt = f"سيولة مقفولة {lp_locked_pct:.0f}%" if lp_locked_pct > 0 else "عقد نظيف"
                 return True, f"ممتاز ({lock_txt} | 0 Insiders | No Freeze)"
         return False, "غير آمن"
@@ -983,7 +983,7 @@ def get_ai_analysis(t):
     return "رصد ذكي بنسبة سيولة مرتفعة مقارنة بالماركت كاب مع عقد خالٍ من التجميد والمطلعين."
 
 # ==========================================
-# 6. المحرك الرئيسي (V6.6 - نطاق مسح موسّع 200+ عملة)
+# 6. المحرك الرئيسي (V6.7 - الفلتر المتوازن ونطاق مسح 200+ عملة)
 # ==========================================
 def run_hybrid_radar():
     if not acquire_lock():
@@ -1090,19 +1090,19 @@ def run_hybrid_radar():
                     is_vip_pick = len(matched_vips) > 0
                     is_wallet_pick = is_vip_pick or len(matched_wallets) > 0
 
-                    min_age = 5 if is_vip_pick else (10 if is_wallet_pick else 15)
-                    max_age_h = 12.0 if is_vip_pick else 8.0
+                    min_age = 3 if is_vip_pick else (5 if is_wallet_pick else 7)
+                    max_age_h = 24.0 if is_vip_pick else 18.0
                     if age_mins < min_age or age_hours > max_age_h:
                         continue
 
-                    min_req_liq = 6000 if is_vip_pick else (7500 if is_wallet_pick else MIN_LIQUIDITY)
+                    min_req_liq = 5000 if is_vip_pick else (6000 if is_wallet_pick else MIN_LIQUIDITY)
                     liq_to_mc_ratio = liq / mc
-                    min_ratio = 0.08 if is_vip_pick else 0.10
-                    max_mc = 700000 if is_vip_pick else (500000 if is_wallet_pick else 400000)
+                    min_ratio = 0.06 if is_vip_pick else 0.08
+                    max_mc = 1000000 if is_vip_pick else (750000 if is_wallet_pick else 600000)
 
                     if liq < min_req_liq or liq_to_mc_ratio < min_ratio:
                         continue
-                    if mc < 20000 or mc > max_mc:
+                    if mc < 15000 or mc > max_mc:
                         continue
 
                     txns = pair.get("txns") or {}
@@ -1120,17 +1120,17 @@ def run_hybrid_radar():
                     vol_5m = float((pair.get("volume") or {}).get("m5") or 0)
 
                     if not is_vip_pick:
-                        if change_5m < -3.0 or change_5m > 55.0 or change_1h < -5.0:
+                        if change_5m < -8.0 or change_5m > 120.0 or change_1h < -12.0:
                             continue
-                        if total_5m < 8 or total_1h < 25 or vol_5m < 1500:
+                        if total_5m < 4 or total_1h < 15 or vol_5m < 600:
                             continue
-                        if buys_5m < sells_5m * 1.25:
+                        if buys_5m < sells_5m * 1.10:
                             continue
 
                     buy_ratio_5m = round((buys_5m / max(total_5m, 1)) * 100)
                     buy_ratio_1h = round((buys_1h / max(total_1h, 1)) * 100)
 
-                    if not is_vip_pick and (buy_ratio_5m < 55 or buy_ratio_1h < 53):
+                    if not is_vip_pick and (buy_ratio_5m < 52 or buy_ratio_1h < 50):
                         continue
 
                     base = pair.get("baseToken") or {}
@@ -1170,7 +1170,7 @@ def run_hybrid_radar():
         if candidates_to_audit:
             with ThreadPoolExecutor(max_workers=5) as ex:
                 future_map = {
-                    ex.submit(check_rugcheck_strict, g["ca"], g["age_mins"] < 45 and not g["vip_wallets"]): g
+                    ex.submit(check_rugcheck_strict, g["ca"], g["age_mins"] < 20 and not g["vip_wallets"]): g
                     for g in candidates_to_audit
                 }
                 for fut in as_completed(future_map):
@@ -1194,7 +1194,7 @@ def run_hybrid_radar():
         now_str = now_cairo_str("%d-%m-%Y %H:%M")
 
         header = (
-            f"🎰 <b>رادار الجواهر والمحافظ التاريخية (V6.6) — ({len(top_gems)}) فرص</b>\n"
+            f"🎰 <b>رادار الجواهر والمحافظ التاريخية (V6.7) — ({len(top_gems)}) فرص</b>\n"
             f"💼 <b>خطة الـ {PORTFOLIO_TOTAL:.0f}$:</b> ادخل بـ <b>{ENTRY_AMOUNT:.0f}$</b> | VIP: <b>{len(updated_vips)}</b> | رابحة: <b>{len(updated_wallets)}</b> | <code>{now_str}</code>"
         )
         send_telegram(header)
