@@ -33,5 +33,10 @@
     "symbol": "BITCOINER",
     "price": 9.406e-05,
     "timestamp": 1796611418.3639433
+  },
+  "3VkxfUKb2nRuTfKxHxg76Cp5LxK2auQJax5pRyvPpump": {
+    "symbol": "TERELAC",
+    "price": 0.0001287,
+    "timestamp": 1796623526.7545567
   }
 }
