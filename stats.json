@@ -60,6 +60,16 @@
       "net_pct": -40.71,
       "outcome": "loss",
       "closed_at": "2026-12-07 04:55"
+    },
+    {
+      "symbol": "TERELAC",
+      "dex": "PUMPSWAP",
+      "strategy": "MOMENTUM_GEM",
+      "entry": 0.0001287,
+      "exit": 0.000101,
+      "net_pct": 48.0,
+      "outcome": "win",
+      "closed_at": "2026-12-07 10:45"
     }
   ]
 }
