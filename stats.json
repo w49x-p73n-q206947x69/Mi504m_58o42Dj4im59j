@@ -40,6 +40,16 @@
       "net_pct": -40.26,
       "outcome": "loss",
       "closed_at": "2026-12-07 02:55"
+    },
+    {
+      "symbol": "SAT",
+      "dex": "RAYDIUM",
+      "strategy": "MOMENTUM_GEM",
+      "entry": 0.0001036,
+      "exit": 6.551e-05,
+      "net_pct": -38.77,
+      "outcome": "loss",
+      "closed_at": "2026-12-07 03:10"
     }
   ]
 }

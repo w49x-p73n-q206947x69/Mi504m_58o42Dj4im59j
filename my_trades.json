@@ -68,9 +68,11 @@
     "dex": "RAYDIUM",
     "strategy": "MOMENTUM_GEM",
     "entry_price": 0.0001036,
-    "status": "open",
+    "status": "closed",
     "source": "auto_radar",
-    "alerted": [],
+    "alerted": [
+      "sl"
+    ],
     "opened_at": "2026-12-07 02:55"
   }
 ]
