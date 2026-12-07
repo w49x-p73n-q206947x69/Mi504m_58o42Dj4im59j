@@ -12,7 +12,7 @@ except Exception:
     CAIRO_TZ = timezone(timedelta(hours=2))
 
 # ==========================================
-# إعدادات المفاتيح والخطة المالية (V6.5 - دقة T2 + سقف الصفقات + حماية RPC 429)
+# إعدادات المفاتيح والخطة المالية (V6.6 - توسيع المسح 200+ عملة + حساب الدولار + أهداف ديناميكية)
 # ==========================================
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
@@ -141,7 +141,7 @@ def calculate_dynamic_targets(mc, liq, buy_ratio_5m=60, is_vip=False):
         }
 
 def auto_reset_old_records_once():
-    """تصفير السجل القديم تلقائياً مرة واحدة عند الترقية إلى V6.5"""
+    """تصفير السجل القديم تلقائياً مرة واحدة فقط"""
     stats = load_json(STATS_FILE, {})
     if stats.get("reset_version") == AUTO_RESET_TAG:
         return
@@ -156,7 +156,7 @@ def auto_reset_old_records_once():
     save_json(TRADES_FILE, [])
     save_json(HISTORY_FILE, {})
     send_telegram(
-        f"🧹 <b>تمت الترقية وتصفير السجل تلقائياً (V6.5)!</b>\n"
+        f"🧹 <b>تمت الترقية وتصفير السجل تلقائياً (V6.6)!</b>\n"
         f"• رأس المال الأساسي: <b>{PORTFOLIO_TOTAL:.2f}$</b> (سقف <b>{MAX_OPEN_TRADES}</b> صفقات × <b>{ENTRY_AMOUNT:.0f}$</b>)\n"
         f"• الصفقات المسجلة: <b>0</b> | صافي الربح التراكمي: <b>0.00$</b>"
     )
@@ -213,7 +213,6 @@ def auto_open_trade(ca, symbol, dex, entry_price, strategy, targets):
         if t.get("ca") == ca:
             return False
 
-    # الالتزام بسقف الـ 10 صفقات مفتوحة بالتوازي (10 × 10$ = 100$)
     if len(open_trades) >= MAX_OPEN_TRADES:
         return False
 
@@ -241,7 +240,6 @@ def record_closed_trade(
     stats = load_json(STATS_FILE, init_stats())
     raw_pct = ((exit_price - entry_price) / entry_price) * 100
 
-    # حساب التوزيع الدقيق: 50% عند T1 + 25% عند T2 + 25% عند السعر النهائي
     if secured_t1 and secured_t2:
         t1_gain_pct = (t1_mult - 1.0) * 100.0
         t2_gain_pct = (t2_mult - 1.0) * 100.0
@@ -324,7 +322,7 @@ def build_stats_report():
 
     if not closed:
         return (
-            "📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V6.5</b>\n\n"
+            "📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V6.6</b>\n\n"
             f"• رأس المال الأساسي: <b>{start_cap:.2f}$</b>\n"
             f"• الرصيد التراكمي الحالي: <b>{start_cap:.2f}$</b> (<b>+0.00$</b>)\n"
             f"• الصفقات المفتوحة حالياً: <b>{open_count}/{MAX_OPEN_TRADES}</b> (مستثمر: <b>{allocated_usd:.0f}$</b>) | المغلقة: <b>0</b>\n\n"
@@ -374,7 +372,7 @@ def build_stats_report():
     bal_icon = "📈" if total_net_usd >= 0 else "📉"
 
     return (
-        f"📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V6.5</b>\n\n"
+        f"📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V6.6</b>\n\n"
         f"• رأس المال الأساسي: <b>{start_cap:.2f}$</b>\n"
         f"• {bal_icon} <b>الرصيد التراكمي الحالي: {current_balance:.2f}$</b> (صافي الربح/الخسارة: <b>{total_net_usd:+.2f}$</b>)\n"
         f"• إجمالي الصفقات المغلقة: <b>{total}</b> (ربح: <b>{len(wins)}</b> ✅ | خسارة: <b>{len(losses)}</b> 🔴 | تعادل: <b>{len(breakevens)}</b> 🔒)\n"
@@ -551,7 +549,6 @@ def check_telegram_commands():
                 return
             max_id = max(u.get("update_id", 0) for u in updates)
 
-            # مسح الرسائل فوراً من خوادم تليجرام لمنع التكرار نهائياً
             requests.get(url, params={"offset": max_id + 1, "timeout": 1}, timeout=5)
 
             if max_id > last_id:
@@ -819,7 +816,6 @@ def discover_winning_wallets(top_pairs, wallets_db, vip_db):
                         pre_amt = pre_map.get(owner, 0.0)
 
                         if post_amt > 0 and pre_amt == 0:
-                            # حساب SOL المنفق من محفظة المشتري الفعلية وليس فقط accountKeys[0]
                             sol_spent = 0.0
                             if owner in account_keys:
                                 idx_owner = account_keys.index(owner)
@@ -908,7 +904,6 @@ def scan_all_smart_wallets(wallets_db, vip_db):
     if not tasks:
         return {}, {}
 
-    # max_workers=3 لتجنب حظر 429 على عقدة Solana المجانية
     with ThreadPoolExecutor(max_workers=3) as executor:
         future_map = {executor.submit(_check_single_wallet, w, is_v): (w, is_v) for w, is_v in tasks}
         for future in as_completed(future_map):
@@ -988,7 +983,7 @@ def get_ai_analysis(t):
     return "رصد ذكي بنسبة سيولة مرتفعة مقارنة بالماركت كاب مع عقد خالٍ من التجميد والمطلعين."
 
 # ==========================================
-# 6. المحرك الرئيسي (V6.5)
+# 6. المحرك الرئيسي (V6.6 - نطاق مسح موسّع 200+ عملة)
 # ==========================================
 def run_hybrid_radar():
     if not acquire_lock():
@@ -1013,13 +1008,20 @@ def run_hybrid_radar():
             "https://api.dexscreener.com/token-boosts/top/v1",
             "https://api.dexscreener.com/latest/dex/search?q=pumpswap",
             "https://api.dexscreener.com/latest/dex/search?q=pump",
-            "https://api.dexscreener.com/latest/dex/search?q=raydium"
+            "https://api.dexscreener.com/latest/dex/search?q=raydium",
+            "https://api.dexscreener.com/latest/dex/search?q=sol",
+            "https://api.dexscreener.com/latest/dex/search?q=meme",
+            "https://api.dexscreener.com/latest/dex/search?q=ai",
+            "https://api.dexscreener.com/latest/dex/search?q=dog",
+            "https://api.dexscreener.com/latest/dex/search?q=cat",
+            "https://api.dexscreener.com/latest/dex/search?q=pepe"
         ]
 
         def fetch_ep(url):
             found = []
+            headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
             try:
-                r = requests.get(url, timeout=10)
+                r = requests.get(url, headers=headers, timeout=10)
                 if r.status_code == 200:
                     data = r.json()
                     if isinstance(data, list):
@@ -1192,7 +1194,7 @@ def run_hybrid_radar():
         now_str = now_cairo_str("%d-%m-%Y %H:%M")
 
         header = (
-            f"🎰 <b>رادار الجواهر والمحافظ التاريخية (V6.5) — ({len(top_gems)}) فرص</b>\n"
+            f"🎰 <b>رادار الجواهر والمحافظ التاريخية (V6.6) — ({len(top_gems)}) فرص</b>\n"
             f"💼 <b>خطة الـ {PORTFOLIO_TOTAL:.0f}$:</b> ادخل بـ <b>{ENTRY_AMOUNT:.0f}$</b> | VIP: <b>{len(updated_vips)}</b> | رابحة: <b>{len(updated_wallets)}</b> | <code>{now_str}</code>"
         )
         send_telegram(header)
