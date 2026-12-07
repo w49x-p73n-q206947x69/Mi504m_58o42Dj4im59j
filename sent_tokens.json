@@ -28,5 +28,10 @@
     "symbol": "SAT",
     "price": 0.0001036,
     "timestamp": 1796604935.8616488
+  },
+  "CKwQRjstPx26hpUQ4smZHAPziNTemFERyMq5qiwhpump": {
+    "symbol": "BITCOINER",
+    "price": 9.406e-05,
+    "timestamp": 1796611418.3639433
   }
 }

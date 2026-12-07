@@ -76,5 +76,16 @@
       "sl"
     ],
     "opened_at": "2026-12-07 02:55"
+  },
+  {
+    "ca": "CKwQRjstPx26hpUQ4smZHAPziNTemFERyMq5qiwhpump",
+    "symbol": "BITCOINER",
+    "dex": "PUMPSWAP",
+    "strategy": "MOMENTUM_GEM",
+    "entry_price": 9.406e-05,
+    "status": "open",
+    "source": "auto_radar",
+    "alerted": [],
+    "opened_at": "2026-12-07 04:43"
   }
 ]
