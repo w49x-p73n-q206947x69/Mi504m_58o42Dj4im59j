@@ -37,5 +37,16 @@
       "sl"
     ],
     "opened_at": "2026-12-06 21:40"
+  },
+  {
+    "ca": "mgR1XByapRb8ZYbru6K48EHpkhyb9qmeqtDsomnpump",
+    "symbol": "IRL",
+    "dex": "PUMPSWAP",
+    "strategy": "NEWBORN_GEM",
+    "entry_price": 0.000117,
+    "status": "open",
+    "source": "auto_radar",
+    "alerted": [],
+    "opened_at": "2026-12-07 02:00"
   }
 ]
