@@ -12,7 +12,7 @@ except Exception:
     CAIRO_TZ = timezone(timedelta(hours=2))
 
 # ==========================================
-# إعدادات المفاتيح والخطة المالية (V7.1 - قفل سيولة 100% + مسح 220+ عملة + نخبة VIP ذاتية التطهير)
+# إعدادات المفاتيح والخطة المالية (V7.2 - قفل سيولة 100% + نخبة VIP متعددة الأرباح فقط)
 # ==========================================
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
@@ -154,7 +154,7 @@ def auto_reset_old_records_once():
     save_json(TRADES_FILE, [])
     save_json(HISTORY_FILE, {})
     send_telegram(
-        f"🧹 <b>تمت الترقية وتصفير السجل تلقائياً (V7.1)!</b>\n"
+        f"🧹 <b>تمت الترقية وتصفير السجل تلقائياً (V7.2)!</b>\n"
         f"• رأس المال الأساسي: <b>{PORTFOLIO_TOTAL:.2f}$</b> (سقف <b>{MAX_OPEN_TRADES}</b> صفقات × <b>{ENTRY_AMOUNT:.0f}$</b>)\n"
         f"• الصفقات المسجلة: <b>0</b> | صافي الربح التراكمي: <b>0.00$</b>"
     )
@@ -357,7 +357,7 @@ def build_stats_report():
 
     if not closed:
         return (
-            "📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V7.1</b>\n\n"
+            "📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V7.2</b>\n\n"
             f"• رأس المال الأساسي: <b>{start_cap:.2f}$</b>\n"
             f"• الرصيد التراكمي الحالي: <b>{start_cap:.2f}$</b> (<b>+0.00$</b>)\n"
             f"• الصفقات المفتوحة حالياً: <b>{open_count}/{MAX_OPEN_TRADES}</b> (مستثمر: <b>{allocated_usd:.0f}$</b>) | المغلقة: <b>0</b>\n\n"
@@ -407,7 +407,7 @@ def build_stats_report():
     bal_icon = "📈" if total_net_usd >= 0 else "📉"
 
     return (
-        f"📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V7.1</b>\n\n"
+        f"📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V7.2</b>\n\n"
         f"• رأس المال الأساسي: <b>{start_cap:.2f}$</b>\n"
         f"• {bal_icon} <b>الرصيد التراكمي الحالي: {current_balance:.2f}$</b> (صافي الربح/الخسارة: <b>{total_net_usd:+.2f}$</b>)\n"
         f"• إجمالي الصفقات المغلقة: <b>{total}</b> (ربح: <b>{len(wins)}</b> ✅ | خسارة: <b>{len(losses)}</b> 🔴 | تعادل: <b>{len(breakevens)}</b> 🔒)\n"
@@ -446,6 +446,7 @@ def handle_add_vip_command(parts):
     vips[addr] = {
         "label": label,
         "wins": 2,
+        "manual": True,
         "consecutive_losses": 0,
         "last_active": time.time(),
         "banned": False,
@@ -473,6 +474,10 @@ def handle_del_vip_command(parts):
     else:
         send_telegram("❌ هذه المحفظة غير موجودة في قائمة VIP.")
 
+def handle_clear_vips_command():
+    save_json(VIP_WALLETS_FILE, {})
+    send_telegram("🧹 <b>تم مسح قائمة VIP بالكامل!</b> سيقوم الرادار بملئها من جديد بالمحافظ متعددة الأرباح (2+ عملات رابحة) فقط.")
+
 def build_vips_report():
     vips = load_json(VIP_WALLETS_FILE, {})
     wallets = load_json(WALLETS_FILE, {})
@@ -480,7 +485,7 @@ def build_vips_report():
     banned_count = len(vips) - len(active_vips)
 
     if not active_vips and not wallets:
-        return "👑 <b>قائمة محافظ النخبة قيد التجميع السريع حالياً...</b>"
+        return "👑 <b>قائمة محافظ النخبة قيد التجميع السريع حالياً (بشرط ربحين على الأقل)...</b>"
     lines = [f"👑 <b>محافظ النخبة النشطة (VIP: {len(active_vips)} | مطرودة: {banned_count} | قيد الترقية: {len(wallets)}):</b>\n"]
     sorted_vips = sorted(active_vips.items(), key=lambda x: x[1].get("wins", 1), reverse=True)
     for idx, (addr, info) in enumerate(sorted_vips[:15], 1):
@@ -633,6 +638,9 @@ def check_telegram_commands():
                     handle_add_vip_command(parts)
                 elif cmd in ["/del_vip", "del_vip", "حذف_محفظة"]:
                     handle_del_vip_command(parts)
+                elif cmd in ["/clear_vips", "clear_vips", "مسح_المحافظ"] and "clear_vips" not in processed_cmds:
+                    handle_clear_vips_command()
+                    processed_cmds.add("clear_vips")
                 elif cmd in ["/vips", "vips", "المحافظ"] and "vips" not in processed_cmds:
                     send_telegram(build_vips_report())
                     processed_cmds.add("vips")
@@ -782,7 +790,7 @@ def monitor_active_trades():
         send_telegram("🔔 <b>تنبيه عاجل من مراقب صفقاتك:</b>\n\n" + "\n\n".join(alerts))
 
 # ==========================================
-# 4. محرك التجميع السريع + التطهير التلقائي للخمول والخسائر
+# 4. محرك التجميع الصارم (يشترط 2+ عملات رابحة للترقية لـ VIP + طرد الخامل والفاشل)
 # ==========================================
 def rpc_batch_transactions(signatures):
     if not signatures:
@@ -813,11 +821,14 @@ def discover_winning_wallets(top_pairs, wallets_db, vip_db):
         if (now_ts - info.get("last_seen", 0)) < (7 * 86400)
     }
 
+    # تطهير قائمة VIP: طرد المحظورة أو الخاملة > 4 أيام أو التلقائية ذات الربح الواحد فقط (< 2W)
     cleaned_vip = {}
     for w, info in vip_db.items():
         if info.get("banned"):
             if now_ts < info.get("banned_until", 0):
                 cleaned_vip[w] = info
+            continue
+        if not info.get("manual") and info.get("wins", 1) < 2:
             continue
         last_act = info.get("last_active") or now_ts
         if (now_ts - last_act) <= (4 * 86400):
@@ -836,9 +847,6 @@ def discover_winning_wallets(top_pairs, wallets_db, vip_db):
         curr_tok = (pair.get("baseToken") or {}).get("symbol", "GEM")
         created_ms = pair.get("pairCreatedAt") or 0
         created_sec = created_ms / 1000.0
-        change_1h = float((pair.get("priceChange") or {}).get("h1") or 0)
-        change_24h = float((pair.get("priceChange") or {}).get("h24") or 0)
-        mc = float(pair.get("marketCap") or pair.get("fdv") or 0)
 
         if not pair_addr or not target_ca or created_sec <= 0:
             continue
@@ -852,6 +860,7 @@ def discover_winning_wallets(top_pairs, wallets_db, vip_db):
             res = requests.post(SOLANA_RPC, json=payload, timeout=8).json()
             raw_sigs = res.get("result") or []
 
+            # فحص المشترين الأوائل فقط خلال أول 45 دقيقة من الإطلاق
             early_sigs = [
                 s["signature"] for s in raw_sigs
                 if not s.get("err") and s.get("blockTime")
@@ -915,16 +924,15 @@ def discover_winning_wallets(top_pairs, wallets_db, vip_db):
                                 wallets_db[owner]["last_seen"] = now_ts
 
                             total_wins = wallets_db[owner]["wins"]
-                            is_proven_multi = (total_wins >= 2)
-                            is_mega_snipe = (0.25 <= sol_spent <= 5.0) and (change_24h >= 150 or change_1h >= 100 or mc >= 200000)
-
+                            # يشترط الربح في عملتين مختلفتين رابحتين على الأقل للترقية لـ VIP
                             active_vips_count = len([v for v in vip_db.values() if not v.get("banned")])
-                            if (is_proven_multi or is_mega_snipe) and active_vips_count < 40:
+                            if total_wins >= 2 and active_vips_count < 40:
                                 tok_list_str = "+".join((wallets_db[owner].get("tokens") or [curr_tok])[-3:])
                                 if owner not in vip_db:
                                     vip_db[owner] = {
                                         "label": f"Pro_{tok_list_str} ({total_wins}W)",
                                         "wins": total_wins,
+                                        "manual": False,
                                         "consecutive_losses": 0,
                                         "last_active": now_ts,
                                         "banned": False,
@@ -1045,7 +1053,6 @@ def check_rugcheck_strict(ca, is_vip_pick=False):
                     if "TransferFee" in str(ext):
                         return False, "مرفوض (عملة Token-2022 بضريبة تحويل)"
 
-            # السماح بحد أقصى شبكة صغيرة واحدة وحظر الشبكات المتعددة الخطيرة
             insiders = data.get("insiderNetworks") or []
             if len(insiders) > 1:
                 return False, f"مرفوض (رصد {len(insiders)} شبكات Insiders)"
@@ -1064,7 +1071,6 @@ def check_rugcheck_strict(ca, is_vip_pick=False):
                 if pct > lp_locked_pct:
                     lp_locked_pct = pct
 
-            # الحفاظ على شرط قفل السيولة الصارم (80% - 100%)
             min_lock = 70 if is_vip_pick else 80
             if lp_locked_pct < min_lock:
                 return False, f"مرفوض (السيولة غير مقفولة بالكامل: {lp_locked_pct:.0f}%)"
@@ -1094,7 +1100,7 @@ def get_ai_analysis(t):
     return "رصد ذكي بسيولة مقفولة بالكامل وعقد خالٍ من التجميد والطباعة."
 
 # ==========================================
-# 6. المحرك الرئيسي (V7.1 - 220+ عملة + قفل سيولة 100%)
+# 6. المحرك الرئيسي (V7.2)
 # ==========================================
 def fetch_geckoterminal_new_cas():
     found = []
@@ -1136,7 +1142,6 @@ def run_hybrid_radar():
         candidate_cas = set(smart_wallet_hits.keys()) | set(vip_wallet_hits.keys())
         candidate_cas.update(fetch_geckoterminal_new_cas())
 
-        # إعادة جميع مصادر البحث الـ 12 الكاملة لرفع المسح إلى 220+ عملة
         endpoints = [
             "https://api.dexscreener.com/token-profiles/latest/v1",
             "https://api.dexscreener.com/token-boosts/latest/v1",
@@ -1226,7 +1231,6 @@ def run_hybrid_radar():
                     is_vip_pick = len(matched_vips) > 0
                     is_wallet_pick = is_vip_pick or len(matched_wallets) > 0
 
-                    # التركيز على العملات الناضجة نسبياً (من 8 دقائق إلى 24 ساعة) ذات السيولة المقفولة
                     min_age = 3 if is_vip_pick else (5 if is_wallet_pick else 8)
                     max_age_h = 24.0
                     if age_mins < min_age or age_hours > max_age_h:
@@ -1333,7 +1337,7 @@ def run_hybrid_radar():
         now_str = now_cairo_str("%d-%m-%Y %H:%M")
 
         header = (
-            f"🎰 <b>رادار الجواهر ومحافظ النخبة (V7.1) — ({len(top_gems)}) فرص</b>\n"
+            f"🎰 <b>رادار الجواهر ومحافظ النخبة (V7.2) — ({len(top_gems)}) فرص</b>\n"
             f"💼 <b>خطة الـ {PORTFOLIO_TOTAL:.0f}$:</b> ادخل بـ <b>{ENTRY_AMOUNT:.0f}$</b> | VIP نشطة: <b>{active_vip_count}</b> | رابحة: <b>{len(updated_wallets)}</b> | <code>{now_str}</code>"
         )
         send_telegram(header)
