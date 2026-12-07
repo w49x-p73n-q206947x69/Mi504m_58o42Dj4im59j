@@ -30,6 +30,16 @@
       "net_pct": -100.27,
       "outcome": "loss",
       "closed_at": "2026-12-06 22:15"
+    },
+    {
+      "symbol": "IRL",
+      "dex": "PUMPSWAP",
+      "strategy": "NEWBORN_GEM",
+      "entry": 0.000117,
+      "exit": 7.224e-05,
+      "net_pct": -40.26,
+      "outcome": "loss",
+      "closed_at": "2026-12-07 02:55"
     }
   ]
 }

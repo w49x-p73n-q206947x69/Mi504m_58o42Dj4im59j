@@ -44,9 +44,33 @@
     "dex": "PUMPSWAP",
     "strategy": "NEWBORN_GEM",
     "entry_price": 0.000117,
+    "status": "closed",
+    "source": "auto_radar",
+    "alerted": [
+      "sl"
+    ],
+    "opened_at": "2026-12-07 02:00"
+  },
+  {
+    "ca": "467MibxQuzAGcHPCyCrisDMkgq457Do2fR42E12qpump",
+    "symbol": "SCHROD",
+    "dex": "PUMPSWAP",
+    "strategy": "NEWBORN_GEM",
+    "entry_price": 0.0001863,
     "status": "open",
     "source": "auto_radar",
     "alerted": [],
-    "opened_at": "2026-12-07 02:00"
+    "opened_at": "2026-12-07 02:55"
+  },
+  {
+    "ca": "6NbLeQbCL9Riqp82dQwCft1Ki9B92SZ1xYkFuARV3X6H",
+    "symbol": "SAT",
+    "dex": "RAYDIUM",
+    "strategy": "MOMENTUM_GEM",
+    "entry_price": 0.0001036,
+    "status": "open",
+    "source": "auto_radar",
+    "alerted": [],
+    "opened_at": "2026-12-07 02:55"
   }
 ]
