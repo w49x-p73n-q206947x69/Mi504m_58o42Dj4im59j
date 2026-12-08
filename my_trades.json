@@ -22,5 +22,26 @@
       "sl"
     ],
     "opened_at": "2026-12-08 20:50"
+  },
+  {
+    "ca": "BBrfbq5MpD2z6eurn9TrSsJWNEmgMEmdZYbRjZRXQRUr",
+    "symbol": "QWANTA",
+    "dex": "METEORA",
+    "strategy": "BALANCED_GEM",
+    "entry_price": 9.58e-05,
+    "invested_usd": 10.0,
+    "targets": {
+      "profile": "عملة متوسطة (أهداف متوازنة)",
+      "be_mult": 1.45,
+      "t1_mult": 2.0,
+      "t2_mult": 5.0,
+      "t3_mult": 15.0,
+      "sl_mult": 0.82
+    },
+    "source_wallets": [],
+    "status": "open",
+    "source": "auto_radar",
+    "alerted": [],
+    "opened_at": "2026-12-09 01:00"
   }
 ]
