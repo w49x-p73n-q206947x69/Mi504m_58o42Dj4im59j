@@ -233,5 +233,16 @@
     "last_active": 1796733617.999774,
     "banned": false,
     "added_at": "2026-12-08 14:40"
+  },
+  "AVaCatp2uqVVUrv7p1Q61KTZFCehXDQZ3Xboyg3Jj8yS": {
+    "label": "Whale_URANUS",
+    "wins": 1,
+    "roi_pct": 93.8,
+    "max_hit_pct": 93.8,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1796734829.2389593,
+    "banned": false,
+    "added_at": "2026-12-08 15:00"
   }
 }
