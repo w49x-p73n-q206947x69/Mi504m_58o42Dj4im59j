@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "ca": "seih88PkJUA1mi1KbqJpzKujmaDPsmomBDW5iqr4udn",
+    "symbol": "jim",
+    "dex": "RAYDIUM",
+    "strategy": "BALANCED_GEM",
+    "entry_price": 0.0001655,
+    "invested_usd": 10.0,
+    "targets": {
+      "profile": "عملة متوسطة (أهداف متوازنة)",
+      "be_mult": 1.45,
+      "t1_mult": 2.0,
+      "t2_mult": 5.0,
+      "t3_mult": 15.0,
+      "sl_mult": 0.82
+    },
+    "source_wallets": [],
+    "status": "open",
+    "source": "auto_radar",
+    "alerted": [],
+    "opened_at": "2026-12-08 20:50"
+  }
+]
