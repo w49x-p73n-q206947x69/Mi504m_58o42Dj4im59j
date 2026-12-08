@@ -256,5 +256,16 @@
   "6NNRgvK7idfj7r5PM7uP74nAzyMcFztchhSrHQ1SEmRu": {
     "banned": true,
     "banned_until": 1797357931.5048714
+  },
+  "9zAA2pRY428gc5ohTjrtYBm868iGVwu7EYMJZF7FbweA": {
+    "label": "Whale_ALM",
+    "wins": 1,
+    "roi_pct": 173.2,
+    "max_hit_pct": 173.2,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1796769027.0623167,
+    "banned": false,
+    "added_at": "2026-12-09 00:30"
   }
 }
