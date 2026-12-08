@@ -3,49 +3,33 @@ import json
 import time
 import requests
 from datetime import datetime, timezone, timedelta
-from concurrent.futures import ThreadPoolExecutor, as_completed
-
-try:
-    from zoneinfo import ZoneInfo
-    CAIRO_TZ = ZoneInfo("Africa/Cairo")
-except Exception:
-    CAIRO_TZ = timezone(timedelta(hours=2))
 
 # ==========================================
-# إعدادات المفاتيح والخطة المالية (V8.8 - التدقيق المالي الصارم 25 معاملة + درع LP/Insiders + WSOL/USDC)
+# إعدادات المفاتيح والخطة المالية (V5.1 - إصلاح SyntaxError + فلاتر متوازنة + دعم PumpSwap)
 # ==========================================
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 SOLANA_RPC = os.getenv("SOLANA_RPC_URL") or "https://api.mainnet-beta.solana.com"
 
-PORTFOLIO_TOTAL = 100.0    # رأس المال الأساسي 100$
-ENTRY_AMOUNT = 10.0        # 10 طلقات × 10$ للطلقة
-MAX_OPEN_TRADES = 10       # الحد الأقصى للصفقات المفتوحة بالتوازي (10 × 10$ = 100$)
-MIN_LIQUIDITY = 2500       # الحد الأدنى للسيولة 2,500$
-FEE_PCT = 2.0              # خصم تقديري 2% لرسوم الشبكة والمنصة
-
+PORTFOLIO_TOTAL = 100
+ENTRY_AMOUNT = 10          # 10 طلقات × 10$
+MIN_LIQUIDITY = 5000       # الحد الأدنى للسيولة 5,000$
+FEE_PCT = 2.0              # خصم تقديري 2% لرسوم Solana + المنصة (Slippage & Gas)
 HISTORY_FILE = "sent_tokens.json"
 WALLETS_FILE = "smart_wallets.json"
-VIP_WALLETS_FILE = "vip_wallets.json"
 TRADES_FILE = "my_trades.json"
 STATS_FILE = "stats.json"
-LOCK_FILE = "radar.lock"
 COOLDOWN_SECONDS = 21600   # منع تكرار إرسال نفس العملة لمدة 6 ساعات
-AUTO_RESET_TAG = "v6.5_pro_edition"
 
 SOL_MINT = "So11111111111111111111111111111111111111112"
 USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
 USDT_MINT = "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
-TOKEN_2022_PROGRAM = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
 IGNORED_MINTS = {SOL_MINT, USDC_MINT, USDT_MINT}
 
 # ==========================================
-# 1. أدوات المساعدة والكتابة الذرية الآمنة
+# 1. أدوات المساعدة وتنسيق الأسعار
 # ==========================================
-def now_cairo_str(fmt="%Y-%m-%d %H:%M"):
-    return datetime.now(CAIRO_TZ).strftime(fmt)
-
 def fmt_price(p):
     if p <= 0:
         return "0.00"
@@ -65,33 +49,10 @@ def load_json(path, default):
     return default
 
 def save_json(path, data):
-    tmp_path = f"{path}.tmp"
-    with open(tmp_path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
-    os.replace(tmp_path, path)
 
-def acquire_lock():
-    if os.path.exists(LOCK_FILE):
-        try:
-            if time.time() - os.path.getmtime(LOCK_FILE) < 120:
-                return False
-        except Exception:
-            pass
-    try:
-        with open(LOCK_FILE, "w") as f:
-            f.write(str(os.getpid()))
-    except Exception:
-        pass
-    return True
-
-def release_lock():
-    try:
-        if os.path.exists(LOCK_FILE):
-            os.remove(LOCK_FILE)
-    except Exception:
-        pass
-
-def should_notify(ca, history):
+def should_notify(ca, current_price, history):
     if ca not in history:
         return True
     elapsed = time.time() - history[ca].get("timestamp", 0)
@@ -107,276 +68,68 @@ def send_telegram(text):
             "text": text,
             "parse_mode": "HTML",
             "disable_web_page_preview": True
-        }, timeout=12)
+        }, timeout=15)
     except Exception:
         pass
 
-def calculate_dynamic_targets(mc, liq, buy_ratio_5m=60, is_vip=False):
-    if is_vip or mc < 60000:
-        return {
-            "profile": "عملة صغيرة / صيد حوت (أهداف طموحة)",
-            "be_mult": 1.60,
-            "t1_mult": 2.50,
-            "t2_mult": 7.00,
-            "t3_mult": 25.00,
-            "sl_mult": 0.78
-        }
-    elif mc <= 180000:
-        return {
-            "profile": "عملة متوسطة (أهداف متوازنة)",
-            "be_mult": 1.45,
-            "t1_mult": 2.00,
-            "t2_mult": 5.00,
-            "t3_mult": 15.00,
-            "sl_mult": 0.82
-        }
-    else:
-        return {
-            "profile": "عملة كبيرة (جني سريع وحماية مشددة)",
-            "be_mult": 1.30,
-            "t1_mult": 1.70,
-            "t2_mult": 3.50,
-            "t3_mult": 8.00,
-            "sl_mult": 0.85
-        }
-
-def auto_reset_old_records_once():
-    stats = load_json(STATS_FILE, {})
-    if stats.get("reset_version") == AUTO_RESET_TAG:
-        return
-    last_uid = stats.get("last_update_id", 0)
-    clean_stats = {
-        "reset_version": AUTO_RESET_TAG,
-        "last_update_id": last_uid,
-        "starting_capital": PORTFOLIO_TOTAL,
-        "closed_trades": []
-    }
-    save_json(STATS_FILE, clean_stats)
-    save_json(TRADES_FILE, [])
-    save_json(HISTORY_FILE, {})
-
-def get_tokens_batch_info(ca_list):
-    result_map = {}
-    unique_cas = list(dict.fromkeys([c.strip() for c in ca_list if c and c.strip()]))
-    for i in range(0, len(unique_cas), 30):
-        batch = ",".join(unique_cas[i:i+30])
-        try:
-            res = requests.get(f"https://api.dexscreener.com/latest/dex/tokens/{batch}", timeout=12)
-            if res.status_code == 200:
-                pairs = [p for p in (res.json().get("pairs") or []) if p.get("chainId") == "solana"]
-                for p in pairs:
-                    ca = (p.get("baseToken") or {}).get("address")
-                    if not ca:
-                        continue
-                    liq = float((p.get("liquidity") or {}).get("usd", 0))
-                    mc = float(p.get("marketCap") or p.get("fdv") or 0)
-                    if ca not in result_map or liq > result_map[ca]["liq"]:
-                        result_map[ca] = {
-                            "price": float(p.get("priceUsd") or 0),
-                            "symbol": (p.get("baseToken") or {}).get("symbol", "TOKEN"),
-                            "dex": p.get("dexId", "PUMPSWAP").upper(),
-                            "liq": liq,
-                            "mc": mc
-                        }
-        except Exception:
-            continue
-    return result_map
-
-def get_token_live_info(ca):
-    info = get_tokens_batch_info([ca]).get(ca)
-    if info:
-        return info["price"], info["symbol"], info["dex"], info["mc"], info["liq"]
-    return 0.0, "TOKEN", "PUMPSWAP", 50000.0, 10000.0
-
 # ==========================================
-# 2. نظام الإحصائيات بالدولار ($) + المحافظ التاريخية VIP + أوامر تليجرام
+# 2. نظام الإحصائيات الدائم والرد على أمر /stats
 # ==========================================
 def init_stats():
     return {
-        "reset_version": AUTO_RESET_TAG,
         "last_update_id": 0,
-        "starting_capital": PORTFOLIO_TOTAL,
         "closed_trades": []
     }
 
-def auto_open_trade(ca, symbol, dex, entry_price, strategy, targets, source_wallets=None):
-    trades = load_json(TRADES_FILE, [])
-    open_trades = [t for t in trades if t.get("status") == "open"]
-
-    for t in open_trades:
-        if t.get("ca") == ca:
-            return False
-
-    if len(open_trades) >= MAX_OPEN_TRADES:
-        return False
-
-    trades.append({
-        "ca": ca,
-        "symbol": symbol,
-        "dex": dex,
-        "strategy": strategy,
-        "entry_price": entry_price,
-        "invested_usd": ENTRY_AMOUNT,
-        "targets": targets,
-        "source_wallets": source_wallets or [],
-        "status": "open",
-        "source": "auto_radar",
-        "alerted": [],
-        "opened_at": now_cairo_str()
-    })
-    save_json(TRADES_FILE, trades)
-    return True
-
-def update_vip_reputation(source_wallets, is_win):
-    if not source_wallets:
-        return
-    vip_db = load_json(VIP_WALLETS_FILE, {})
-    wallets_db = load_json(WALLETS_FILE, {})
-    now_ts = time.time()
-    changed_vip = False
-    changed_w = False
-
-    for w in source_wallets:
-        if w in vip_db and not vip_db[w].get("banned"):
-            if is_win:
-                vip_db[w]["wins"] = vip_db[w].get("wins", 1) + 1
-                vip_db[w]["consecutive_losses"] = 0
-                vip_db[w]["last_active"] = now_ts
-                changed_vip = True
-            else:
-                losses = vip_db[w].get("consecutive_losses", 0) + 1
-                vip_db[w]["consecutive_losses"] = losses
-                if losses >= 2:
-                    vip_db[w]["banned"] = True
-                    vip_db[w]["banned_until"] = now_ts + (14 * 86400)
-                changed_vip = True
-
-        if w in wallets_db and not is_win:
-            wallets_db.pop(w, None)
-            changed_w = True
-
-    if changed_vip:
-        save_json(VIP_WALLETS_FILE, vip_db)
-    if changed_w:
-        save_json(WALLETS_FILE, wallets_db)
-
-def record_closed_trade(
-    symbol, dex, strategy, entry_price, exit_price,
-    invested_usd=ENTRY_AMOUNT, secured_t1=False, t1_mult=2.0,
-    secured_t2=False, t2_mult=5.0, is_be=False, source_wallets=None
-):
+def record_closed_trade(symbol, dex, strategy, entry_price, exit_price, peak_price):
     stats = load_json(STATS_FILE, init_stats())
     raw_pct = ((exit_price - entry_price) / entry_price) * 100
+    net_pct = round(raw_pct - FEE_PCT, 2)
+    peak_pct = round(((peak_price - entry_price) / entry_price) * 100, 1)
 
-    if secured_t1 and secured_t2:
-        t1_gain_pct = (t1_mult - 1.0) * 100.0
-        t2_gain_pct = (t2_mult - 1.0) * 100.0
-        blended_pct = (t1_gain_pct * 0.50) + (t2_gain_pct * 0.25) + (raw_pct * 0.25)
-        net_pct = round(blended_pct - FEE_PCT, 2)
-    elif secured_t1:
-        t1_gain_pct = (t1_mult - 1.0) * 100.0
-        blended_pct = (t1_gain_pct * 0.50) + (raw_pct * 0.50)
-        net_pct = round(blended_pct - FEE_PCT, 2)
-    elif is_be:
-        net_pct = round(max(raw_pct, 0.0) - FEE_PCT, 2)
-    else:
-        net_pct = round(raw_pct - FEE_PCT, 2)
-
-    net_usd = round((invested_usd * net_pct) / 100.0, 2)
-
-    if net_usd > 0.30:
+    if net_pct > 5.0:
         outcome = "win"
-        update_vip_reputation(source_wallets, is_win=True)
-    elif net_usd >= -0.30:
+    elif net_pct >= -2.0:
         outcome = "breakeven"
     else:
         outcome = "loss"
-        update_vip_reputation(source_wallets, is_win=False)
 
-    stats.setdefault("closed_trades", []).append({
+    stats["closed_trades"].append({
         "symbol": symbol,
         "dex": dex,
         "strategy": strategy,
         "entry": entry_price,
         "exit": exit_price,
-        "invested_usd": invested_usd,
-        "net_usd": net_usd,
+        "peak_pct": peak_pct,
         "net_pct": net_pct,
         "outcome": outcome,
-        "closed_at": now_cairo_str()
+        "closed_at": datetime.now(timezone(timedelta(hours=2))).strftime("%Y-%m-%d %H:%M")
     })
     save_json(STATS_FILE, stats)
-    return net_usd
-
-def build_open_trades_report():
-    trades = load_json(TRADES_FILE, [])
-    open_trades = [t for t in trades if t.get("status") == "open"]
-
-    if not open_trades:
-        return "📭 <b>لا توجد صفقات مفتوحة حالياً.</b>\nسيتم فتح الصفقات تلقائياً مع أول جوهرة يرصدها الرادار، أو يمكنك إضافتها بأمر:\n<code>/buy عقد_العملة سعر_الدخول</code>"
-
-    live_map = get_tokens_batch_info([t.get("ca", "") for t in open_trades])
-    lines = [f"📡 <b>الصفقات المفتوحة قيد المراقبة ({len(open_trades)}/{MAX_OPEN_TRADES}):</b>\n"]
-
-    for idx, t in enumerate(open_trades, 1):
-        ca = t.get("ca", "")
-        symbol = t.get("symbol", "TOKEN")
-        entry = float(t.get("entry_price") or 0)
-        inv = float(t.get("invested_usd") or ENTRY_AMOUNT)
-        tg = t.get("targets") or {"t1_mult": 2.0, "t2_mult": 5.0, "t3_mult": 20.0}
-        curr = (live_map.get(ca) or {}).get("price", 0)
-
-        if curr > 0 and entry > 0:
-            pct = ((curr - entry) / entry) * 100
-            pnl_usd = (inv * pct) / 100.0
-            status_icon = "🟢" if pnl_usd >= 0 else "🔴"
-            tags = " | ".join(t.get("alerted", []))
-            tag_str = f" [{tags}]" if tags else ""
-            lines.append(
-                f"{idx}) {status_icon} <b>{symbol}</b> ({inv:.0f}$): دخول <code>{fmt_price(entry)}$</code> ⬅️ الآن <code>{fmt_price(curr)}$</code> (<b>{pnl_usd:+.2f}$</b>) | أهداف: {tg['t1_mult']}x/{tg['t2_mult']}x/{tg['t3_mult']}x{tag_str}"
-            )
-        else:
-            lines.append(f"{idx}) ⏳ <b>{symbol}</b> ({inv:.0f}$): دخول <code>{fmt_price(entry)}$</code>")
-
-    lines.append("\n💡 لإغلاق أي صفقة يدوياً اكتب: <code>/sell رمز_العملة</code>")
-    return "\n".join(lines)
 
 def build_stats_report():
     stats = load_json(STATS_FILE, init_stats())
-    closed = stats.get("closed_trades", [])
-    start_cap = float(stats.get("starting_capital", PORTFOLIO_TOTAL))
-    trades = load_json(TRADES_FILE, [])
-    open_trades = [t for t in trades if t.get("status") == "open"]
-    open_count = len(open_trades)
-    allocated_usd = round(sum(float(t.get("invested_usd") or ENTRY_AMOUNT) for t in open_trades), 2)
+    trades = stats.get("closed_trades", [])
 
-    if not closed:
+    if not trades:
         return (
-            "📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V8.8</b>\n\n"
-            f"• رأس المال الأساسي: <b>{start_cap:.2f}$</b>\n"
-            f"• الرصيد التراكمي الحالي: <b>{start_cap:.2f}$</b> (<b>+0.00$</b>)\n"
-            f"• الصفقات المفتوحة حالياً: <b>{open_count}/{MAX_OPEN_TRADES}</b> (مستثمر: <b>{allocated_usd:.0f}$</b>) | المغلقة: <b>0</b>\n\n"
-            "💡 أرسل <code>/trades</code> لمتابعة الصفقات المفتوحة، أو <code>/vips</code> لرؤية حيتان النخبة."
+            "📊 <b>التقرير الإحصائي الدائم بعد خصم العمولات — Solana Sniper V5.1</b>\n\n"
+            "• لا توجد صفقات مغلقة مسجلة بعد.\n"
+            "• أضف صفقاتك في <code>my_trades.json</code> وسيتم حساب الأرباح الصافية ونسبة النجاح تلقائياً عند الإغلاق!"
         )
 
-    total = len(closed)
-    wins = [t for t in closed if t["outcome"] == "win"]
-    losses = [t for t in closed if t["outcome"] == "loss"]
-    breakevens = [t for t in closed if t["outcome"] == "breakeven"]
+    total = len(trades)
+    wins = [t for t in trades if t["outcome"] == "win"]
+    losses = [t for t in trades if t["outcome"] == "loss"]
+    breakevens = [t for t in trades if t["outcome"] == "breakeven"]
 
-    def get_usd(t):
-        if "net_usd" in t:
-            return float(t["net_usd"])
-        inv = float(t.get("invested_usd") or ENTRY_AMOUNT)
-        return round((inv * float(t.get("net_pct", 0))) / 100.0, 2)
-
-    total_net_usd = round(sum(get_usd(t) for t in closed), 2)
-    current_balance = round(start_cap + total_net_usd, 2)
-    avg_win_usd = round(sum(get_usd(t) for t in wins) / len(wins), 2) if wins else 0.0
-    avg_loss_usd = round(sum(get_usd(t) for t in losses) / len(losses), 2) if losses else 0.0
+    win_rate = round((len(wins) / total) * 100, 1)
+    total_net_pct = round(sum(t["net_pct"] for t in trades), 2)
+    avg_win = round(sum(t["net_pct"] for t in wins) / len(wins), 2) if wins else 0.0
+    avg_loss = round(sum(t["net_pct"] for t in losses) / len(losses), 2) if losses else 0.0
 
     dex_map = {}
-    for t in closed:
+    for t in trades:
         d = t.get("dex", "PUMPSWAP")
         dex_map.setdefault(d, []).append(t)
 
@@ -384,210 +137,36 @@ def build_stats_report():
     for d, d_trades in dex_map.items():
         dw = len([x for x in d_trades if x["outcome"] == "win"])
         dl = len([x for x in d_trades if x["outcome"] == "loss"])
-        d_usd = round(sum(get_usd(x) for x in d_trades), 2)
-        dex_lines.append(f"• {d}: {dw} ربح / {dl} خسارة | صافي: <b>{d_usd:+.2f}$</b>")
+        d_rate = round((dw / len(d_trades)) * 100)
+        d_net = round(sum(x["net_pct"] for x in d_trades), 2)
+        dex_lines.append(f"• {d}: {dw} ربح / {dl} خسارة ({d_rate}%) | صافي: <b>{d_net:+.2f}%</b>")
 
     strat_map = {}
-    for t in closed:
-        s = t.get("strategy", "BALANCED_GEM")
+    for t in trades:
+        s = t.get("strategy", "NEWBORN_GEM")
         strat_map.setdefault(s, []).append(t)
 
     strat_lines = []
     for s, s_trades in strat_map.items():
         sw = len([x for x in s_trades if x["outcome"] == "win"])
         sl = len([x for x in s_trades if x["outcome"] == "loss"])
-        s_usd = round(sum(get_usd(x) for x in s_trades), 2)
-        strat_lines.append(f"• {s}: {sw}W/{sl}L | صافي: <b>{s_usd:+.2f}$</b>")
+        s_rate = round((sw / len(s_trades)) * 100)
+        s_net = round(sum(x["net_pct"] for x in s_trades), 2)
+        strat_lines.append(f"• {s}: {sw}W/{sl}L ({s_rate}%) | <b>{s_net:+.2f}%</b>")
 
-    bal_icon = "📈" if total_net_usd >= 0 else "📉"
-
-    return (
-        f"📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V8.8</b>\n\n"
-        f"• رأس المال الأساسي: <b>{start_cap:.2f}$</b>\n"
-        f"• {bal_icon} <b>الرصيد التراكمي الحالي: {current_balance:.2f}$</b> (صافي الربح/الخسارة: <b>{total_net_usd:+.2f}$</b>)\n"
-        f"• إجمالي الصفقات المغلقة: <b>{total}</b> (ربح: <b>{len(wins)}</b> ✅ | خسارة: <b>{len(losses)}</b> 🔴 | تعادل: <b>{len(breakevens)}</b> 🔒)\n"
-        f"• متوسط الربح بالصفقة: <b>{avg_win_usd:+.2f}$</b> | متوسط الخسارة: <b>{avg_loss_usd:+.2f}$</b>\n"
-        f"• صفقات مفتوحة حالياً: <b>{open_count}/{MAX_OPEN_TRADES}</b> ⏳\n\n"
+    report = (
+        f"📊 <b>التقرير الإحصائي الدائم بعد خصم العمولات — Solana Sniper V5.1</b>\n\n"
+        f"• إجمالي الصفقات المغلقة: <b>{total}</b> (ربح: <b>{len(wins)}</b> ✅ | خسارة: <b>{len(losses)}</b> 🔴 | تعادل مؤمّن: <b>{len(breakevens)}</b> 🔒)\n"
+        f"• نسبة النجاح الصافية: <b>{win_rate}%</b>\n"
+        f"• صافي الربح التراكمي (بعد خصم {FEE_PCT}% رسوم): <b>{total_net_pct:+.2f}%</b>\n"
+        f"• متوسط الصفقة الرابحة: <b>{avg_win:+.2f}%</b> | الخاسرة: <b>{avg_loss:+.2f}%</b>\n\n"
         f"🏛️ <b>الأداء حسب المنصة:</b>\n" + "\n".join(dex_lines) + "\n\n"
-        f"🎯 <b>الأداء حسب الاستراتيجية:</b>\n" + "\n".join(strat_lines)
+        f"🎯 <b>أبرز الاستراتيجيات:</b>\n" + "\n".join(strat_lines)
     )
-
-def handle_reset_command():
-    stats = load_json(STATS_FILE, init_stats())
-    last_uid = stats.get("last_update_id", 0)
-    save_json(STATS_FILE, {
-        "reset_version": AUTO_RESET_TAG,
-        "last_update_id": last_uid,
-        "starting_capital": PORTFOLIO_TOTAL,
-        "closed_trades": []
-    })
-    save_json(TRADES_FILE, [])
-    save_json(HISTORY_FILE, {})
-    send_telegram(
-        f"🧹 <b>تم تصفير الحساب والإحصائيات بنجاح!</b>\n"
-        f"• رأس المال الحالي: <b>{PORTFOLIO_TOTAL:.2f}$</b> | صافي الربح/الخسارة: <b>0.00$</b>"
-    )
-
-def handle_add_vip_command(parts):
-    if len(parts) < 2:
-        send_telegram("⚠️ الصيغة الصحيحة:\n<code>/add_vip عنوان_المحفظة اسم_مميز</code>")
-        return
-    addr = parts[1].strip()
-    if len(addr) < 32 or len(addr) > 48:
-        send_telegram("❌ عنوان محفظة Solana غير صحيح.")
-        return
-    label = " ".join(parts[2:]).strip() if len(parts) >= 3 else f"VIP_{addr[:4]}"
-    vips = load_json(VIP_WALLETS_FILE, {})
-    vips[addr] = {
-        "label": label,
-        "wins": 3,
-        "roi_pct": 1000.0,
-        "max_hit_pct": 1000.0,
-        "manual": True,
-        "consecutive_losses": 0,
-        "last_active": time.time(),
-        "banned": False,
-        "added_at": now_cairo_str()
-    }
-    save_json(VIP_WALLETS_FILE, vips)
-    active_count = len([v for v in vips.values() if not v.get("banned")])
-    send_telegram(
-        f"👑 <b>تمت إضافة المحفظة لقائمة النخبة النشطة!</b>\n"
-        f"• الاسم: <b>{label}</b>\n"
-        f"• العنوان: <code>{addr}</code>\n"
-        f"• إجمالي محافظ النخبة النشطة: <b>{active_count}</b>"
-    )
-
-def handle_del_vip_command(parts):
-    if len(parts) < 2:
-        send_telegram("⚠️ اكتب عنوان المحفظة لحذفها:\n<code>/del_vip عنوان_المحفظة</code>")
-        return
-    addr = parts[1].strip()
-    vips = load_json(VIP_WALLETS_FILE, {})
-    if addr in vips:
-        removed = vips.pop(addr)
-        save_json(VIP_WALLETS_FILE, vips)
-        send_telegram(f"🗑️ تم حذف المحفظة <b>{removed.get('label', addr[:6])}</b> نهائياً.")
-    else:
-        send_telegram("❌ هذه المحفظة غير موجودة في قائمة VIP.")
-
-def handle_clear_vips_command():
-    save_json(VIP_WALLETS_FILE, {})
-    send_telegram("🧹 <b>تم مسح قائمة VIP بالكامل!</b>")
-
-def build_vips_report():
-    vips = load_json(VIP_WALLETS_FILE, {})
-    wallets = load_json(WALLETS_FILE, {})
-    active_vips = {k: v for k, v in vips.items() if not v.get("banned")}
-    banned_count = len(vips) - len(active_vips)
-
-    if not active_vips and not wallets:
-        return "👑 <b>محرك V8.8 يجمع الآن الحيتان من العملات الصاعدة...</b>"
-    lines = [f"👑 <b>حيتان النخبة — V8.8 (VIP: {len(active_vips)} | مطرودة: {banned_count} | قيد المتابعة: {len(wallets)}):</b>\n"]
-    sorted_vips = sorted(active_vips.items(), key=lambda x: x[1].get("roi_pct", 0), reverse=True)
-    for idx, (addr, info) in enumerate(sorted_vips[:15], 1):
-        label = info.get("label", "Whale")
-        roi = info.get("roi_pct", 0)
-        wins = info.get("wins", 1)
-        gmgn_url = f"https://gmgn.ai/sol/address/{addr}"
-        roi_str = f"عائد +{roi:,.0f}%" if roi > 0 else f"{wins} عملات رابحة"
-        lines.append(f"{idx}) <b>{label}</b> [{roi_str}]: <a href='{gmgn_url}'>{addr[:6]}...{addr[-4:]}</a>")
-    return "\n".join(lines)
-
-def handle_buy_command(parts):
-    if len(parts) < 2:
-        send_telegram("⚠️ الصيغة الصحيحة:\n<code>/buy عقد_العملة سعر_الدخول مبلغ_الدخول_بالدولار</code>")
-        return
-    ca = parts[1].strip()
-    live_price, symbol, dex, mc, liq = get_token_live_info(ca)
-    entry_price = float(parts[2]) if len(parts) >= 3 else live_price
-    inv_usd = float(parts[3]) if len(parts) >= 4 else ENTRY_AMOUNT
-
-    if entry_price <= 0:
-        send_telegram("❌ تعذر جلب سعر العملة، تأكد من صحة عقد العملة (CA).")
-        return
-
-    targets = calculate_dynamic_targets(mc, liq)
-    trades = load_json(TRADES_FILE, [])
-    updated = False
-    for t in trades:
-        if t.get("ca") == ca and t.get("status") == "open":
-            t["entry_price"] = entry_price
-            t["invested_usd"] = inv_usd
-            t["targets"] = targets
-            t["source"] = "manual_user"
-            updated = True
-            break
-    if not updated:
-        trades.append({
-            "ca": ca,
-            "symbol": symbol,
-            "dex": dex,
-            "strategy": "MANUAL_ENTRY",
-            "entry_price": entry_price,
-            "invested_usd": inv_usd,
-            "targets": targets,
-            "source_wallets": [],
-            "status": "open",
-            "source": "manual_user",
-            "alerted": [],
-            "opened_at": now_cairo_str()
-        })
-    save_json(TRADES_FILE, trades)
-    send_telegram(
-        f"✅ <b>تم تسجيل صفقة {symbol} ({dex}) بنجاح!</b>\n"
-        f"• مبلغ الدخول: <b>{inv_usd:.2f}$</b> | السعر: <code>{fmt_price(entry_price)}$</code>\n"
-        f"• الأهداف المحددة تلقائياً للعملة: <b>{targets['t1_mult']}x</b> / <b>{targets['t2_mult']}x</b> / <b>{targets['t3_mult']}x</b>"
-    )
-
-def handle_sell_command(parts):
-    if len(parts) < 2:
-        send_telegram("⚠️ اكتب رمز العملة أو عقدها للإغلاق، مثال:\n<code>/sell SCHROD</code>")
-        return
-    target = parts[1].strip().lower()
-    trades = load_json(TRADES_FILE, [])
-    closed_any = False
-
-    for t in trades:
-        if t.get("status") != "open":
-            continue
-        if t.get("ca", "").lower() == target or t.get("symbol", "").lower() == target:
-            ca = t.get("ca", "")
-            entry = float(t.get("entry_price") or 0)
-            inv = float(t.get("invested_usd") or ENTRY_AMOUNT)
-            tg = t.get("targets") or {"t1_mult": 2.0, "t2_mult": 5.0}
-            symbol = t.get("symbol", "TOKEN")
-            dex = t.get("dex", "PUMPSWAP")
-            strategy = t.get("strategy", "BALANCED_GEM")
-            src_w = t.get("source_wallets", [])
-            curr, _, _, _, _ = get_token_live_info(ca)
-            if curr <= 0:
-                curr = entry
-            alerted_list = t.get("alerted", [])
-            secured_t1 = "t1" in alerted_list
-            secured_t2 = "t2" in alerted_list
-            net_usd = record_closed_trade(
-                symbol, dex, strategy, entry, curr,
-                invested_usd=inv,
-                secured_t1=secured_t1, t1_mult=tg.get("t1_mult", 2.0),
-                secured_t2=secured_t2, t2_mult=tg.get("t2_mult", 5.0),
-                source_wallets=src_w
-            )
-            t["status"] = "closed"
-            closed_any = True
-            send_telegram(
-                f"🏁 <b>تم إغلاق صفقة {symbol} يدوياً وتسجيلها في الحساب!</b>\n"
-                f"• الدخول: <code>{fmt_price(entry)}$</code> ⬅️ الخروج: <code>{fmt_price(curr)}$</code>\n"
-                f"• صافي الربح/الخسارة بعد الرسوم: <b>{net_usd:+.2f}$</b>"
-            )
-            break
-
-    if closed_any:
-        save_json(TRADES_FILE, trades)
-    else:
-        send_telegram("❌ لم يتم العثور على صفقة مفتوحة بهذا الاسم أو العقد.")
+    return report
 
 def check_telegram_commands():
+    """يفحص رسائل تليجرام الواردة ويرد فوراً على أمر /stats"""
     if not TELEGRAM_TOKEN or not CHAT_ID:
         return
     stats = load_json(STATS_FILE, init_stats())
@@ -595,70 +174,42 @@ def check_telegram_commands():
 
     try:
         url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/getUpdates"
-        res = requests.get(url, params={"offset": last_id + 1, "timeout": 2}, timeout=8)
+        res = requests.get(url, params={"offset": last_id + 1, "timeout": 5}, timeout=10)
         if res.status_code == 200:
             updates = res.json().get("result") or []
-            if not updates:
-                return
-            max_id = max(u.get("update_id", 0) for u in updates)
+            max_id = last_id
+            send_report = False
+
+            for u in updates:
+                uid = u.get("update_id", 0)
+                if uid > max_id:
+                    max_id = uid
+                msg = u.get("message") or {}
+                chat_id_str = str((msg.get("chat") or {}).get("id", ""))
+                text = (msg.get("text") or "").strip().lower()
+
+                if chat_id_str == str(CHAT_ID) and text in ["/stats", "stats", "احصائيات", "تقرير"]:
+                    send_report = True
 
             if max_id > last_id:
                 stats["last_update_id"] = max_id
                 save_json(STATS_FILE, stats)
 
-            requests.get(url, params={"offset": max_id + 1, "timeout": 1}, timeout=5)
-
-            processed_cmds = set()
-            for u in updates:
-                msg = u.get("message") or {}
-                chat_id_str = str((msg.get("chat") or {}).get("id", ""))
-                raw_text = (msg.get("text") or "").strip()
-
-                if chat_id_str != str(CHAT_ID) or not raw_text:
-                    continue
-
-                parts = raw_text.split()
-                cmd = parts[0].lower()
-
-                if cmd in ["/reset", "reset", "تصفير", "فرمتة"] and "reset" not in processed_cmds:
-                    handle_reset_command()
-                    processed_cmds.add("reset")
-                elif cmd in ["/stats", "stats", "احصائيات", "تقرير"] and "stats" not in processed_cmds:
-                    send_telegram(build_stats_report())
-                    processed_cmds.add("stats")
-                elif cmd in ["/trades", "trades", "صفقاتي", "الصفقات"] and "trades" not in processed_cmds:
-                    send_telegram(build_open_trades_report())
-                    processed_cmds.add("trades")
-                elif cmd in ["/buy", "buy", "شراء"]:
-                    handle_buy_command(parts)
-                elif cmd in ["/sell", "sell", "بيع"]:
-                    handle_sell_command(parts)
-                elif cmd in ["/add_vip", "add_vip", "اضافة_محفظة"]:
-                    handle_add_vip_command(parts)
-                elif cmd in ["/del_vip", "del_vip", "حذف_محفظة"]:
-                    handle_del_vip_command(parts)
-                elif cmd in ["/clear_vips", "clear_vips", "مسح_المحافظ"] and "clear_vips" not in processed_cmds:
-                    handle_clear_vips_command()
-                    processed_cmds.add("clear_vips")
-                elif cmd in ["/vips", "vips", "المحافظ", "/status"] and "vips" not in processed_cmds:
-                    send_telegram(build_vips_report())
-                    processed_cmds.add("vips")
+            if send_report:
+                send_telegram(build_stats_report())
     except Exception:
         pass
 
 # ==========================================
-# 3. مراقب الصفقات الديناميكي
+# 3. مراقب الصفقات + قفل الأرباح الديناميكي المتحرك (Trailing Stop)
 # ==========================================
 def monitor_active_trades():
     trades = load_json(TRADES_FILE, [])
-    open_cas = [t.get("ca", "").strip() for t in trades if t.get("status") == "open" and t.get("ca")]
-    if not open_cas:
+    if not trades:
         return
 
-    live_data = get_tokens_batch_info(open_cas)
     updated_trades = []
-    alerts = []
-    state_changed = False
+    live_updates = []
 
     for trade in trades:
         if trade.get("status") == "closed":
@@ -667,131 +218,122 @@ def monitor_active_trades():
 
         ca = trade.get("ca", "").strip()
         entry_price = float(trade.get("entry_price") or 0)
-        inv_usd = float(trade.get("invested_usd") or ENTRY_AMOUNT)
-        tg = trade.get("targets") or {"be_mult": 1.50, "t1_mult": 2.0, "t2_mult": 5.0, "t3_mult": 20.0, "sl_mult": 0.80}
         symbol = trade.get("symbol", "TOKEN")
         dex = trade.get("dex", "PUMPSWAP")
-        strategy = trade.get("strategy", "BALANCED_GEM")
-        src_w = trade.get("source_wallets", [])
-        alerted = list(dict.fromkeys(trade.get("alerted", [])))
+        strategy = trade.get("strategy", "NEWBORN_GEM")
+        peak_price = float(trade.get("peak_price") or entry_price)
+        trailing_stop = float(trade.get("trailing_stop") or (entry_price * 0.65))
+        lock_level = int(trade.get("lock_level") or 0)
+        alerted = trade.get("alerted", [])
 
-        token_info = live_data.get(ca)
-        if not token_info or entry_price <= 0:
+        if not ca or entry_price <= 0:
             updated_trades.append(trade)
             continue
 
-        curr_price = token_info["price"]
-        symbol = token_info["symbol"] or symbol
-        dex = token_info["dex"] or dex
-        trade["symbol"] = symbol
-        trade["dex"] = dex
+        try:
+            res = requests.get(f"https://api.dexscreener.com/latest/dex/tokens/{ca}", timeout=12)
+            if res.status_code == 200:
+                pairs = [p for p in (res.json().get("pairs") or []) if p.get("chainId") == "solana"]
+                if pairs:
+                    best_p = max(pairs, key=lambda x: float((x.get("liquidity") or {}).get("usd", 0)))
+                    curr_price = float(best_p.get("priceUsd") or 0)
+                    symbol = (best_p.get("baseToken") or {}).get("symbol", symbol)
+                    dex = best_p.get("dexId", dex).upper()
+                    trade["symbol"] = symbol
+                    trade["dex"] = dex
 
-        if curr_price > 0:
-            mult = curr_price / entry_price
-            pnl_usd = (inv_usd * (mult - 1))
-            dex_url = f"https://dexscreener.com/solana/{ca}"
-            be_active = "be_armed" in alerted
+                    if curr_price > 0:
+                        if curr_price > peak_price:
+                            peak_price = curr_price
+                            trade["peak_price"] = peak_price
 
-            be_m = float(tg.get("be_mult", 1.50))
-            t1_m = float(tg.get("t1_mult", 2.0))
-            t2_m = float(tg.get("t2_mult", 5.0))
-            t3_m = float(tg.get("t3_mult", 20.0))
-            sl_m = float(tg.get("sl_mult", 0.80))
+                        curr_pct = ((curr_price - entry_price) / entry_price) * 100
+                        peak_pct = ((peak_price - entry_price) / entry_price) * 100
+                        dex_url = f"https://dexscreener.com/solana/{ca}"
 
-            if mult >= t3_m and "t3" not in alerted:
-                net_usd = record_closed_trade(
-                    symbol, dex, strategy, entry_price, curr_price,
-                    invested_usd=inv_usd, secured_t1=True, t1_mult=t1_m,
-                    secured_t2=True, t2_mult=t2_m, source_wallets=src_w
-                )
-                alerts.append(
-                    f"💎 <b>الهدف الثالث الأقصى ({t3_m}x) تحقق! — {symbol} ({dex})</b>\n"
-                    f"• دخولك: <code>{fmt_price(entry_price)}$</code> ⬅️ الآن: <code>{fmt_price(curr_price)}$</code>\n"
-                    f"• <b>صافي الربح المسجل:</b> <b>{net_usd:+.2f}$</b> 🚀\n"
-                    f"🔗 <a href='{dex_url}'>افتح الشارت للبيع فوراً</a>"
-                )
-                alerted.extend(["t1", "t2", "t3"])
-                trade["status"] = "closed"
-                state_changed = True
+                        new_stop = trailing_stop
+                        new_level = lock_level
+                        level_desc = ""
 
-            elif mult >= t2_m and "t2" not in alerted:
-                alerts.append(
-                    f"🚀 <b>الهدف الثاني ({t2_m}x) تحقق! — {symbol} ({dex})</b>\n"
-                    f"• دخولك: <code>{fmt_price(entry_price)}$</code> ⬅️ الآن: <code>{fmt_price(curr_price)}$</code> (الربح العائم: <b>{pnl_usd:+.2f}$</b>)\n"
-                    f"• <b>القرار:</b> بع <b>25%</b> من الكمية الآن واترك الـ 25% الأخيرة للهدف الثالث (<b>{t3_m}x</b>)!\n"
-                    f"🔗 <a href='{dex_url}'>افتح الشارت للبيع</a>"
-                )
-                alerted.extend(["t1", "t2"])
-                state_changed = True
+                        if peak_pct >= 400 and lock_level < 4:
+                            new_stop = entry_price * 3.80
+                            new_level = 4
+                            level_desc = "قفل ربح +280% بعد صعود 5x"
+                        elif peak_pct >= 150 and lock_level < 3:
+                            new_stop = entry_price * 1.90
+                            new_level = 3
+                            level_desc = "قفل ربح +90% بعد صعود 2.5x"
+                        elif peak_pct >= 80 and lock_level < 2:
+                            new_stop = entry_price * 1.35
+                            new_level = 2
+                            level_desc = "قفل ربح +35% بعد صعود +80%"
+                        elif peak_pct >= 40 and lock_level < 1:
+                            new_stop = entry_price * 1.05
+                            new_level = 1
+                            level_desc = "تأمين التعادل (+5% فوق الدخول) لحماية رأس المال والرسوم بالكامل"
 
-            elif mult >= t1_m and "t1" not in alerted:
-                alerts.append(
-                    f"🎯 <b>مبروك! الهدف الأول لتأمين رأس المال ({t1_m}x) تحقق! — {symbol} ({dex})</b>\n"
-                    f"• دخولك: <code>{fmt_price(entry_price)}$</code> ⬅️ الآن: <code>{fmt_price(curr_price)}$</code> (الربح العائم: <b>{pnl_usd:+.2f}$</b>)\n"
-                    f"• <b>القرار:</b> بع <b>50%</b> الآن لاسترداد رأس مالك (<b>{inv_usd:.0f}$</b>) وأكمل مجاناً!\n"
-                    f"🔗 <a href='{dex_url}'>افتح الشارت للبيع</a>"
-                )
-                alerted.append("t1")
-                state_changed = True
+                        if new_level > lock_level:
+                            trailing_stop = new_stop
+                            lock_level = new_level
+                            trade["trailing_stop"] = trailing_stop
+                            trade["lock_level"] = lock_level
+                            stop_pct = ((trailing_stop - entry_price) / entry_price) * 100
 
-            elif mult >= be_m and "be_armed" not in alerted and "t1" not in alerted:
-                alerts.append(
-                    f"🛡️ <b>تم تفعيل درع حماية الربح ({be_m}x) — {symbol} ({dex})</b>\n"
-                    f"• الربح العائم الآن: <b>{pnl_usd:+.2f}$</b> عند سعر <code>{fmt_price(curr_price)}$</code>\n"
-                    f"• <b>القرار:</b> تم تأمين الصفقة بربح صافي فوق تكلفة الدخول والرسوم."
-                )
-                alerted.append("be_armed")
-                state_changed = True
+                            live_updates.append(
+                                f"📈 <b>رفع قفل الأرباح الديناميكي — {symbol} ({dex})</b>\n"
+                                f"• الحالي: <code>{fmt_price(curr_price)}</code> (<b>{curr_pct:+.2f}%</b>) | القمة: <code>{fmt_price(peak_price)}</code> (<b>+{peak_pct:.1f}%</b>)\n"
+                                f"• 🔒 تم رفع الوقف المضمون إلى: <code>{fmt_price(trailing_stop)}</code> (<b>{stop_pct:+.2f}%</b>)\n"
+                                f"• السبب: {level_desc}."
+                            )
 
-            elif be_active and "t1" not in alerted and mult <= 1.08 and "sl" not in alerted:
-                net_usd = record_closed_trade(symbol, dex, strategy, entry_price, curr_price, invested_usd=inv_usd, is_be=True, source_wallets=src_w)
-                alerts.append(
-                    f"🔒 <b>إغلاق مؤمّن بربح — {symbol} ({dex})</b>\n"
-                    f"• ارتد السعر لـ <code>{fmt_price(curr_price)}$</code>، تم تسجيل ربح صافي: <b>{net_usd:+.2f}$</b>"
-                )
-                alerted.append("sl")
-                trade["status"] = "closed"
-                state_changed = True
+                        if curr_price >= entry_price * 2.0 and "2x" not in alerted:
+                            live_updates.append(
+                                f"🎯 <b>هدف تأمين رأس المال (2x) — {symbol}</b>\n"
+                                f"• السعر وصل <code>{fmt_price(curr_price)}$</code> (<b>+{curr_pct:.0f}%</b>) — بع <b>50%</b> لاسترداد الـ <b>{ENTRY_AMOUNT}$</b> وأكمل مجاناً!"
+                            )
+                            alerted.append("2x")
 
-            elif mult <= sl_m and "sl" not in alerted:
-                secured_t1 = "t1" in alerted
-                secured_t2 = "t2" in alerted
-                net_usd = record_closed_trade(
-                    symbol, dex, strategy, entry_price, curr_price,
-                    invested_usd=inv_usd,
-                    secured_t1=secured_t1, t1_mult=t1_m,
-                    secured_t2=secured_t2, t2_mult=t2_m,
-                    source_wallets=src_w
-                )
-                if secured_t1:
-                    alerts.append(
-                        f"🔒 <b>إغلاق متبقي صفقة {symbol} ({dex}) بعد تأمين الأرباح عند {t1_m}x</b>\n"
-                        f"• صافي الربح المسجل للصفقة: <b>{net_usd:+.2f}$</b>"
-                    )
-                else:
-                    alerts.append(
-                        f"🛑 <b>تنبيه وقف الخسارة المخصص للعملة — {symbol} ({dex})</b>\n"
-                        f"• دخولك: <code>{fmt_price(entry_price)}$</code> ⬅️ الآن: <code>{fmt_price(curr_price)}$</code>\n"
-                        f"• <b>الخسارة المسجلة:</b> <b>{net_usd:+.2f}$</b> (حماية باقي رأس المال)\n"
-                        f"🔗 <a href='{dex_url}'>افتح الشارت</a>"
-                    )
-                alerted.append("sl")
-                trade["status"] = "closed"
-                state_changed = True
+                        if curr_price >= entry_price * 5.0 and "5x" not in alerted:
+                            live_updates.append(
+                                f"🚀 <b>الهدف الثاني (5x) — {symbol}</b>\n"
+                                f"• السعر وصل <code>{fmt_price(curr_price)}$</code> (<b>+{curr_pct:.0f}%</b>) — بع <b>25%</b> واترك الباقي لقفل الأرباح!"
+                            )
+                            alerted.append("5x")
 
-            trade["alerted"] = list(dict.fromkeys(alerted))
+                        if curr_price <= trailing_stop:
+                            net_after_fee = curr_pct - FEE_PCT
+                            if lock_level >= 1:
+                                live_updates.append(
+                                    f"🏆 <b>إغلاق صفقة {symbol} ({dex}) (ربح مؤمّن بقفل الأرباح (أعلى قمة +{peak_pct:.1f}%))</b>\n"
+                                    f"• الدخول: <code>{fmt_price(entry_price)}</code> ⬅️ الخروج: <code>{fmt_price(curr_price)}</code> | الصافي بعد الرسوم: <b>{net_after_fee:+.2f}%</b>\n"
+                                    f"🔗 <a href='{dex_url}'>افتح الشارت لتنفيذ البيع الآن</a>"
+                                )
+                            else:
+                                live_updates.append(
+                                    f"🛑 <b>إغلاق صفقة {symbol} ({dex}) (ضرب وقف الخسارة -35%)</b>\n"
+                                    f"• الدخول: <code>{fmt_price(entry_price)}</code> ⬅️ الخروج: <code>{fmt_price(curr_price)}</code> | الصافي بعد الرسوم: <b>{net_after_fee:+.2f}%</b>\n"
+                                    f"🔗 <a href='{dex_url}'>افتح الشارت للخروج</a>"
+                                )
+
+                            record_closed_trade(symbol, dex, strategy, entry_price, curr_price, peak_price)
+                            trade["status"] = "closed"
+
+                        trade["alerted"] = alerted
+        except Exception:
+            pass
 
         updated_trades.append(trade)
 
-    if state_changed:
-        save_json(TRADES_FILE, updated_trades)
-    if alerts:
-        send_telegram("🔔 <b>تنبيه عاجل من مراقب صفقاتك:</b>\n\n" + "\n\n".join(alerts))
+    save_json(TRADES_FILE, updated_trades)
+
+    if live_updates:
+        header = f"📡 <b>تحديث الرادار الحي للصفقات المفتوحة ({len(live_updates)})</b>\n\n"
+        send_telegram(header + "\n\n".join(live_updates))
 
 # ==========================================
-# 4. محرك الحيتان الذكي (V8.8 - التدقيق المالي الصارم 25 معاملة + طرد الخاسرين)
+# 4. محرك المحافظ الرابحة (Batch RPC)
 # ==========================================
-def rpc_batch_transactions(signatures, limit=12):
+def rpc_batch_transactions(signatures):
     if not signatures:
         return []
     batch_payload = [
@@ -800,533 +342,234 @@ def rpc_batch_transactions(signatures, limit=12):
             "method": "getTransaction",
             "params": [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}]
         }
-        for i, sig in enumerate(signatures[:limit])
+        for i, sig in enumerate(signatures)
     ]
     try:
-        res = requests.post(SOLANA_RPC, json=batch_payload, timeout=14)
+        res = requests.post(SOLANA_RPC, json=batch_payload, timeout=15)
         if res.status_code == 200 and isinstance(res.json(), list):
             return [item.get("result") for item in res.json() if item.get("result")]
-        elif res.status_code == 429:
-            time.sleep(2.0)
     except Exception:
         pass
     return []
 
-def get_wallet_effective_sol_delta(wallet, meta, account_keys):
-    pre_sol = meta.get("preBalances") or []
-    post_sol = meta.get("postBalances") or []
-    pre_tb = meta.get("preTokenBalances") or []
-    post_tb = meta.get("postTokenBalances") or []
-
-    native_delta = 0.0
-    if wallet in account_keys:
-        idx_w = account_keys.index(wallet)
-        if idx_w < len(pre_sol) and idx_w < len(post_sol):
-            native_delta = (post_sol[idx_w] - pre_sol[idx_w]) / 1e9
-
-    wsol_pre = sum(float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
-                   for tb in pre_tb if tb.get("owner") == wallet and tb.get("mint") == SOL_MINT)
-    wsol_post = sum(float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
-                    for tb in post_tb if tb.get("owner") == wallet and tb.get("mint") == SOL_MINT)
-    wsol_delta = wsol_post - wsol_pre
-
-    stable_pre = sum(float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
-                     for tb in pre_tb if tb.get("owner") == wallet and tb.get("mint") in {USDC_MINT, USDT_MINT})
-    stable_post = sum(float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
-                      for tb in post_tb if tb.get("owner") == wallet and tb.get("mint") in {USDC_MINT, USDT_MINT})
-    stable_in_sol = (stable_post - stable_pre) / 150.0
-
-    return native_delta + wsol_delta + stable_in_sol
-
-def audit_wallet_realized_pnl(wallet):
-    """
-    تدقيق مالي صارم على آخر 25 معاملة:
-    لا يرقّي المحفظة إلا إذا أثبتت صفقات مغلقة رابحة بنسبة نجاح >= 50% وعائد >= +50%
-    """
-    try:
-        payload = {
-            "jsonrpc": "2.0", "id": 1,
-            "method": "getSignaturesForAddress",
-            "params": [wallet, {"limit": 50}]
-        }
-        res = requests.post(SOLANA_RPC, json=payload, timeout=9).json()
-        raw_sigs = res.get("result") or []
-
-        # استبعاد البوتات التي تنفذ أكثر من 10 معاملات في 5 دقائق
-        recent_5m = [s for s in raw_sigs if (time.time() - (s.get("blockTime") or 0) <= 300)]
-        if len(recent_5m) >= 10:
-            return "loss", -100.0, 0.0, 0
-
-        valid_sigs = [s["signature"] for s in raw_sigs if not s.get("err")][:25]
-        if len(valid_sigs) < 4:
-            return "inconclusive", 0.0, 0.0, 0
-
-        tx_results = rpc_batch_transactions(valid_sigs[:12], limit=12)
-        time.sleep(0.3)
-        tx_results += rpc_batch_transactions(valid_sigs[12:25], limit=13)
-
-        if not tx_results:
-            return "inconclusive", 0.0, 0.0, 0
-
-        token_buys = {}
-        token_sells = {}
-
-        for result in tx_results:
-            meta = result.get("meta") or {}
-            pre_tb = meta.get("preTokenBalances") or []
-            post_tb = meta.get("postTokenBalances") or []
-            raw_keys = (result.get("transaction") or {}).get("message", {}).get("accountKeys", [])
-            account_keys = [k.get("pubkey") if isinstance(k, dict) else k for k in raw_keys]
-
-            eff_delta = get_wallet_effective_sol_delta(wallet, meta, account_keys)
-
-            pre_map = {tb.get("mint"): float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
-                       for tb in pre_tb if tb.get("owner") == wallet}
-            post_map = {tb.get("mint"): float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
-                        for tb in post_tb if tb.get("owner") == wallet}
-
-            all_mints = (set(pre_map.keys()) | set(post_map.keys())) - IGNORED_MINTS
-            for mint in all_mints:
-                diff_tok = post_map.get(mint, 0.0) - pre_map.get(mint, 0.0)
-                if diff_tok > 0 and eff_delta < -0.05:
-                    token_buys[mint] = token_buys.get(mint, 0.0) + abs(eff_delta)
-                elif diff_tok < 0 and eff_delta > 0.01:
-                    token_sells[mint] = token_sells.get(mint, 0.0) + eff_delta
-
-        closed_mints = [m for m in token_buys if m in token_sells and token_buys[m] >= 0.08]
-        if len(closed_mints) < 2:
-            return "inconclusive", 0.0, 0.0, 0
-
-        total_spent = sum(token_buys[m] for m in closed_mints)
-        total_returned = sum(token_sells[m] for m in closed_mints)
-        wins_count = sum(1 for m in closed_mints if token_sells[m] > token_buys[m] * 1.25)
-        win_rate = (wins_count / len(closed_mints)) * 100.0
-        max_single_hit = max(((token_sells[m] - token_buys[m]) / token_buys[m]) * 100.0 for m in closed_mints)
-        realized_roi_pct = ((total_returned - total_spent) / total_spent) * 100.0
-
-        if win_rate >= 50.0 and (realized_roi_pct >= 50.0 or (max_single_hit >= 150.0 and realized_roi_pct >= 25.0)):
-            return "elite", round(realized_roi_pct, 1), round(max_single_hit, 1), wins_count
-
-        if realized_roi_pct < 0.0 or win_rate < 40.0:
-            return "loss", round(realized_roi_pct, 1), round(max_single_hit, 1), 0
-
-        return "inconclusive", round(realized_roi_pct, 1), round(max_single_hit, 1), wins_count
-    except Exception:
-        return "inconclusive", 0.0, 0.0, 0
-
-def discover_winning_wallets(top_pairs, wallets_db, vip_db):
-    now_ts = time.time()
-
-    wallets_db = {
-        w: info for w, info in wallets_db.items()
-        if (now_ts - info.get("last_seen", 0)) < (7 * 86400)
-    }
-
-    cleaned_vip = {}
-    for w, info in vip_db.items():
-        if info.get("banned"):
-            if now_ts < info.get("banned_until", 0):
-                cleaned_vip[w] = info
-            continue
-        last_act = info.get("last_active") or now_ts
-        if (now_ts - last_act) <= (5 * 86400):
-            cleaned_vip[w] = info
-    vip_db = cleaned_vip
-
-    sorted_pairs = sorted(
-        top_pairs,
-        key=lambda p: float((p.get("priceChange") or {}).get("h1") or 0),
-        reverse=True
-    )[:6]
-
-    new_candidates = {}
-
-    for pair in sorted_pairs:
+def discover_winning_wallets(top_pairs, wallets_db):
+    for pair in top_pairs[:6]:
         pair_addr = pair.get("pairAddress")
         target_ca = (pair.get("baseToken") or {}).get("address")
-        curr_tok = (pair.get("baseToken") or {}).get("symbol", "GEM")
-        created_ms = pair.get("pairCreatedAt") or 0
-        created_sec = created_ms / 1000.0
-
-        if not pair_addr or not target_ca or created_sec <= 0:
+        if not pair_addr or not target_ca:
             continue
-
         try:
             payload = {
                 "jsonrpc": "2.0", "id": 1,
                 "method": "getSignaturesForAddress",
-                "params": [pair_addr, {"limit": 25}]
+                "params": [pair_addr, {"limit": 10}]
             }
-            res = requests.post(SOLANA_RPC, json=payload, timeout=8).json()
-            raw_sigs = res.get("result") or []
+            res = requests.post(SOLANA_RPC, json=payload, timeout=10).json()
+            sigs = [s["signature"] for s in (res.get("result") or []) if not s.get("err")][:6]
 
-            early_sigs = [
-                s["signature"] for s in raw_sigs
-                if not s.get("err") and s.get("blockTime")
-                and 0 <= (s["blockTime"] - created_sec) <= 5400
-            ][:8]
-
-            tx_results = rpc_batch_transactions(early_sigs, limit=8)
-            time.sleep(0.25)
-
+            tx_results = rpc_batch_transactions(sigs)
             for result in tx_results:
+                keys = result.get("transaction", {}).get("message", {}).get("accountKeys", [])
+                signer = None
+                for k in keys:
+                    if isinstance(k, dict) and k.get("signer"):
+                        signer = k.get("pubkey")
+                        break
+                    elif isinstance(k, str):
+                        signer = k
+                        break
+                if not signer or len(signer) < 32:
+                    continue
+
                 meta = result.get("meta") or {}
                 pre_tb = meta.get("preTokenBalances") or []
                 post_tb = meta.get("postTokenBalances") or []
-                raw_keys = (result.get("transaction") or {}).get("message", {}).get("accountKeys", [])
-                account_keys = [k.get("pubkey") if isinstance(k, dict) else k for k in raw_keys]
 
-                pre_map = {}
-                for tb in pre_tb:
-                    if tb.get("mint") == target_ca and tb.get("owner"):
-                        owner = tb["owner"]
-                        amt = float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
-                        pre_map[owner] = pre_map.get(owner, 0.0) + amt
+                pre_amt = sum(float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
+                              for tb in pre_tb if tb.get("owner") == signer and tb.get("mint") == target_ca)
+                post_amt = sum(float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
+                               for tb in post_tb if tb.get("owner") == signer and tb.get("mint") == target_ca)
 
-                for tb in post_tb:
-                    if tb.get("mint") == target_ca and tb.get("owner"):
-                        owner = tb["owner"]
-                        if owner == pair_addr or len(owner) < 32:
-                            continue
-                        if owner in vip_db:
-                            continue
-
-                        post_amt = float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
-                        pre_amt = pre_map.get(owner, 0.0)
-
-                        if post_amt > 0 and pre_amt == 0:
-                            eff_delta = get_wallet_effective_sol_delta(owner, meta, account_keys)
-                            sol_spent = abs(eff_delta) if eff_delta < 0 else 0.0
-
-                            if 0.25 <= sol_spent <= 30.0:
-                                new_candidates[owner] = curr_tok
-                                if owner not in wallets_db:
-                                    wallets_db[owner] = {"wins": 1, "last_seen": now_ts, "tokens": [curr_tok]}
-                                else:
-                                    won_tokens = wallets_db[owner].get("tokens") or []
-                                    if curr_tok not in won_tokens:
-                                        won_tokens.append(curr_tok)
-                                        wallets_db[owner]["tokens"] = won_tokens[-10:]
-                                        wallets_db[owner]["wins"] = len(won_tokens)
-                                    wallets_db[owner]["last_seen"] = now_ts
+                if post_amt > pre_amt:
+                    if signer not in wallets_db:
+                        wallets_db[signer] = {
+                            "wins": 1,
+                            "last_seen": time.time(),
+                            "sample_token": pair.get("baseToken", {}).get("symbol", "GEM")
+                        }
+                    else:
+                        wallets_db[signer]["wins"] = wallets_db[signer].get("wins", 1) + 1
+                        wallets_db[signer]["last_seen"] = time.time()
+            time.sleep(0.3)
         except Exception:
             continue
 
-    for w_stored, w_info in wallets_db.items():
-        if w_stored not in vip_db and w_stored not in new_candidates:
-            tok_name = (w_info.get("tokens") or ["GEM"])[0]
-            new_candidates[w_stored] = tok_name
+    sorted_w = sorted(wallets_db.items(), key=lambda x: (x[1].get("wins", 0), x[1].get("last_seen", 0)), reverse=True)
+    return dict(sorted_w[:40])
 
-    prioritized = sorted(
-        new_candidates.keys(),
-        key=lambda o: wallets_db.get(o, {}).get("wins", 1),
-        reverse=True
-    )[:5]
-
-    for owner in prioritized:
-        if owner in vip_db:
-            continue
-        status, roi, max_hit, real_wins = audit_wallet_realized_pnl(owner)
-        time.sleep(0.25)
-        if status == "elite":
-            tok_name = new_candidates[owner]
-            vip_db[owner] = {
-                "label": f"Whale_{tok_name}",
-                "wins": real_wins,
-                "roi_pct": roi,
-                "max_hit_pct": max_hit,
-                "manual": False,
-                "consecutive_losses": 0,
-                "last_active": now_ts,
-                "banned": False,
-                "added_at": now_cairo_str()
-            }
-        elif status == "loss":
-            vip_db[owner] = {
-                "banned": True,
-                "banned_until": now_ts + (7 * 86400)
-            }
-            wallets_db.pop(owner, None)
-
-    sorted_w = sorted(
-        wallets_db.items(),
-        key=lambda x: (x[1].get("wins", 0), x[1].get("last_seen", 0)),
-        reverse=True
-    )
-    return dict(sorted_w[:80]), vip_db
-
-def _check_single_wallet(wallet, is_vip=False):
-    found_mints = []
-    try:
-        time.sleep(0.20)
-        payload = {
-            "jsonrpc": "2.0", "id": 1,
-            "method": "getSignaturesForAddress",
-            "params": [wallet, {"limit": 6}]
-        }
-        res = requests.post(SOLANA_RPC, json=payload, timeout=7).json()
-        raw_sigs = res.get("result") or []
-
-        lookback = 7200 if is_vip else 3600
-        sigs = [s["signature"] for s in raw_sigs
-                if not s.get("err") and (time.time() - (s.get("blockTime") or 0) <= lookback)][:2]
-
-        tx_results = rpc_batch_transactions(sigs, limit=2)
-        for result in tx_results:
-            meta = result.get("meta") or {}
-            post_tb = meta.get("postTokenBalances") or []
-            pre_tb = meta.get("preTokenBalances") or []
-            raw_keys = (result.get("transaction") or {}).get("message", {}).get("accountKeys", [])
-            account_keys = [k.get("pubkey") if isinstance(k, dict) else k for k in raw_keys]
-
-            eff_delta = get_wallet_effective_sol_delta(wallet, meta, account_keys)
-            sol_spent = abs(eff_delta) if eff_delta < 0 else 0.0
-            if sol_spent < 0.15:
-                continue
-
-            pre_amounts = {tb.get("mint"): float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
-                           for tb in pre_tb if tb.get("owner") == wallet}
-
-            for tb in post_tb:
-                if tb.get("owner") == wallet and tb.get("mint") not in IGNORED_MINTS:
-                    mint = tb.get("mint")
-                    post_amt = float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
-                    if post_amt > pre_amounts.get(mint, 0):
-                        found_mints.append(mint)
-    except Exception:
-        pass
-    return wallet, found_mints
-
-def scan_all_smart_wallets(wallets_db, vip_db):
+def scan_smart_wallets_buys(wallets_db):
     smart_buys = {}
-    vip_buys = {}
+    active_wallets = list(wallets_db.keys())[:15]
 
-    active_vips = {w: info for w, info in vip_db.items() if not info.get("banned")}
-    sorted_vips = sorted(active_vips.items(), key=lambda x: x[1].get("roi_pct", 0), reverse=True)
-    vip_list = [w for w, _ in sorted_vips[:15]]
-    regular_wallets = [w for w in wallets_db.keys() if w not in vip_db][:6]
+    for wallet in active_wallets:
+        try:
+            payload = {
+                "jsonrpc": "2.0", "id": 1,
+                "method": "getSignaturesForAddress",
+                "params": [wallet, {"limit": 4}]
+            }
+            res = requests.post(SOLANA_RPC, json=payload, timeout=8).json()
+            sigs = [s["signature"] for s in (res.get("result") or [])
+                    if not s.get("err") and (time.time() - (s.get("blockTime") or 0) <= 3600)][:3]
 
-    tasks = [(w, True) for w in vip_list] + [(w, False) for w in regular_wallets]
-    if not tasks:
-        return {}, {}
+            tx_results = rpc_batch_transactions(sigs)
+            for result in tx_results:
+                meta = result.get("meta") or {}
+                post_tb = meta.get("postTokenBalances") or []
+                pre_tb = meta.get("preTokenBalances") or []
 
-    with ThreadPoolExecutor(max_workers=2) as executor:
-        future_map = {executor.submit(_check_single_wallet, w, is_v): (w, is_v) for w, is_v in tasks}
-        for future in as_completed(future_map):
-            wallet, mints = future.result()
-            _, is_v = future_map[future]
-            for m in mints:
-                if is_v:
-                    vip_buys.setdefault(m, set()).add(wallet)
-                else:
-                    smart_buys.setdefault(m, set()).add(wallet)
+                pre_amounts = {tb.get("mint"): float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
+                               for tb in pre_tb if tb.get("owner") == wallet}
 
-    return {k: list(v) for k, v in smart_buys.items()}, {k: list(v) for k, v in vip_buys.items()}
+                for tb in post_tb:
+                    if tb.get("owner") == wallet and tb.get("mint") not in IGNORED_MINTS:
+                        mint = tb.get("mint")
+                        post_amt = float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
+                        if post_amt > pre_amounts.get(mint, 0):
+                            smart_buys.setdefault(mint, set()).add(wallet)
+            time.sleep(0.25)
+        except Exception:
+            continue
+
+    return {k: list(v) for k, v in smart_buys.items()}
 
 # ==========================================
-# 5. فحص أمان العقد الصارم ضد سحب السيولة (LP Unlocked + Insiders + Rug Score)
+# 5. فحص أمان العقد المتوازن (حماية من Freeze/Mint/LP Unlocked)
 # ==========================================
-def check_rugcheck_strict(ca, is_vip_pick=False):
+def check_rugcheck_strict(ca, require_full_lock=False):
     try:
         url = f"https://api.rugcheck.xyz/v1/tokens/{ca}/report"
-        res = requests.get(url, timeout=10)
+        res = requests.get(url, timeout=12)
         if res.status_code == 404:
             if ca.endswith("pump"):
                 return True, "عملة Pump.fun حديثة (قيد الفهرسة)"
-            return False, "مرفوض (عملة غير مفهرسة خارج Pump.fun)"
+            return False, "غير مفهرس"
 
         if res.status_code == 200:
             data = res.json()
+            score = float(data.get("score") or 0)
             risks = data.get("risks") or []
             token_meta = data.get("token") or {}
-            rug_score = float(data.get("score") or 0)
 
             if token_meta.get("freezeAuthority") is not None:
-                return False, "مرفوض (صلاحية التجميد Freeze مفعّلة)"
+                return False, "مرفوض (صلاحية Freeze مفعّلة)"
             if token_meta.get("mintAuthority") is not None:
-                return False, "مرفوض (صلاحية الطباعة Mint مفعّلة)"
-
-            if data.get("tokenProgram") == TOKEN_2022_PROGRAM:
-                for ext in (data.get("token_extensions") or []):
-                    if "TransferFee" in str(ext):
-                        return False, "مرفوض (عملة Token-2022 بضريبة تحويل)"
+                return False, "مرفوض (صلاحية Mint مفعّلة)"
 
             insiders = data.get("insiderNetworks") or []
-            if len(insiders) >= 2:
+            if len(insiders) >= 3:
                 return False, f"مرفوض (رصد {len(insiders)} شبكات Insiders)"
 
-            fatal_keywords = [
-                "freeze", "mint", "honeypot", "transfer fee",
-                "rug", "lp unlocked", "single holder"
-            ]
+            fatal_keywords = ["freeze", "mint", "honeypot", "transfer fee", "rug", "large amount of lp unlocked"]
             for r in risks:
                 r_name = str(r.get("name") or "").lower()
                 if any(k in r_name for k in fatal_keywords):
                     return False, f"مرفوض ({r.get('name')})"
 
-            if rug_score > 30:
-                return False, f"مرفوض (درجة خطر RugCheck: {rug_score:.0f})"
+            if score > 150:
+                return False, f"مرفوض (درجة خطر عالية: {score:.0f})"
 
-            return True, f"نظيف ومؤمّن (Score: {rug_score:.0f} | No Freeze/Mint)"
-
-        return False, "تعذر التحقق"
+            return True, f"نظيف ومؤمّن (Score: {score:.0f} | Insiders: {len(insiders)})"
+        return False, "غير آمن"
     except Exception:
         return False, "تعذر الفحص"
 
 def get_ai_analysis(t):
     if not GEMINI_API_KEY:
-        return "عملة نظيفة بدون صلاحيات تجميد أو طباعة وتفوق واضح للمشترين."
+        return "عملة جديدة نظيفة خالية من التجميد والطباعة ذات زخم شرائي مبكر."
     try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
-        vip_note = "تم رصد دخول حوت نخبة عليها! " if t.get("vip_wallets") else ""
+        status_note = "مولود جديد في أول دقائق الإنشاء!" if t["is_newborn"] else "زخم شراء مبكر."
         prompt = (
-            f"أنت خبير عملات ميم على Solana. {vip_note}اكتب تقييماً حاسماً من سطرين بالعربية لعملة {t['symbol']}: "
-            f"ماركت كاب {t['mc']:,.0f}$، سيولة {t['liq']:,.0f}$ (نسبة {t['liq_ratio']:.0f}% من MC)، عمر {t['age_mins']:.0f} دقيقة، "
+            f"أنت خبير عملات ميم مبكرة على Solana. اكتب تقييماً حاسماً من سطرين بالعربية لعملة {t['symbol']}: "
+            f"{status_note} ماركت كاب {t['mc']:,.0f}$، سيولة {t['liq']:,.0f}$، عمر {t['age_mins']} دقيقة، "
             f"شراء آخر 5 دقائق {t['buy_ratio_5m']}%، تغير 5د {t['change_5m']}%. "
             f"اذكر فرصة المضاعفات والمخاطرة باختصار شديد بدون مقدمات."
         )
-        res = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=12)
+        res = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=15)
         if res.status_code == 200:
             return res.json()["candidates"][0]["content"]["parts"][0]["text"].strip().replace("\n", " ")
     except Exception:
         pass
-    return "رصد ذكي بزخم شرائي وعقد خالٍ من التجميد والطباعة."
+    return "رصد مبكر في منطقة الماركت كاب الصغير مع تفوق المشترين وخلو تام من التجميد."
 
 # ==========================================
-# 6. المحرك الرئيسي (V8.8)
+# 6. المحرك الرئيسي
 # ==========================================
-def fetch_geckoterminal_new_cas():
-    found = []
-    urls = [
-        "https://api.geckoterminal.com/api/v2/networks/solana/new_pools?page=1",
-        "https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?page=1"
-    ]
-    headers = {"Accept": "application/json", "User-Agent": "Mozilla/5.0"}
-    for u in urls:
-        try:
-            r = requests.get(u, headers=headers, timeout=10)
-            if r.status_code == 200:
-                for item in (r.json().get("data") or []):
-                    rel = (item.get("relationships") or {}).get("base_token", {}).get("data", {})
-                    tid = rel.get("id", "")
-                    if tid.startswith("solana_"):
-                        ca = tid.replace("solana_", "").strip()
-                        if ca and ca not in IGNORED_MINTS:
-                            found.append(ca)
-        except Exception:
-            pass
-    return found
-
 def run_hybrid_radar():
-    if not acquire_lock():
-        print("دورة سابقة قيد التنفيذ حالياً، تم تخطي التداخل.")
-        return
+    # 1) فحص أوامر تليجرام (/stats)
+    check_telegram_commands()
 
-    try:
-        auto_reset_old_records_once()
-        check_telegram_commands()
-        monitor_active_trades()
+    # 2) فحص الصفقات المفتوحة وتحديث قفل الأرباح الديناميكي
+    monitor_active_trades()
 
-        history = load_json(HISTORY_FILE, {})
-        wallets_db = load_json(WALLETS_FILE, {})
-        vip_db = load_json(VIP_WALLETS_FILE, {})
+    history = load_json(HISTORY_FILE, {})
+    wallets_db = load_json(WALLETS_FILE, {})
 
-        candidate_cas = set(fetch_geckoterminal_new_cas())
+    smart_wallet_hits = scan_smart_wallets_buys(wallets_db)
+    candidate_cas = set(smart_wallet_hits.keys())
 
-        endpoints = [
-            "https://api.dexscreener.com/token-profiles/latest/v1",
-            "https://api.dexscreener.com/token-boosts/latest/v1",
-            "https://api.dexscreener.com/token-boosts/top/v1",
-            "https://api.dexscreener.com/latest/dex/search?q=pumpswap",
-            "https://api.dexscreener.com/latest/dex/search?q=pump",
-            "https://api.dexscreener.com/latest/dex/search?q=raydium",
-            "https://api.dexscreener.com/latest/dex/search?q=sol",
-            "https://api.dexscreener.com/latest/dex/search?q=meme"
-        ]
+    for ep in [
+        "https://api.dexscreener.com/token-profiles/latest/v1",
+        "https://api.dexscreener.com/token-boosts/latest/v1",
+        "https://api.dexscreener.com/token-boosts/top/v1"
+    ]:
+        try:
+            r = requests.get(ep, timeout=12)
+            if r.status_code == 200:
+                for item in r.json():
+                    if item.get("chainId") == "solana" and item.get("tokenAddress"):
+                        candidate_cas.add(item["tokenAddress"])
+        except Exception:
+            continue
 
-        def fetch_ep(url):
-            found = []
-            headers = {"User-Agent": "Mozilla/5.0"}
-            try:
-                r = requests.get(url, headers=headers, timeout=10)
-                if r.status_code == 200:
-                    data = r.json()
-                    if isinstance(data, list):
-                        for item in data:
-                            if item.get("chainId") == "solana" and item.get("tokenAddress"):
-                                found.append(item["tokenAddress"])
-                    elif isinstance(data, dict):
-                        for p in (data.get("pairs") or []):
-                            if p.get("chainId") == "solana":
-                                ca = (p.get("baseToken") or {}).get("address")
-                                if ca:
-                                    found.append(ca)
-            except Exception:
-                pass
-            return found
+    for query in ["pumpswap", "pump", "raydium", "sol"]:
+        try:
+            r = requests.get(f"https://api.dexscreener.com/latest/dex/search?q={query}", timeout=12)
+            if r.status_code == 200:
+                for p in (r.json().get("pairs") or []):
+                    if p.get("chainId") == "solana":
+                        ca = (p.get("baseToken") or {}).get("address")
+                        if ca:
+                            candidate_cas.add(ca)
+        except Exception:
+            continue
 
-        with ThreadPoolExecutor(max_workers=5) as ex:
-            for res_list in ex.map(fetch_ep, endpoints):
-                candidate_cas.update(res_list)
+    ca_list = list(candidate_cas)
+    now_ms = time.time() * 1000
+    all_valid_pairs = []
+    final_gems = []
 
-        initial_cas = list(candidate_cas)
-        now_ms = time.time() * 1000
-        all_valid_pairs = []
-        pairs_map = {}
-
-        for i in range(0, len(initial_cas), 25):
-            batch = ",".join(initial_cas[i:i+25])
-            try:
-                res = requests.get(f"https://api.dexscreener.com/latest/dex/tokens/{batch}", timeout=12)
-                if res.status_code != 200:
-                    continue
-                pairs = res.json().get("pairs") or []
-            except Exception:
+    for i in range(0, len(ca_list), 25):
+        batch = ",".join(ca_list[i:i+25])
+        try:
+            res = requests.get(f"https://api.dexscreener.com/latest/dex/tokens/{batch}", timeout=15)
+            if res.status_code != 200:
                 continue
+            pairs = res.json().get("pairs") or []
+        except Exception:
+            continue
 
-            for p in pairs:
-                if p.get("chainId") != "solana":
-                    continue
-                ca = (p.get("baseToken") or {}).get("address")
-                liq = float((p.get("liquidity") or {}).get("usd", 0))
-                if ca and liq > float((pairs_map.get(ca, {}).get("liquidity") or {}).get("usd", 0)):
-                    pairs_map[ca] = p
+        best_pairs = {}
+        for p in pairs:
+            if p.get("chainId") != "solana":
+                continue
+            ca = (p.get("baseToken") or {}).get("address")
+            liq = float((p.get("liquidity") or {}).get("usd", 0))
+            if ca and liq > float((best_pairs.get(ca, {}).get("liquidity") or {}).get("usd", 0)):
+                best_pairs[ca] = p
 
-        for ca, pair in pairs_map.items():
-            liq = float((pair.get("liquidity") or {}).get("usd", 0))
-            created_at = pair.get("pairCreatedAt") or now_ms
-            age_hours = (now_ms - created_at) / (1000 * 3600)
-            price_change = pair.get("priceChange") or {}
-            change_1h = float(price_change.get("h1") or 0)
-            change_24h = float(price_change.get("h24") or 0)
-            if (change_1h >= 15 or change_24h >= 35) and liq >= 4000 and age_hours <= 48:
-                all_valid_pairs.append(pair)
-
-        updated_wallets, updated_vips = discover_winning_wallets(all_valid_pairs, wallets_db, vip_db)
-        save_json(WALLETS_FILE, updated_wallets)
-        save_json(VIP_WALLETS_FILE, updated_vips)
-
-        smart_wallet_hits, vip_wallet_hits = scan_all_smart_wallets(updated_wallets, updated_vips)
-        extra_wallet_cas = (set(smart_wallet_hits.keys()) | set(vip_wallet_hits.keys())) - set(pairs_map.keys())
-
-        if extra_wallet_cas:
-            extra_list = list(extra_wallet_cas)
-            for i in range(0, len(extra_list), 25):
-                batch = ",".join(extra_list[i:i+25])
-                try:
-                    res = requests.get(f"https://api.dexscreener.com/latest/dex/tokens/{batch}", timeout=12)
-                    if res.status_code == 200:
-                        for p in (res.json().get("pairs") or []):
-                            if p.get("chainId") == "solana":
-                                ca = (p.get("baseToken") or {}).get("address")
-                                liq = float((p.get("liquidity") or {}).get("usd", 0))
-                                if ca and liq > float((pairs_map.get(ca, {}).get("liquidity") or {}).get("usd", 0)):
-                                    pairs_map[ca] = p
-                except Exception:
-                    continue
-
-        preliminary_gems = []
-        for ca, pair in pairs_map.items():
+        for ca, pair in best_pairs.items():
             try:
                 price = float(pair.get("priceUsd") or 0)
                 liq = float((pair.get("liquidity") or {}).get("usd", 0))
@@ -1339,20 +582,23 @@ def run_hybrid_radar():
                 change_5m = float(price_change.get("m5") or 0)
                 change_1h = float(price_change.get("h1") or 0)
 
-                if price <= 0 or mc <= 0 or not should_notify(ca, history):
+                if change_1h >= 25 and liq >= MIN_LIQUIDITY and age_hours <= 24:
+                    all_valid_pairs.append(pair)
+
+                if price <= 0 or not should_notify(ca, price, history):
                     continue
 
-                matched_vips = vip_wallet_hits.get(ca, [])
                 matched_wallets = smart_wallet_hits.get(ca, [])
-                is_vip_pick = len(matched_vips) > 0
+                is_wallet_pick = len(matched_wallets) > 0
+                is_newborn = age_mins <= 60
 
-                if age_mins < 2 or age_hours > 36.0:
+                max_mc = 500000 if is_wallet_pick else 350000
+                if liq < MIN_LIQUIDITY or mc < 15000 or mc > max_mc:
+                    continue
+                if age_hours > 12.0:
                     continue
 
-                liq_to_mc_ratio = liq / mc
-                if liq < MIN_LIQUIDITY or liq_to_mc_ratio < 0.03:
-                    continue
-                if mc < 6000 or mc > 2000000:
+                if change_5m < -10.0 or change_1h < -15.0:
                     continue
 
                 txns = pair.get("txns") or {}
@@ -1369,24 +615,30 @@ def run_hybrid_radar():
 
                 vol_5m = float((pair.get("volume") or {}).get("m5") or 0)
 
-                if not is_vip_pick:
-                    if change_5m < -25.0 or change_5m > 250.0 or change_1h < -25.0:
+                if is_newborn:
+                    if total_5m < 4 or vol_5m < 600:
                         continue
-                    if total_5m < 2 or total_1h < 5 or vol_5m < 180:
+                    buy_ratio_5m = round((buys_5m / total_5m) * 100)
+                    buy_ratio_1h = round((buys_1h / max(total_1h, 1)) * 100)
+                    if buy_ratio_5m < 52:
+                        continue
+                else:
+                    if total_5m < 5 or total_1h < 15 or vol_5m < 1000:
+                        continue
+                    buy_ratio_5m = round((buys_5m / total_5m) * 100)
+                    buy_ratio_1h = round((buys_1h / total_1h) * 100)
+                    if buy_ratio_5m < 52 or buy_ratio_1h < 50:
                         continue
 
-                buy_ratio_5m = round((buys_5m / max(total_5m, 1)) * 100)
-                buy_ratio_1h = round((buys_1h / max(total_1h, 1)) * 100)
-
-                if not is_vip_pick and (buy_ratio_5m < 45 or buy_ratio_1h < 42):
+                is_safe, safety_text = check_rugcheck_strict(ca, require_full_lock=False)
+                if not is_safe:
                     continue
 
                 base = pair.get("baseToken") or {}
-                liq_bonus = (liq_to_mc_ratio * 200)
-                vip_bonus = len(matched_vips) * 600
-                score = vip_bonus + liq_bonus + (len(matched_wallets) * 200) + (buy_ratio_5m * 1.5) + (vol_5m / 800)
+                newborn_bonus = 120 if is_newborn else 0
+                score = newborn_bonus + (len(matched_wallets) * 150) + (buy_ratio_5m * 1.5) + (vol_5m / 800)
 
-                preliminary_gems.append({
+                final_gems.append({
                     "ca": ca,
                     "name": base.get("name", "Unknown"),
                     "symbol": base.get("symbol", "GEM"),
@@ -1394,9 +646,9 @@ def run_hybrid_radar():
                     "price": price,
                     "mc": mc,
                     "liq": liq,
-                    "liq_ratio": round(liq_to_mc_ratio * 100, 1),
                     "age_mins": age_mins,
                     "age": age_hours,
+                    "is_newborn": is_newborn,
                     "change_5m": change_5m,
                     "change_1h": change_1h,
                     "buys_1h": buys_1h,
@@ -1404,131 +656,81 @@ def run_hybrid_radar():
                     "buy_ratio_1h": buy_ratio_1h,
                     "buy_ratio_5m": buy_ratio_5m,
                     "vol_5m": vol_5m,
-                    "vip_wallets": matched_vips,
+                    "safety": safety_text,
                     "smart_wallets": matched_wallets,
                     "score": score
                 })
             except Exception:
                 continue
 
-        preliminary_gems.sort(key=lambda x: x["score"], reverse=True)
-        candidates_to_audit = preliminary_gems[:12]
-        final_gems = []
+    updated_wallets = discover_winning_wallets(all_valid_pairs, wallets_db)
+    save_json(WALLETS_FILE, updated_wallets)
 
-        if candidates_to_audit:
-            with ThreadPoolExecutor(max_workers=4) as ex:
-                future_map = {
-                    ex.submit(check_rugcheck_strict, g["ca"], len(g["vip_wallets"]) > 0): g
-                    for g in candidates_to_audit
-                }
-                for fut in as_completed(future_map):
-                    gem = future_map[fut]
-                    is_safe, safety_text = fut.result()
-                    if is_safe:
-                        gem["safety"] = safety_text
-                        final_gems.append(gem)
+    final_gems.sort(key=lambda x: x["score"], reverse=True)
+    top_gems = final_gems[:3]
 
-        active_vip_count = len([v for v in updated_vips.values() if not v.get("banned")])
+    if not top_gems:
+        print(f"تم فحص {len(ca_list)} عملة وتحديث {len(updated_wallets)} محفظة رابحة. لا توجد عملات جديدة نظيفة مطابقة حالياً.")
+        return
 
-        final_gems.sort(key=lambda x: x["score"], reverse=True)
-        top_gems = final_gems[:2]
+    cairo_tz = timezone(timedelta(hours=2))
+    now_str = datetime.now(cairo_tz).strftime("%d-%m-%Y %H:%M")
 
-        if not top_gems:
-            print(f"[V8.8] فحص {len(pairs_map)} عملة | مرشحة: {len(preliminary_gems)} | آمنة: {len(final_gems)} | VIP: {active_vip_count} | قيد المتابعة: {len(updated_wallets)}.")
-            return
+    header = (
+        f"🎰 <b>رادار المواليد الجدد والمحافظ الرابحة (V5.1) — ({len(top_gems)}) جواهر نظيفة</b>\n"
+        f"💼 <b>خطة محفظة الـ {PORTFOLIO_TOTAL}$:</b> ادخل بـ <b>{ENTRY_AMOUNT}$</b> فقط لكل عملة | المحافظ الرابحة: <b>{len(updated_wallets)} محفظة</b> | <code>{now_str}</code>"
+    )
+    send_telegram(header)
 
-        ai_notes_map = {}
-        with ThreadPoolExecutor(max_workers=2) as ex:
-            ai_futures = {ex.submit(get_ai_analysis, g): g["ca"] for g in top_gems}
-            for fut in as_completed(ai_futures):
-                ai_notes_map[ai_futures[fut]] = fut.result()
+    for idx, t in enumerate(top_gems, 1):
+        ai_note = get_ai_analysis(t)
+        p_2x = t["price"] * 2
+        p_5x = t["price"] * 5
+        p_20x = t["price"] * 20
+        p_sl = t["price"] * 0.65
 
-        now_str = now_cairo_str("%d-%m-%Y %H:%M")
+        dex_url = f"https://dexscreener.com/solana/{t['ca']}"
+        rug_url = f"https://rugcheck.xyz/tokens/{t['ca']}"
 
-        header = (
-            f"🎰 <b>رادار الجواهر وحيتان النخبة (V8.8) — ({len(top_gems)}) فرص</b>\n"
-            f"💼 <b>خطة الـ {PORTFOLIO_TOTAL:.0f}$:</b> ادخل بـ <b>{ENTRY_AMOUNT:.0f}$</b> | حيتان VIP: <b>{active_vip_count}</b> | قيد المتابعة: <b>{len(updated_wallets)}</b> | <code>{now_str}</code>"
+        if t["is_newborn"]:
+            source_tag = f"🍼 <b>مولود جديد نظيف (عمره {t['age_mins']:.0f} دقيقة فقط!):</b> تم رصده لحظة الإنشاء"
+        elif t["smart_wallets"]:
+            w_sample = t["smart_wallets"][0]
+            gmgn_url = f"https://gmgn.ai/sol/address/{w_sample}"
+            source_tag = f"🐋 <b>إشارة محفظة رابحة ({len(t['smart_wallets'])}):</b> <a href='{gmgn_url}'>{w_sample[:6]}...{w_sample[-4:]}</a>"
+        else:
+            source_tag = "🚀 <b>رصد مبكر:</b> انفجار زخم شراء في منطقة الماركت كاب الصغير"
+
+        age_display = f"{t['age_mins']:.0f} دقيقة" if t["age_mins"] < 60 else f"{t['age']} ساعة"
+
+        block = (
+            f"<b>{idx}) 🔥 {t['symbol']} ({t['name']}) | منصة: {t['dex']}</b>\n"
+            f"• {source_tag}\n"
+            f"• <b>عقد العملة (CA – اضغط للنسخ):</b>\n<code>{t['ca']}</code>\n"
+            f"• <b>سعر الدخول المقترح:</b> <code>{fmt_price(t['price'])}$</code> (5د: <b>{t['change_5m']:+.1f}%</b> | 1س: <b>{t['change_1h']:+.1f}%</b>)\n"
+            f"• <b>الماركت كاب (MC):</b> <b>{t['mc']:,.0f}$</b> | <b>السيولة:</b> {t['liq']:,.0f}$ | <b>العمر:</b> {age_display}\n"
+            f"• <b>تدفق السيولة:</b> 5د شراء <b>{t['buy_ratio_5m']}%</b> ({t['vol_5m']:,.0f}$) | 1س شراء <b>{t['buy_ratio_1h']}%</b> ({t['buys_1h']} شراء / {t['sells_1h']} بيع)\n"
+            f"• <b>درع الأمان (RugCheck):</b> 🛡️ {t['safety']}\n"
+            f"• <b>قراءة الرادار:</b> {ai_note}\n"
+            f"🎯 <b>خطة اليانصيب + قفل الأرباح الديناميكي (دخول بـ {ENTRY_AMOUNT}$):</b>\n"
+            f"  1️⃣ <b>تأمين رأس المال (2x):</b> بيع 50% عند <code>{fmt_price(p_2x)}$</code>\n"
+            f"  2️⃣ <b>جني ربح أول (5x):</b> بيع 25% عند <code>{fmt_price(p_5x)}$</code>\n"
+            f"  3️⃣ <b>ضربة اليانصيب (20x+ 🚀):</b> محمية تلقائياً بقفل الأرباح المتحرك\n"
+            f"  🛑 <b>وقف الخسارة المبدئي:</b> <code>{fmt_price(p_sl)}$</code> (-35%)\n"
+            f"🔗 <a href='{dex_url}'>الشارت الحي على DexScreener</a> | <a href='{rug_url}'>تقرير RugCheck</a>"
         )
-        send_telegram(header)
+        send_telegram(block)
+        time.sleep(0.5)
 
-        for idx, t in enumerate(top_gems, 1):
-            ai_note = ai_notes_map.get(t["ca"], "رصد ذكي بزخم شرائي وعقد خالٍ من التجميد والطباعة.")
-            is_vip = len(t["vip_wallets"]) > 0
-            tg = calculate_dynamic_targets(t["mc"], t["liq"], t["buy_ratio_5m"], is_vip=is_vip)
+        history[t["ca"]] = {
+            "symbol": t["symbol"],
+            "price": t["price"],
+            "timestamp": time.time()
+        }
 
-            p_be = t["price"] * tg["be_mult"]
-            p_t1 = t["price"] * tg["t1_mult"]
-            p_t2 = t["price"] * tg["t2_mult"]
-            p_t3 = t["price"] * tg["t3_mult"]
-            p_sl = t["price"] * tg["sl_mult"]
-
-            usd_be = ENTRY_AMOUNT * (tg["be_mult"] - 1)
-            usd_t1 = ENTRY_AMOUNT * (tg["t1_mult"] - 1)
-            usd_t2 = ENTRY_AMOUNT * (tg["t2_mult"] - 1)
-            usd_t3 = ENTRY_AMOUNT * (tg["t3_mult"] - 1)
-            usd_sl = ENTRY_AMOUNT * (tg["sl_mult"] - 1)
-
-            dex_url = f"https://dexscreener.com/solana/{t['ca']}"
-            rug_url = f"https://rugcheck.xyz/tokens/{t['ca']}"
-
-            src_wallets_for_trade = []
-            if t["vip_wallets"]:
-                w_sample = t["vip_wallets"][0]
-                w_info = updated_vips.get(w_sample) or {}
-                w_label = w_info.get("label", f"{w_sample[:6]}...{w_sample[-4:]}")
-                w_roi = w_info.get("roi_pct", 0)
-                roi_badge = f" (+{w_roi:,.0f}% ROI)" if w_roi > 0 else ""
-                gmgn_url = f"https://gmgn.ai/sol/address/{w_sample}"
-                consensus_txt = f" (إجماع {len(t['vip_wallets'])} حيتان!)" if len(t["vip_wallets"]) > 1 else ""
-                source_tag = f"👑 <b>صيد حوت نخبة{consensus_txt}:</b> <a href='{gmgn_url}'>{w_label}{roi_badge}</a>"
-                strat_name = "VIP_WHALE"
-                src_wallets_for_trade = t["vip_wallets"]
-            elif t["smart_wallets"]:
-                w_sample = t["smart_wallets"][0]
-                gmgn_url = f"https://gmgn.ai/sol/address/{w_sample}"
-                source_tag = f"🐋 <b>إشارة محفظة مرشحة ({len(t['smart_wallets'])}):</b> <a href='{gmgn_url}'>{w_sample[:6]}...{w_sample[-4:]}</a>"
-                strat_name = "SMART_WALLET"
-                src_wallets_for_trade = t["smart_wallets"]
-            else:
-                source_tag = f"💎 <b>زخم متوازن:</b> نسبة سيولة ({t['liq_ratio']}% من الماركت كاب)"
-                strat_name = "BALANCED_GEM"
-
-            opened = auto_open_trade(t["ca"], t["symbol"], t["dex"], t["price"], strat_name, tg, source_wallets=src_wallets_for_trade)
-            monitor_status = "مراقبة تلقائية مفعّلة 📡" if opened else "تنبيه فقط (تم بلوغ سقف الـ 10 صفقات المفتوحة)"
-
-            age_display = f"{t['age_mins']:.0f} دقيقة" if t["age_mins"] < 60 else f"{t['age']} ساعة"
-
-            block = (
-                f"<b>{idx}) 🔥 {t['symbol']} ({t['name']}) | منصة: {t['dex']}</b>\n"
-                f"• {source_tag}\n"
-                f"• <b>عقد العملة (CA – اضغط للنسخ):</b>\n<code>{t['ca']}</code>\n"
-                f"• <b>سعر الدخول المقترح:</b> <code>{fmt_price(t['price'])}$</code> (5د: <b>{t['change_5m']:+.1f}%</b> | 1س: <b>{t['change_1h']:+.1f}%</b>)\n"
-                f"• <b>الماركت كاب (MC):</b> <b>{t['mc']:,.0f}$</b> | <b>السيولة:</b> {t['liq']:,.0f}$ (<b>{t['liq_ratio']}%</b>) | <b>العمر:</b> {age_display}\n"
-                f"• <b>تدفق السيولة:</b> 5د شراء <b>{t['buy_ratio_5m']}%</b> ({t['vol_5m']:,.0f}$) | 1س شراء <b>{t['buy_ratio_1h']}%</b> ({t['buys_1h']} شراء / {t['sells_1h']} بيع)\n"
-                f"• <b>درع الأمان (RugCheck):</b> 🛡️ {t['safety']}\n"
-                f"• <b>قراءة الرادار:</b> {ai_note}\n"
-                f"🎯 <b>الأهداف المخصصة تلقائياً ({tg['profile']} — {monitor_status}):</b>\n"
-                f"  🛡️ <b>درع الربح (+{usd_be:.2f}$):</b> عند <code>{fmt_price(p_be)}$</code>\n"
-                f"  1️⃣ <b>الهدف الأول ({tg['t1_mult']}x | +{usd_t1:.2f}$):</b> بيع 50% عند <code>{fmt_price(p_t1)}$</code>\n"
-                f"  2️⃣ <b>الهدف الثاني ({tg['t2_mult']}x | +{usd_t2:.2f}$):</b> بيع 25% عند <code>{fmt_price(p_t2)}$</code>\n"
-                f"  3️⃣ <b>الهدف الثالث ({tg['t3_mult']}x | +{usd_t3:.2f}$ 🚀):</b> بيع الباقي عند <code>{fmt_price(p_t3)}$</code>\n"
-                f"  🛑 <b>وقف الخسارة المخصص ({usd_sl:+.2f}$):</b> <code>{fmt_price(p_sl)}$</code>\n"
-                f"🔗 <a href='{dex_url}'>الشارت الحي على DexScreener</a> | <a href='{rug_url}'>تقرير RugCheck</a>"
-            )
-            send_telegram(block)
-            time.sleep(0.4)
-
-            history[t["ca"]] = {
-                "symbol": t["symbol"],
-                "price": t["price"],
-                "timestamp": time.time()
-            }
-
-        now_ts = time.time()
-        cleaned_hist = {k: v for k, v in history.items() if now_ts - v.get("timestamp", 0) < 86400}
-        save_json(HISTORY_FILE, cleaned_hist)
-    finally:
-        release_lock()
+    now_ts = time.time()
+    cleaned_hist = {k: v for k, v in history.items() if now_ts - v.get("timestamp", 0) < 86400}
+    save_json(HISTORY_FILE, cleaned_hist)
 
 if __name__ == "__main__":
     run_hybrid_radar()
