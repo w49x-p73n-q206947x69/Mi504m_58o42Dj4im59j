@@ -18,6 +18,7 @@
     "status": "open",
     "source": "auto_radar",
     "alerted": [],
-    "opened_at": "2026-12-08 14:25"
+    "opened_at": "2026-12-08 14:25",
+    "peak_price": 4.333e-06
   }
 ]
