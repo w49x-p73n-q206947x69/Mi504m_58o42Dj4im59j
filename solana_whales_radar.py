@@ -12,7 +12,7 @@ except Exception:
     CAIRO_TZ = timezone(timedelta(hours=2))
 
 # ==========================================
-# إعدادات المفاتيح والخطة المالية (V8.5 - دعم WSOL/USDC + تدقيق ذكي بدون حظر عند فشل RPC)
+# إعدادات المفاتيح والخطة المالية (V8.6 - تمرير Pump.fun الحديثة + فلاتر متوازنة + WSOL/USDC)
 # ==========================================
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
@@ -22,7 +22,7 @@ SOLANA_RPC = os.getenv("SOLANA_RPC_URL") or "https://api.mainnet-beta.solana.com
 PORTFOLIO_TOTAL = 100.0    # رأس المال الأساسي 100$
 ENTRY_AMOUNT = 10.0        # 10 طلقات × 10$ للطلقة
 MAX_OPEN_TRADES = 10       # الحد الأقصى للصفقات المفتوحة بالتوازي (10 × 10$ = 100$)
-MIN_LIQUIDITY = 3500       # الحد الأدنى للسيولة 3,500$
+MIN_LIQUIDITY = 2500       # الحد الأدنى للسيولة 2,500$
 FEE_PCT = 2.0              # خصم تقديري 2% لرسوم الشبكة والمنصة
 
 HISTORY_FILE = "sent_tokens.json"
@@ -352,7 +352,7 @@ def build_stats_report():
 
     if not closed:
         return (
-            "📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V8.5</b>\n\n"
+            "📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V8.6</b>\n\n"
             f"• رأس المال الأساسي: <b>{start_cap:.2f}$</b>\n"
             f"• الرصيد التراكمي الحالي: <b>{start_cap:.2f}$</b> (<b>+0.00$</b>)\n"
             f"• الصفقات المفتوحة حالياً: <b>{open_count}/{MAX_OPEN_TRADES}</b> (مستثمر: <b>{allocated_usd:.0f}$</b>) | المغلقة: <b>0</b>\n\n"
@@ -402,7 +402,7 @@ def build_stats_report():
     bal_icon = "📈" if total_net_usd >= 0 else "📉"
 
     return (
-        f"📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V8.5</b>\n\n"
+        f"📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V8.6</b>\n\n"
         f"• رأس المال الأساسي: <b>{start_cap:.2f}$</b>\n"
         f"• {bal_icon} <b>الرصيد التراكمي الحالي: {current_balance:.2f}$</b> (صافي الربح/الخسارة: <b>{total_net_usd:+.2f}$</b>)\n"
         f"• إجمالي الصفقات المغلقة: <b>{total}</b> (ربح: <b>{len(wins)}</b> ✅ | خسارة: <b>{len(losses)}</b> 🔴 | تعادل: <b>{len(breakevens)}</b> 🔒)\n"
@@ -482,8 +482,8 @@ def build_vips_report():
     banned_count = len(vips) - len(active_vips)
 
     if not active_vips and not wallets:
-        return "👑 <b>محرك V8.5 (دعم WSOL/USDC) يجمع الآن الحيتان من العملات الصاعدة...</b>"
-    lines = [f"👑 <b>حيتان النخبة — V8.5 (VIP: {len(active_vips)} | مطرودة: {banned_count} | قيد المتابعة: {len(wallets)}):</b>\n"]
+        return "👑 <b>محرك V8.6 يجمع الآن الحيتان من العملات الصاعدة...</b>"
+    lines = [f"👑 <b>حيتان النخبة — V8.6 (VIP: {len(active_vips)} | مطرودة: {banned_count} | قيد المتابعة: {len(wallets)}):</b>\n"]
     sorted_vips = sorted(active_vips.items(), key=lambda x: x[1].get("roi_pct", 0), reverse=True)
     for idx, (addr, info) in enumerate(sorted_vips[:15], 1):
         label = info.get("label", "Whale")
@@ -789,9 +789,9 @@ def monitor_active_trades():
         send_telegram("🔔 <b>تنبيه عاجل من مراقب صفقاتك:</b>\n\n" + "\n\n".join(alerts))
 
 # ==========================================
-# 4. محرك الحيتان الذكي (V8.5 - بدون حظر عند فشل RPC + دعم WSOL/USDC + عائد +35%+)
+# 4. محرك الحيتان الذكي (V8.6 - بدون حظر عند فشل RPC + دعم WSOL/USDC + جمع سريع)
 # ==========================================
-def rpc_batch_transactions(signatures, limit=6):
+def rpc_batch_transactions(signatures, limit=8):
     if not signatures:
         return []
     batch_payload = [
@@ -813,7 +813,6 @@ def rpc_batch_transactions(signatures, limit=6):
     return []
 
 def get_wallet_effective_sol_delta(wallet, meta, account_keys):
-    """يحسب صافي التغير المالي للمحفظة شاملاً SOL الخام + Wrapped SOL + USDC/USDT"""
     pre_sol = meta.get("preBalances") or []
     post_sol = meta.get("postBalances") or []
     pre_tb = meta.get("preTokenBalances") or []
@@ -840,10 +839,6 @@ def get_wallet_effective_sol_delta(wallet, meta, account_keys):
     return native_delta + wsol_delta + stable_in_sol
 
 def audit_wallet_realized_pnl(wallet):
-    """
-    يرجع: (status, roi_pct, max_hit_pct, wins_count)
-    حيث status = 'elite' | 'loss' | 'inconclusive' (لا يتم حظر المحفظة أبداً إذا كانت inconclusive)
-    """
     try:
         payload = {
             "jsonrpc": "2.0", "id": 1,
@@ -954,7 +949,7 @@ def discover_winning_wallets(top_pairs, wallets_db, vip_db):
             payload = {
                 "jsonrpc": "2.0", "id": 1,
                 "method": "getSignaturesForAddress",
-                "params": [pair_addr, {"limit": 20}]
+                "params": [pair_addr, {"limit": 25}]
             }
             res = requests.post(SOLANA_RPC, json=payload, timeout=8).json()
             raw_sigs = res.get("result") or []
@@ -962,10 +957,10 @@ def discover_winning_wallets(top_pairs, wallets_db, vip_db):
             early_sigs = [
                 s["signature"] for s in raw_sigs
                 if not s.get("err") and s.get("blockTime")
-                and 0 <= (s["blockTime"] - created_sec) <= 3600
-            ][:4]
+                and 0 <= (s["blockTime"] - created_sec) <= 5400
+            ][:8]
 
-            tx_results = rpc_batch_transactions(early_sigs, limit=4)
+            tx_results = rpc_batch_transactions(early_sigs, limit=8)
             time.sleep(0.25)
 
             for result in tx_results:
@@ -997,7 +992,7 @@ def discover_winning_wallets(top_pairs, wallets_db, vip_db):
                             eff_delta = get_wallet_effective_sol_delta(owner, meta, account_keys)
                             sol_spent = abs(eff_delta) if eff_delta < 0 else 0.0
 
-                            if 0.25 <= sol_spent <= 25.0:
+                            if 0.15 <= sol_spent <= 30.0:
                                 new_candidates[owner] = curr_tok
                                 if owner not in wallets_db:
                                     wallets_db[owner] = {"wins": 1, "last_seen": now_ts, "tokens": [curr_tok]}
@@ -1086,7 +1081,7 @@ def _check_single_wallet(wallet, is_vip=False):
 
             eff_delta = get_wallet_effective_sol_delta(wallet, meta, account_keys)
             sol_spent = abs(eff_delta) if eff_delta < 0 else 0.0
-            if sol_spent < 0.25:
+            if sol_spent < 0.15:
                 continue
 
             pre_amounts = {tb.get("mint"): float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
@@ -1129,12 +1124,14 @@ def scan_all_smart_wallets(wallets_db, vip_db):
     return {k: list(v) for k, v in smart_buys.items()}, {k: list(v) for k, v in vip_buys.items()}
 
 # ==========================================
-# 5. فحص أمان العقد المتوازن (No Freeze/Mint/Tax)
+# 5. فحص أمان العقد المتوازن (تمرير Pump.fun الحديثة 404 + حظر Freeze/Mint/Tax)
 # ==========================================
 def check_rugcheck_strict(ca, is_vip_pick=False):
     try:
         url = f"https://api.rugcheck.xyz/v1/tokens/{ca}/report"
         res = requests.get(url, timeout=10)
+        if res.status_code == 404:
+            return True, "عملة حديثة (قيد الفهرسة في RugCheck)"
         if res.status_code == 200:
             data = res.json()
             risks = data.get("risks") or []
@@ -1157,8 +1154,12 @@ def check_rugcheck_strict(ca, is_vip_pick=False):
                     return False, f"مرفوض ({r.get('name')})"
 
             return True, "نظيف ومؤمّن (No Freeze/Mint)"
+        if ca.endswith("pump"):
+            return True, "عقد Pump.fun قياسي"
         return False, "تعذر التحقق"
     except Exception:
+        if ca.endswith("pump"):
+            return True, "عقد Pump.fun قياسي"
         return False, "تعذر الفحص"
 
 def get_ai_analysis(t):
@@ -1181,7 +1182,7 @@ def get_ai_analysis(t):
     return "رصد ذكي بزخم شرائي وعقد خالٍ من التجميد والطباعة."
 
 # ==========================================
-# 6. المحرك الرئيسي (V8.5)
+# 6. المحرك الرئيسي (V8.6)
 # ==========================================
 def fetch_geckoterminal_new_cas():
     found = []
@@ -1287,7 +1288,7 @@ def run_hybrid_radar():
             price_change = pair.get("priceChange") or {}
             change_1h = float(price_change.get("h1") or 0)
             change_24h = float(price_change.get("h24") or 0)
-            if (change_1h >= 25 or change_24h >= 60) and liq >= 6000 and age_hours <= 36:
+            if (change_1h >= 15 or change_24h >= 35) and liq >= 4000 and age_hours <= 48:
                 all_valid_pairs.append(pair)
 
         updated_wallets, updated_vips = discover_winning_wallets(all_valid_pairs, wallets_db, vip_db)
@@ -1334,13 +1335,13 @@ def run_hybrid_radar():
                 matched_wallets = smart_wallet_hits.get(ca, [])
                 is_vip_pick = len(matched_vips) > 0
 
-                if age_mins < 3 or age_hours > 24.0:
+                if age_mins < 2 or age_hours > 36.0:
                     continue
 
                 liq_to_mc_ratio = liq / mc
-                if liq < MIN_LIQUIDITY or liq_to_mc_ratio < 0.05:
+                if liq < MIN_LIQUIDITY or liq_to_mc_ratio < 0.03:
                     continue
-                if mc < 8000 or mc > 1500000:
+                if mc < 6000 or mc > 2000000:
                     continue
 
                 txns = pair.get("txns") or {}
@@ -1358,17 +1359,15 @@ def run_hybrid_radar():
                 vol_5m = float((pair.get("volume") or {}).get("m5") or 0)
 
                 if not is_vip_pick:
-                    if change_5m < -15.0 or change_5m > 220.0 or change_1h < -20.0:
+                    if change_5m < -25.0 or change_5m > 250.0 or change_1h < -25.0:
                         continue
-                    if total_5m < 2 or total_1h < 6 or vol_5m < 250:
-                        continue
-                    if buys_5m < sells_5m:
+                    if total_5m < 2 or total_1h < 5 or vol_5m < 180:
                         continue
 
                 buy_ratio_5m = round((buys_5m / max(total_5m, 1)) * 100)
                 buy_ratio_1h = round((buys_1h / max(total_1h, 1)) * 100)
 
-                if not is_vip_pick and (buy_ratio_5m < 50 or buy_ratio_1h < 45):
+                if not is_vip_pick and (buy_ratio_5m < 45 or buy_ratio_1h < 42):
                     continue
 
                 base = pair.get("baseToken") or {}
@@ -1424,7 +1423,7 @@ def run_hybrid_radar():
         top_gems = final_gems[:2]
 
         if not top_gems:
-            print(f"[V8.5] فحص {len(pairs_map)} عملة | مرشحة: {len(preliminary_gems)} | آمنة: {len(final_gems)} | VIP: {active_vip_count} | قيد المتابعة: {len(updated_wallets)}.")
+            print(f"[V8.6] فحص {len(pairs_map)} عملة | مرشحة: {len(preliminary_gems)} | آمنة: {len(final_gems)} | VIP: {active_vip_count} | قيد المتابعة: {len(updated_wallets)}.")
             return
 
         ai_notes_map = {}
@@ -1436,7 +1435,7 @@ def run_hybrid_radar():
         now_str = now_cairo_str("%d-%m-%Y %H:%M")
 
         header = (
-            f"🎰 <b>رادار الجواهر وحيتان النخبة (V8.5) — ({len(top_gems)}) فرص</b>\n"
+            f"🎰 <b>رادار الجواهر وحيتان النخبة (V8.6) — ({len(top_gems)}) فرص</b>\n"
             f"💼 <b>خطة الـ {PORTFOLIO_TOTAL:.0f}$:</b> ادخل بـ <b>{ENTRY_AMOUNT:.0f}$</b> | حيتان VIP: <b>{active_vip_count}</b> | قيد المتابعة: <b>{len(updated_wallets)}</b> | <code>{now_str}</code>"
         )
         send_telegram(header)
