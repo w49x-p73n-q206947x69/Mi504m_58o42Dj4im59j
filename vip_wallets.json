@@ -222,5 +222,16 @@
   "FPfQTDNQoYdrTPmhhVC54JZphZ2ko8Yk4UsPbZp7FP3M": {
     "banned": true,
     "banned_until": 1797151815.1124556
+  },
+  "6z5259Q8JTKJDKFvHcYmL1f8LuGhuUA19RKFwJjb33T5": {
+    "label": "Whale_URANUS",
+    "wins": 1,
+    "roi_pct": 11.2,
+    "max_hit_pct": 143.7,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1796733617.999774,
+    "banned": false,
+    "added_at": "2026-12-08 14:40"
   }
 }
