@@ -12,7 +12,7 @@ except Exception:
     CAIRO_TZ = timezone(timedelta(hours=2))
 
 # ==========================================
-# إعدادات المفاتيح والخطة المالية (V8.6 - تمرير Pump.fun الحديثة + فلاتر متوازنة + WSOL/USDC)
+# إعدادات المفاتيح والخطة المالية (V8.7 - درع LP/Insiders/Score + تمرير Pump.fun + WSOL/USDC)
 # ==========================================
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
@@ -352,7 +352,7 @@ def build_stats_report():
 
     if not closed:
         return (
-            "📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V8.6</b>\n\n"
+            "📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V8.7</b>\n\n"
             f"• رأس المال الأساسي: <b>{start_cap:.2f}$</b>\n"
             f"• الرصيد التراكمي الحالي: <b>{start_cap:.2f}$</b> (<b>+0.00$</b>)\n"
             f"• الصفقات المفتوحة حالياً: <b>{open_count}/{MAX_OPEN_TRADES}</b> (مستثمر: <b>{allocated_usd:.0f}$</b>) | المغلقة: <b>0</b>\n\n"
@@ -402,7 +402,7 @@ def build_stats_report():
     bal_icon = "📈" if total_net_usd >= 0 else "📉"
 
     return (
-        f"📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V8.6</b>\n\n"
+        f"📊 <b>التقرير المالي التراكمي بالدولار ($) — Solana Sniper V8.7</b>\n\n"
         f"• رأس المال الأساسي: <b>{start_cap:.2f}$</b>\n"
         f"• {bal_icon} <b>الرصيد التراكمي الحالي: {current_balance:.2f}$</b> (صافي الربح/الخسارة: <b>{total_net_usd:+.2f}$</b>)\n"
         f"• إجمالي الصفقات المغلقة: <b>{total}</b> (ربح: <b>{len(wins)}</b> ✅ | خسارة: <b>{len(losses)}</b> 🔴 | تعادل: <b>{len(breakevens)}</b> 🔒)\n"
@@ -482,8 +482,8 @@ def build_vips_report():
     banned_count = len(vips) - len(active_vips)
 
     if not active_vips and not wallets:
-        return "👑 <b>محرك V8.6 يجمع الآن الحيتان من العملات الصاعدة...</b>"
-    lines = [f"👑 <b>حيتان النخبة — V8.6 (VIP: {len(active_vips)} | مطرودة: {banned_count} | قيد المتابعة: {len(wallets)}):</b>\n"]
+        return "👑 <b>محرك V8.7 يجمع الآن الحيتان من العملات الصاعدة...</b>"
+    lines = [f"👑 <b>حيتان النخبة — V8.7 (VIP: {len(active_vips)} | مطرودة: {banned_count} | قيد المتابعة: {len(wallets)}):</b>\n"]
     sorted_vips = sorted(active_vips.items(), key=lambda x: x[1].get("roi_pct", 0), reverse=True)
     for idx, (addr, info) in enumerate(sorted_vips[:15], 1):
         label = info.get("label", "Whale")
@@ -789,7 +789,7 @@ def monitor_active_trades():
         send_telegram("🔔 <b>تنبيه عاجل من مراقب صفقاتك:</b>\n\n" + "\n\n".join(alerts))
 
 # ==========================================
-# 4. محرك الحيتان الذكي (V8.6 - بدون حظر عند فشل RPC + دعم WSOL/USDC + جمع سريع)
+# 4. محرك الحيتان الذكي (V8.7 - بدون حظر عند فشل RPC + دعم WSOL/USDC + جمع سريع)
 # ==========================================
 def rpc_batch_transactions(signatures, limit=8):
     if not signatures:
@@ -1124,18 +1124,22 @@ def scan_all_smart_wallets(wallets_db, vip_db):
     return {k: list(v) for k, v in smart_buys.items()}, {k: list(v) for k, v in vip_buys.items()}
 
 # ==========================================
-# 5. فحص أمان العقد المتوازن (تمرير Pump.fun الحديثة 404 + حظر Freeze/Mint/Tax)
+# 5. فحص أمان العقد الصارم ضد سحب السيولة (LP Unlocked + Insiders + Rug Score)
 # ==========================================
 def check_rugcheck_strict(ca, is_vip_pick=False):
     try:
         url = f"https://api.rugcheck.xyz/v1/tokens/{ca}/report"
         res = requests.get(url, timeout=10)
         if res.status_code == 404:
-            return True, "عملة حديثة (قيد الفهرسة في RugCheck)"
+            if ca.endswith("pump"):
+                return True, "عملة Pump.fun حديثة (قيد الفهرسة)"
+            return False, "مرفوض (عملة غير مفهرسة خارج Pump.fun)"
+
         if res.status_code == 200:
             data = res.json()
             risks = data.get("risks") or []
             token_meta = data.get("token") or {}
+            rug_score = float(data.get("score") or 0)
 
             if token_meta.get("freezeAuthority") is not None:
                 return False, "مرفوض (صلاحية التجميد Freeze مفعّلة)"
@@ -1147,19 +1151,26 @@ def check_rugcheck_strict(ca, is_vip_pick=False):
                     if "TransferFee" in str(ext):
                         return False, "مرفوض (عملة Token-2022 بضريبة تحويل)"
 
-            fatal_keywords = ["freeze", "mint", "honeypot", "transfer fee", "rug"]
+            insiders = data.get("insiderNetworks") or []
+            if len(insiders) >= 2:
+                return False, f"مرفوض (رصد {len(insiders)} شبكات Insiders)"
+
+            fatal_keywords = [
+                "freeze", "mint", "honeypot", "transfer fee",
+                "rug", "lp unlocked", "single holder"
+            ]
             for r in risks:
                 r_name = str(r.get("name") or "").lower()
                 if any(k in r_name for k in fatal_keywords):
                     return False, f"مرفوض ({r.get('name')})"
 
-            return True, "نظيف ومؤمّن (No Freeze/Mint)"
-        if ca.endswith("pump"):
-            return True, "عقد Pump.fun قياسي"
+            if rug_score > 30:
+                return False, f"مرفوض (درجة خطر RugCheck: {rug_score:.0f})"
+
+            return True, f"نظيف ومؤمّن (Score: {rug_score:.0f} | No Freeze/Mint)"
+
         return False, "تعذر التحقق"
     except Exception:
-        if ca.endswith("pump"):
-            return True, "عقد Pump.fun قياسي"
         return False, "تعذر الفحص"
 
 def get_ai_analysis(t):
@@ -1182,7 +1193,7 @@ def get_ai_analysis(t):
     return "رصد ذكي بزخم شرائي وعقد خالٍ من التجميد والطباعة."
 
 # ==========================================
-# 6. المحرك الرئيسي (V8.6)
+# 6. المحرك الرئيسي (V8.7)
 # ==========================================
 def fetch_geckoterminal_new_cas():
     found = []
@@ -1423,7 +1434,7 @@ def run_hybrid_radar():
         top_gems = final_gems[:2]
 
         if not top_gems:
-            print(f"[V8.6] فحص {len(pairs_map)} عملة | مرشحة: {len(preliminary_gems)} | آمنة: {len(final_gems)} | VIP: {active_vip_count} | قيد المتابعة: {len(updated_wallets)}.")
+            print(f"[V8.7] فحص {len(pairs_map)} عملة | مرشحة: {len(preliminary_gems)} | آمنة: {len(final_gems)} | VIP: {active_vip_count} | قيد المتابعة: {len(updated_wallets)}.")
             return
 
         ai_notes_map = {}
@@ -1435,7 +1446,7 @@ def run_hybrid_radar():
         now_str = now_cairo_str("%d-%m-%Y %H:%M")
 
         header = (
-            f"🎰 <b>رادار الجواهر وحيتان النخبة (V8.6) — ({len(top_gems)}) فرص</b>\n"
+            f"🎰 <b>رادار الجواهر وحيتان النخبة (V8.7) — ({len(top_gems)}) فرص</b>\n"
             f"💼 <b>خطة الـ {PORTFOLIO_TOTAL:.0f}$:</b> ادخل بـ <b>{ENTRY_AMOUNT:.0f}$</b> | حيتان VIP: <b>{active_vip_count}</b> | قيد المتابعة: <b>{len(updated_wallets)}</b> | <code>{now_str}</code>"
         )
         send_telegram(header)
