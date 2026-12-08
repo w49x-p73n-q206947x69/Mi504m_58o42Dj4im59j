@@ -2,5 +2,18 @@
   "reset_version": "v9.0_shield_edition",
   "last_update_id": 477393850,
   "starting_capital": 100.0,
-  "closed_trades": []
+  "closed_trades": [
+    {
+      "symbol": "jim",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 0.0001655,
+      "exit": 0.0001473,
+      "invested_usd": 10.0,
+      "net_usd": -0.2,
+      "net_pct": -2.0,
+      "outcome": "breakeven",
+      "closed_at": "2026-12-08 21:35"
+    }
+  ]
 }
