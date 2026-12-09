@@ -271,5 +271,16 @@
   "Brm6Cm2GA2WRnVBLrxGbkTLKJ36bozrwq5T4kg735DZJ": {
     "banned": true,
     "banned_until": 1797381920.3865192
+  },
+  "Dv8b1vLwoCxbtQn4B5zBCcP2eqZkntiGyR2sQ5gn8djt": {
+    "label": "Whale_CLAVICULAR",
+    "wins": 1,
+    "roi_pct": 743.0,
+    "max_hit_pct": 743.0,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1796787926.6290205,
+    "banned": false,
+    "added_at": "2026-12-09 05:45"
   }
 }
