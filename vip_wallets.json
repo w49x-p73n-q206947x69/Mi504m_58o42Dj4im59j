@@ -346,5 +346,16 @@
     "last_active": 1796835314.5384161,
     "banned": false,
     "added_at": "2026-12-09 18:55"
+  },
+  "4wWppxWevERQDXDHLLnt99yjAeyygSnj9iB8EDC1fXxg": {
+    "label": "Whale_ForeFork",
+    "wins": 1,
+    "roi_pct": 199.4,
+    "max_hit_pct": 199.4,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1796841313.3675375,
+    "banned": false,
+    "added_at": "2026-12-09 20:35"
   }
 }
