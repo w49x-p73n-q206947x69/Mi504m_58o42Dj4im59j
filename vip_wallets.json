@@ -357,5 +357,16 @@
     "last_active": 1796841313.3675375,
     "banned": false,
     "added_at": "2026-12-09 20:35"
+  },
+  "82KZA2QVCLuy1GECsjiS6rZgCN8166WEvR5qF2ojkMRh": {
+    "label": "Whale_smol",
+    "wins": 2,
+    "roi_pct": 47.0,
+    "max_hit_pct": 104.0,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1796847976.919602,
+    "banned": false,
+    "added_at": "2026-12-09 22:26"
   }
 }
