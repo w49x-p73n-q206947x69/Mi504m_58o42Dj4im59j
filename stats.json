@@ -50,6 +50,18 @@
       "net_pct": -40.9,
       "outcome": "loss",
       "closed_at": "2026-12-09 18:30"
+    },
+    {
+      "symbol": "TOGI",
+      "dex": "PUMPSWAP",
+      "strategy": "BALANCED_GEM",
+      "entry": 3.127e-05,
+      "exit": 4.242e-06,
+      "invested_usd": 10.0,
+      "net_usd": -8.84,
+      "net_pct": -88.43,
+      "outcome": "loss",
+      "closed_at": "2026-12-10 00:25"
     }
   ]
 }
