@@ -309,5 +309,16 @@
   "8x994haVyyvUdYwu5hfyVSQskcd3PbsFN1J5h7yGgdzG": {
     "banned": true,
     "banned_until": 1797436817.1358948
+  },
+  "A5d8o3Wp7mHmVizdVyqe5pUnu1J5XGsvBEx8cc71wivX": {
+    "label": "Whale_AGENT",
+    "wins": 1,
+    "roi_pct": 163.4,
+    "max_hit_pct": 163.4,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1796832912.701559,
+    "banned": false,
+    "added_at": "2026-12-09 18:15"
   }
 }
