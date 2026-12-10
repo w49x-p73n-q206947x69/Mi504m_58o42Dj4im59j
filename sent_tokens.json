@@ -4,11 +4,6 @@
     "price": 0.0001067,
     "timestamp": 1796837153.9806614
   },
-  "7yFs9vnakgweuHAxhpBVFwuCAinBhodeqtf4thn1Lean": {
-    "symbol": "LEANPAD",
-    "price": 1.838e-05,
-    "timestamp": 1796830537.564201
-  },
   "6kj2UaVjmyKAiGMg8wjHTMxrweMhz3GfAqTUmANgpump": {
     "symbol": "TOGI",
     "price": 3.127e-05,
@@ -18,5 +13,10 @@
     "symbol": "earth",
     "price": 2.865e-05,
     "timestamp": 1796865062.762752
+  },
+  "61KRgATsidVWrDoNsHCstnXRKRCPFUCZU2oVGhGt2TKx": {
+    "symbol": "LOOP",
+    "price": 2.648e-05,
+    "timestamp": 1796920854.585342
   }
 }
