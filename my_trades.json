@@ -135,5 +135,26 @@
       "sl"
     ],
     "opened_at": "2026-12-10 00:11"
+  },
+  {
+    "ca": "BqZdzpWsvwh8DExu1f8T3vKqayKJisnjy63pYRQdvBj3",
+    "symbol": "earth",
+    "dex": "RAYDIUM",
+    "strategy": "BALANCED_GEM",
+    "entry_price": 2.865e-05,
+    "invested_usd": 10.0,
+    "targets": {
+      "profile": "عملة صغيرة / صيد حوت (أهداف طموحة)",
+      "be_mult": 1.45,
+      "t1_mult": 2.0,
+      "t2_mult": 6.0,
+      "t3_mult": 25.0,
+      "sl_mult": 0.62
+    },
+    "source_wallets": [],
+    "status": "open",
+    "source": "auto_radar",
+    "alerted": [],
+    "opened_at": "2026-12-10 03:11"
   }
 ]

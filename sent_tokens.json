@@ -4,11 +4,6 @@
     "price": 0.0001067,
     "timestamp": 1796837153.9806614
   },
-  "BBrfbq5MpD2z6eurn9TrSsJWNEmgMEmdZYbRjZRXQRUr": {
-    "symbol": "QWANTA",
-    "price": 9.58e-05,
-    "timestamp": 1796770845.0580857
-  },
   "7yFs9vnakgweuHAxhpBVFwuCAinBhodeqtf4thn1Lean": {
     "symbol": "LEANPAD",
     "price": 1.838e-05,
@@ -18,5 +13,10 @@
     "symbol": "TOGI",
     "price": 3.127e-05,
     "timestamp": 1796854304.9323435
+  },
+  "BqZdzpWsvwh8DExu1f8T3vKqayKJisnjy63pYRQdvBj3": {
+    "symbol": "earth",
+    "price": 2.865e-05,
+    "timestamp": 1796865062.762752
   }
 }
