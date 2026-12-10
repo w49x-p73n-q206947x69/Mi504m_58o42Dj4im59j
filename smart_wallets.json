@@ -4,6 +4,13 @@
     "last_seen": 1796751337.6534111,
     "sample_token": "GRINDOOR"
   },
+  "geogXcfsQrr7JHTg7YCwHgDvfJG1fDjtMaWd12N9AWG": {
+    "wins": 1,
+    "last_seen": 1796939713.921464,
+    "tokens": [
+      "QWOJAK"
+    ]
+  },
   "QzpHtGQ4eT5Kzj24mf18hcejrvef7Dk4EKzRgfHmgwd": {
     "wins": 1,
     "last_seen": 1796937315.738375,
@@ -548,13 +555,6 @@
     "last_seen": 1796766919.6872396,
     "tokens": [
       "ALM"
-    ]
-  },
-  "3Pxo4rtrTsugntD5WQ1wMeS7nFGFL7YGocB1QnSM78zk": {
-    "wins": 1,
-    "last_seen": 1796765716.706047,
-    "tokens": [
-      "401k"
     ]
   }
 }
