@@ -372,5 +372,16 @@
   "nnnBBfAqeTnJgxMjNgUGquNFSYnw5CbcpemU89tznUj": {
     "banned": true,
     "banned_until": 1797467720.117653
+  },
+  "7SizsydpUJDvrc9An7NtFPbLQqbpF9qmZ7DD488FBACw": {
+    "label": "Whale_SPRTN",
+    "wins": 1,
+    "roi_pct": 46.7,
+    "max_hit_pct": 46.7,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1796863515.3429654,
+    "banned": false,
+    "added_at": "2026-12-10 02:45"
   }
 }
