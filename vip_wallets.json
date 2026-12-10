@@ -391,5 +391,16 @@
   "QNeKiubGCLt7qardkhzWWN8dCWrKCikCshRbTsDMjF1": {
     "banned": true,
     "banned_until": 1797479414.888161
+  },
+  "A9jtYg9mmeGifugD12gYSqQmuKAXpgaeAeRdgbtZ7N4V": {
+    "label": "Whale_satoshipad",
+    "wins": 2,
+    "roi_pct": 65.6,
+    "max_hit_pct": 148.9,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1796899214.377516,
+    "banned": false,
+    "added_at": "2026-12-10 12:40"
   }
 }
