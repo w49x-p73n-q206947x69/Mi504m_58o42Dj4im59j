@@ -4,6 +4,13 @@
     "last_seen": 1796751337.6534111,
     "sample_token": "GRINDOOR"
   },
+  "HEc1Wv51GQeFaCyvVKtgNxCBKBzAvndsJyp4jFPNapUK": {
+    "wins": 1,
+    "last_seen": 1796935817.907788,
+    "tokens": [
+      "ABTC"
+    ]
+  },
   "358UfUERR5fGatSCxmAgZsJNHwFTXLUJK14KFf5z2y29": {
     "wins": 1,
     "last_seen": 1796935513.3034701,
@@ -547,10 +554,5 @@
     "wins": 1,
     "last_seen": 1796751933.9179096,
     "sample_token": "HOE"
-  },
-  "6sWqCQRo9gGWc5QbkuAmcfHgu5kMacSCMhrDkqwgoA8T": {
-    "wins": 1,
-    "last_seen": 1796750421.1354194,
-    "sample_token": "GRINDOOR"
   }
 }
