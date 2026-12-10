@@ -4,6 +4,27 @@
     "last_seen": 1796751337.6534111,
     "sample_token": "GRINDOOR"
   },
+  "12YSGRfVRdVcdWk5vNMicTTA1xJmEaNovwb11GYgAJ8Z": {
+    "wins": 1,
+    "last_seen": 1796935219.3599186,
+    "tokens": [
+      "ABTC"
+    ]
+  },
+  "EnA4c42X4RECNNe2zKH8nncji6BKaqhMBxsoNPvsMRMz": {
+    "wins": 1,
+    "last_seen": 1796935219.3599186,
+    "tokens": [
+      "ABTC"
+    ]
+  },
+  "DdM79bqTSzT51J8Ho6cDxYwqY1ZwwA9TBCRC1ZuXSGBD": {
+    "wins": 1,
+    "last_seen": 1796935219.3599186,
+    "tokens": [
+      "ABTC"
+    ]
+  },
   "z8dpvdt5Pa6uTykGD4mZpH7VxMDT2xhdxpdEx93P7mS": {
     "wins": 1,
     "last_seen": 1796928916.3741682,
@@ -530,27 +551,6 @@
     "last_seen": 1796749217.541153,
     "tokens": [
       "hug"
-    ]
-  },
-  "6z5259Q8JTKJDKFvHcYmL1f8LuGhuUA19RKFwJjb33T5": {
-    "wins": 1,
-    "last_seen": 1796731816.0199006,
-    "tokens": [
-      "URANUS"
-    ]
-  },
-  "EXgpVKixpjDKNNJvuUjLzUV2v6CrowX28Zm32PnywkZG": {
-    "wins": 1,
-    "last_seen": 1796731515.0983944,
-    "tokens": [
-      "URANUS"
-    ]
-  },
-  "AVaCatp2uqVVUrv7p1Q61KTZFCehXDQZ3Xboyg3Jj8yS": {
-    "wins": 1,
-    "last_seen": 1796731220.2457654,
-    "tokens": [
-      "URANUS"
     ]
   }
 }
