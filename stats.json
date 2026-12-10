@@ -62,6 +62,18 @@
       "net_pct": -88.43,
       "outcome": "loss",
       "closed_at": "2026-12-10 00:25"
+    },
+    {
+      "symbol": "earth",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 2.865e-05,
+      "exit": 2.929e-05,
+      "invested_usd": 10.0,
+      "net_usd": 0.02,
+      "net_pct": 0.23,
+      "outcome": "breakeven",
+      "closed_at": "2026-12-10 03:25"
     }
   ]
 }
