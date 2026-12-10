@@ -74,6 +74,18 @@
       "net_pct": 0.23,
       "outcome": "breakeven",
       "closed_at": "2026-12-10 03:25"
+    },
+    {
+      "symbol": "LOOP",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 2.648e-05,
+      "exit": 3.046e-05,
+      "invested_usd": 10.0,
+      "net_usd": 1.3,
+      "net_pct": 13.03,
+      "outcome": "win",
+      "closed_at": "2026-12-10 19:20"
     }
   ]
 }
