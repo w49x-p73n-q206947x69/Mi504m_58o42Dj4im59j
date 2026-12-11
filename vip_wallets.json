@@ -425,5 +425,16 @@
   "GjCKp3GknbzptZ8C2ZzjwfVv7aiHaxRCDx6nhYjcowoi": {
     "banned": true,
     "banned_until": 1797561916.9822345
+  },
+  "8a9GxU39mMkxY2nHyRGvL8Cjq35dvZfyuttywqRdPoYA": {
+    "label": "Whale_QWOJAK",
+    "wins": 1,
+    "roi_pct": 195.8,
+    "max_hit_pct": 195.8,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1796980219.6050298,
+    "banned": false,
+    "added_at": "2026-12-11 11:10"
   }
 }
