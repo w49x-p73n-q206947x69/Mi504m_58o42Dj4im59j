@@ -4,6 +4,20 @@
     "last_seen": 1796751337.6534111,
     "sample_token": "GRINDOOR"
   },
+  "He8P3f5AMwX1dfRUTC8gHcdNnvRY9D9HcAUTeYsAgFU4": {
+    "wins": 1,
+    "last_seen": 1797017112.3346384,
+    "tokens": [
+      "https"
+    ]
+  },
+  "AjQwGumwGLGK7ei4Q6jeNP6yiErFNdR36HRVMUidqkc2": {
+    "wins": 1,
+    "last_seen": 1797017112.3346384,
+    "tokens": [
+      "https"
+    ]
+  },
   "CWYuFjDYaoSeHFBtG7LWSoa4uXS8tyC5dSGmk7M3iUZ5": {
     "wins": 1,
     "last_seen": 1797013215.5896578,
@@ -541,20 +555,6 @@
     "last_seen": 1796785219.71944,
     "tokens": [
       "CLAVICULAR"
-    ]
-  },
-  "BqxhnBKfx6xwrJaCJYZiFKLkazpCskbHAMzg2SbTp24E": {
-    "wins": 1,
-    "last_seen": 1796785219.71944,
-    "tokens": [
-      "CLAVICULAR"
-    ]
-  },
-  "4Qw2m1swFGQ7E9WsjToM5oWsNXsh93S32LqDGHFYQmYq": {
-    "wins": 1,
-    "last_seen": 1796779213.6785598,
-    "tokens": [
-      "AMEP"
     ]
   }
 }
