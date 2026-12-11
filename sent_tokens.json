@@ -1,9 +1,4 @@
 {
-  "61KRgATsidVWrDoNsHCstnXRKRCPFUCZU2oVGhGt2TKx": {
-    "symbol": "LOOP",
-    "price": 2.648e-05,
-    "timestamp": 1796920854.585342
-  },
   "5UxSCz4HHuMNExwd5gtgJ4sNazrGzQdnfg7vJSRGETCH": {
     "symbol": "RANDSEND",
     "price": 2.859e-05,
@@ -13,5 +8,10 @@
     "symbol": "MERKLE",
     "price": 4.092e-05,
     "timestamp": 1796971238.9313726
+  },
+  "2enanS4thZH5N4R93gfQdHGjp2Jkikte3JG9Zj4NbETH": {
+    "symbol": "METH",
+    "price": 4.498e-05,
+    "timestamp": 1797023753.3601744
   }
 }
