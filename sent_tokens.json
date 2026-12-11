@@ -8,5 +8,10 @@
     "symbol": "RANDSEND",
     "price": 2.859e-05,
     "timestamp": 1796967041.9488733
+  },
+  "HHUW3cWCeKFRZu754hpiL5K954pFLp3HXrmqhrypiTEB": {
+    "symbol": "MERKLE",
+    "price": 4.092e-05,
+    "timestamp": 1796971238.9313726
   }
 }
