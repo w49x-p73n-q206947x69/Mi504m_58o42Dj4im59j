@@ -122,6 +122,18 @@
       "net_pct": 130.6,
       "outcome": "win",
       "closed_at": "2026-12-11 09:35"
+    },
+    {
+      "symbol": "MERKLE",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 4.092e-05,
+      "exit": 2.113e-05,
+      "invested_usd": 5.0,
+      "net_usd": -2.52,
+      "net_pct": -50.36,
+      "outcome": "loss",
+      "closed_at": "2026-12-11 11:35"
     }
   ]
 }
