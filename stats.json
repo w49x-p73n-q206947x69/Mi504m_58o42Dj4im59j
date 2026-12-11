@@ -134,6 +134,18 @@
       "net_pct": -50.36,
       "outcome": "loss",
       "closed_at": "2026-12-11 11:35"
+    },
+    {
+      "symbol": "METH",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 4.498e-05,
+      "exit": 2.78e-05,
+      "invested_usd": 10.0,
+      "net_usd": -4.02,
+      "net_pct": -40.19,
+      "outcome": "loss",
+      "closed_at": "2026-12-11 23:25"
     }
   ]
 }
