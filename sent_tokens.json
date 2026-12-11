@@ -1,22 +1,12 @@
 {
-  "seih88PkJUA1mi1KbqJpzKujmaDPsmomBDW5iqr4udn": {
-    "symbol": "jim",
-    "price": 0.0001067,
-    "timestamp": 1796837153.9806614
-  },
-  "6kj2UaVjmyKAiGMg8wjHTMxrweMhz3GfAqTUmANgpump": {
-    "symbol": "TOGI",
-    "price": 3.127e-05,
-    "timestamp": 1796854304.9323435
-  },
-  "BqZdzpWsvwh8DExu1f8T3vKqayKJisnjy63pYRQdvBj3": {
-    "symbol": "earth",
-    "price": 2.865e-05,
-    "timestamp": 1796865062.762752
-  },
   "61KRgATsidVWrDoNsHCstnXRKRCPFUCZU2oVGhGt2TKx": {
     "symbol": "LOOP",
     "price": 2.648e-05,
     "timestamp": 1796920854.585342
+  },
+  "5UxSCz4HHuMNExwd5gtgJ4sNazrGzQdnfg7vJSRGETCH": {
+    "symbol": "RANDSEND",
+    "price": 2.859e-05,
+    "timestamp": 1796967041.9488733
   }
 }

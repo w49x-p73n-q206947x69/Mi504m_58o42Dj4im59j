@@ -185,5 +185,26 @@
       "sl"
     ],
     "opened_at": "2026-12-10 18:40"
+  },
+  {
+    "ca": "5UxSCz4HHuMNExwd5gtgJ4sNazrGzQdnfg7vJSRGETCH",
+    "symbol": "RANDSEND",
+    "dex": "METEORA",
+    "strategy": "BALANCED_GEM",
+    "entry_price": 2.859e-05,
+    "invested_usd": 10.0,
+    "targets": {
+      "profile": "عملة صغيرة / صيد حوت (أهداف طموحة)",
+      "be_mult": 1.45,
+      "t1_mult": 2.0,
+      "t2_mult": 6.0,
+      "t3_mult": 25.0,
+      "sl_mult": 0.62
+    },
+    "source_wallets": [],
+    "status": "open",
+    "source": "auto_radar",
+    "alerted": [],
+    "opened_at": "2026-12-11 07:30"
   }
 ]
