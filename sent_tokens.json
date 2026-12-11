@@ -13,5 +13,10 @@
     "symbol": "METH",
     "price": 4.498e-05,
     "timestamp": 1797023753.3601744
+  },
+  "GATcmKh5yUPN9oqcDMPBt2m7k2JhjjtMH9iyxQmUAYmr": {
+    "symbol": "QNT",
+    "price": 2.896e-05,
+    "timestamp": 1797031837.394852
   }
 }
