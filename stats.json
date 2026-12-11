@@ -98,6 +98,18 @@
       "net_pct": -34.4,
       "outcome": "loss",
       "closed_at": "2026-12-10 20:50"
+    },
+    {
+      "symbol": "RANDSEND",
+      "dex": "METEORA",
+      "strategy": "BALANCED_GEM",
+      "entry": 2.859e-05,
+      "exit": 1.583e-05,
+      "invested_usd": 10.0,
+      "net_usd": -4.66,
+      "net_pct": -46.63,
+      "outcome": "loss",
+      "closed_at": "2026-12-11 08:00"
     }
   ]
 }
