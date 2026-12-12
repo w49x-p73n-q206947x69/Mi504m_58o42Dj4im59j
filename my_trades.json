@@ -324,5 +324,26 @@
     "source": "auto_radar",
     "alerted": [],
     "opened_at": "2026-12-12 06:15"
+  },
+  {
+    "ca": "DMtUDp8f1PJXyjRuvt9Ax3DpuCB19WtfBJ9Wyj1yNnq7",
+    "symbol": "DUBS",
+    "dex": "RAYDIUM",
+    "strategy": "BALANCED_GEM",
+    "entry_price": 0.0001433,
+    "invested_usd": 10.0,
+    "targets": {
+      "profile": "عملة متوسطة (أهداف متوازنة)",
+      "be_mult": 1.35,
+      "t1_mult": 1.8,
+      "t2_mult": 4.5,
+      "t3_mult": 15.0,
+      "sl_mult": 0.68
+    },
+    "source_wallets": [],
+    "status": "open",
+    "source": "auto_radar",
+    "alerted": [],
+    "opened_at": "2026-12-12 08:25"
   }
 ]

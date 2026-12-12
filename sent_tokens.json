@@ -1,9 +1,4 @@
 {
-  "5UxSCz4HHuMNExwd5gtgJ4sNazrGzQdnfg7vJSRGETCH": {
-    "symbol": "RANDSEND",
-    "price": 2.859e-05,
-    "timestamp": 1796967041.9488733
-  },
   "HHUW3cWCeKFRZu754hpiL5K954pFLp3HXrmqhrypiTEB": {
     "symbol": "MERKLE",
     "price": 9.655e-05,
@@ -18,5 +13,10 @@
     "symbol": "QNT",
     "price": 2.896e-05,
     "timestamp": 1797031837.394852
+  },
+  "DMtUDp8f1PJXyjRuvt9Ax3DpuCB19WtfBJ9Wyj1yNnq7": {
+    "symbol": "DUBS",
+    "price": 0.0001433,
+    "timestamp": 1797056735.538644
   }
 }
