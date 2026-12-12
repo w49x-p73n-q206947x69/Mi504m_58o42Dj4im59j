@@ -146,6 +146,18 @@
       "net_pct": -40.19,
       "outcome": "loss",
       "closed_at": "2026-12-11 23:25"
+    },
+    {
+      "symbol": "QNT",
+      "dex": "METEORA",
+      "strategy": "BALANCED_GEM",
+      "entry": 2.896e-05,
+      "exit": 1.255e-05,
+      "invested_usd": 10.0,
+      "net_usd": -5.87,
+      "net_pct": -58.66,
+      "outcome": "loss",
+      "closed_at": "2026-12-12 02:00"
     }
   ]
 }
