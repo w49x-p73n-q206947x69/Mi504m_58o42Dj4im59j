@@ -4,6 +4,13 @@
     "last_seen": 1796751337.6534111,
     "sample_token": "GRINDOOR"
   },
+  "AtPc3SmFsUssYmqFna3APrkHgQzzBvncjEpfAWrz4tga": {
+    "wins": 1,
+    "last_seen": 1797048613.8404872,
+    "tokens": [
+      "MoonPepe"
+    ]
+  },
   "6GYpqK3Ph3Awh2L9rCMCwTZQzCqsXSRjpv6GyodbLKif": {
     "wins": 1,
     "last_seen": 1797041114.40543,
@@ -548,13 +555,6 @@
     "last_seen": 1796819115.0658894,
     "tokens": [
       "AGENT"
-    ]
-  },
-  "8ryqLFzmwycMfvEEq9mLkPZGpdP2atyjihFimzbT6U5J": {
-    "wins": 1,
-    "last_seen": 1796798724.5119963,
-    "tokens": [
-      "ForeFork"
     ]
   }
 }
