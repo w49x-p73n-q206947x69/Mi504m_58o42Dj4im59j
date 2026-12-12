@@ -296,11 +296,12 @@
       "sl_mult": 0.68
     },
     "source_wallets": [],
-    "status": "open",
+    "status": "closed",
     "source": "auto_radar",
     "alerted": [
       "be_armed",
-      "t1"
+      "t1",
+      "sl"
     ],
     "opened_at": "2026-12-12 04:55"
   },
