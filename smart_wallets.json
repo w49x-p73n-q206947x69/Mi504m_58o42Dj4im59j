@@ -1,4 +1,11 @@
 {
+  "6KV3dBfCQ8PoymcZ1W2je52RvCM1CTGPd6xi3NiE9ZHw": {
+    "wins": 1,
+    "last_seen": 1797106520.245317,
+    "tokens": [
+      "BINARY"
+    ]
+  },
   "6YZ2tfJjnSVqyQXwDhpgs1FTkQJuvR4jFcArKdMAEW3S": {
     "wins": 1,
     "last_seen": 1797103522.2449648,
@@ -550,13 +557,6 @@
     "last_seen": 1796886020.636033,
     "tokens": [
       "AC"
-    ]
-  },
-  "5EcPMWcEfbyYeFYche4tsX2s5JDenMrhfq5qmmzo8quz": {
-    "wins": 1,
-    "last_seen": 1796882713.7308707,
-    "tokens": [
-      "QINU"
     ]
   }
 }
