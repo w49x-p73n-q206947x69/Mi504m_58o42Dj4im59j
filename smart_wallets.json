@@ -1,4 +1,11 @@
 {
+  "H8b1U4Gi6jTeWeg2B3ezbbmv3UJ7pCu3hwZ5pAnYeDdB": {
+    "wins": 1,
+    "last_seen": 1797115515.536354,
+    "tokens": [
+      "PUMPBEAT"
+    ]
+  },
   "6KV3dBfCQ8PoymcZ1W2je52RvCM1CTGPd6xi3NiE9ZHw": {
     "wins": 1,
     "last_seen": 1797106520.245317,
@@ -550,13 +557,6 @@
     "last_seen": 1796889617.7926445,
     "tokens": [
       "satoshipad"
-    ]
-  },
-  "4KqLhPysN6My9vP6KFhQ5KdvbsPd7v5bgSZGUkDfhiez": {
-    "wins": 1,
-    "last_seen": 1796886020.636033,
-    "tokens": [
-      "AC"
     ]
   }
 }
