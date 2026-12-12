@@ -4,6 +4,20 @@
     "last_seen": 1796751337.6534111,
     "sample_token": "GRINDOOR"
   },
+  "8RjuSVuJ9AZNXJNenF7DyPRmtyxfkHTCzWuG4dUG1Q6A": {
+    "wins": 1,
+    "last_seen": 1797058513.3589468,
+    "tokens": [
+      "CLAVICULAR"
+    ]
+  },
+  "2KgojVYGY1EnpSqJnq5GwpH8cpvCjM4sbBbcQwFj2tXy": {
+    "wins": 1,
+    "last_seen": 1797058513.3589468,
+    "tokens": [
+      "CLAVICULAR"
+    ]
+  },
   "9tmr79aLYr6rjb2piFYC6BrXHnYoA8vm2uPnSuqgXaqV": {
     "wins": 1,
     "last_seen": 1797049513.949927,
@@ -541,20 +555,6 @@
     "last_seen": 1796838623.9515088,
     "tokens": [
       "BUFDOG"
-    ]
-  },
-  "95bDcVLA7DFBkZZxUz15iE5LVM1tjNERos6ZuLSEYbRy": {
-    "wins": 1,
-    "last_seen": 1796838328.0707457,
-    "tokens": [
-      "BUFDOG"
-    ]
-  },
-  "A5d8o3Wp7mHmVizdVyqe5pUnu1J5XGsvBEx8cc71wivX": {
-    "wins": 1,
-    "last_seen": 1796819115.0658894,
-    "tokens": [
-      "AGENT"
     ]
   }
 }
