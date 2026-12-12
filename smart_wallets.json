@@ -1,4 +1,11 @@
 {
+  "62JxwDrn9P9d744DxnovkXZ4554E3dBrqNgqJ3x4UbWt": {
+    "wins": 1,
+    "last_seen": 1797118215.822786,
+    "tokens": [
+      "BEATCAT"
+    ]
+  },
   "H8b1U4Gi6jTeWeg2B3ezbbmv3UJ7pCu3hwZ5pAnYeDdB": {
     "wins": 1,
     "last_seen": 1797115515.536354,
@@ -550,13 +557,6 @@
     "last_seen": 1796892315.189615,
     "tokens": [
       "SC"
-    ]
-  },
-  "A9jtYg9mmeGifugD12gYSqQmuKAXpgaeAeRdgbtZ7N4V": {
-    "wins": 1,
-    "last_seen": 1796889617.7926445,
-    "tokens": [
-      "satoshipad"
     ]
   }
 }
