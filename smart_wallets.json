@@ -4,6 +4,20 @@
     "last_seen": 1796751337.6534111,
     "sample_token": "GRINDOOR"
   },
+  "76J797f6sF8FTNthSXMsghJNeGNWzHQ3GjuuF6vxL6df": {
+    "wins": 1,
+    "last_seen": 1797039917.3617575,
+    "tokens": [
+      "Calypsius"
+    ]
+  },
+  "CMEPBVDNLD6AStnxPTWGvJSEaWhHDs6zVfhTRPUbFYS8": {
+    "wins": 1,
+    "last_seen": 1797039917.3617575,
+    "tokens": [
+      "Calypsius"
+    ]
+  },
   "Dqsf3NT7TTkhzczUFssYGCj9HyiPnNi9XZmimGcw3hdb": {
     "wins": 1,
     "last_seen": 1797039615.5891812,
@@ -541,20 +555,6 @@
     "last_seen": 1796798116.431344,
     "tokens": [
       "ForeFork"
-    ]
-  },
-  "DWyS3TfXoAuFhydK4UeXnsRkqkZTuGoMzb7iiHj1wSfo": {
-    "wins": 1,
-    "last_seen": 1796797818.127329,
-    "tokens": [
-      "ForeFork"
-    ]
-  },
-  "9BUkNGrvYZEgYKTqrdsXFeA2vzzEhYYUXBTzUYJjg26n": {
-    "wins": 1,
-    "last_seen": 1796794516.8027816,
-    "tokens": [
-      "Cupsey"
     ]
   }
 }
