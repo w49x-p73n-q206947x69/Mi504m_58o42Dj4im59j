@@ -170,6 +170,18 @@
       "net_pct": 101.63,
       "outcome": "win",
       "closed_at": "2026-12-12 05:55"
+    },
+    {
+      "symbol": "DUBS",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 0.0001433,
+      "exit": 0.0001467,
+      "invested_usd": 10.0,
+      "net_usd": 0.04,
+      "net_pct": 0.37,
+      "outcome": "breakeven",
+      "closed_at": "2026-12-12 09:05"
     }
   ]
 }
