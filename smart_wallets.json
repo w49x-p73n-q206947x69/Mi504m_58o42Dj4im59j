@@ -4,6 +4,13 @@
     "last_seen": 1796751337.6534111,
     "sample_token": "GRINDOOR"
   },
+  "3w4APN1enMXV4c3kw4ttJDPf1Cg3VgWNYJxYM51o4WZA": {
+    "wins": 1,
+    "last_seen": 1797035417.78771,
+    "tokens": [
+      "CRYPTO"
+    ]
+  },
   "23NCTLmrK3UKbzYSyXxJu43TTUEMXrksLWwLdyVX64C1": {
     "wins": 1,
     "last_seen": 1797020716.8134449,
@@ -546,13 +553,6 @@
   "GkUhNK91vqggkBZUYDD5dqcmQceuojFr5rxdm6gzvgE1": {
     "wins": 1,
     "last_seen": 1796790322.6026511,
-    "tokens": [
-      "DUGE"
-    ]
-  },
-  "9EFghLsqS8Ebk5cEJwApsR337VG55XXauLn8sGTY9jXq": {
-    "wins": 1,
-    "last_seen": 1796789419.759497,
     "tokens": [
       "DUGE"
     ]
