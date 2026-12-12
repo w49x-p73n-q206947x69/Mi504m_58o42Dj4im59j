@@ -1,4 +1,11 @@
 {
+  "6YZ2tfJjnSVqyQXwDhpgs1FTkQJuvR4jFcArKdMAEW3S": {
+    "wins": 1,
+    "last_seen": 1797103522.2449648,
+    "tokens": [
+      "CRAP"
+    ]
+  },
   "5BnA3mRK8Jb7HtJPbzHJ9eh12muMRww3CEEXx5Q8eKnA": {
     "wins": 1,
     "last_seen": 1797098119.8687484,
@@ -550,13 +557,6 @@
     "last_seen": 1796882713.7308707,
     "tokens": [
       "QINU"
-    ]
-  },
-  "7SizsydpUJDvrc9An7NtFPbLQqbpF9qmZ7DD488FBACw": {
-    "wins": 1,
-    "last_seen": 1796863515.3429654,
-    "tokens": [
-      "SPRTN"
     ]
   }
 }
