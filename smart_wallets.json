@@ -1,4 +1,11 @@
 {
+  "GsFesmANhw4aV4nJT8zkixWSaNCTNsSveKJecL6S9yRF": {
+    "wins": 1,
+    "last_seen": 1797124523.4053342,
+    "tokens": [
+      "BTC"
+    ]
+  },
   "59xzupabGyjo7SaNsXZgDENZ16Xoqyd1gT1Hp63dVtJk": {
     "wins": 1,
     "last_seen": 1797123620.2052724,
@@ -550,13 +557,6 @@
     "last_seen": 1796922614.998367,
     "tokens": [
       "bob"
-    ]
-  },
-  "7YVg9Uv3fBHu1xJHDmupfYMNBrS5tbCDno56BfWVrwRJ": {
-    "wins": 1,
-    "last_seen": 1796920515.5714984,
-    "tokens": [
-      "BABYBTC"
     ]
   }
 }
