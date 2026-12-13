@@ -1,4 +1,11 @@
 {
+  "8gfTNYognh16vG8wixY3VBymB2oMjH27ix9kfbD387dD": {
+    "wins": 1,
+    "last_seen": 1797151513.4589388,
+    "tokens": [
+      "PULSE"
+    ]
+  },
   "7XsWaz7TDqAdqqaaL3hwXy84tfxZJ18BbGVHdK8dkGUS": {
     "wins": 1,
     "last_seen": 1797151215.1702886,
@@ -550,13 +557,6 @@
     "last_seen": 1796926514.315962,
     "tokens": [
       "BITPE"
-    ]
-  },
-  "CBgzFucXpzHNKN9Se7pzGSsw9NPmp1yC9j7seBLKfrC7": {
-    "wins": 1,
-    "last_seen": 1796926216.767152,
-    "tokens": [
-      "FOMOCAT"
     ]
   }
 }
