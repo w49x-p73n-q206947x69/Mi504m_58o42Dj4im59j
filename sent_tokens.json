@@ -1,27 +1,17 @@
 {
-  "HHUW3cWCeKFRZu754hpiL5K954pFLp3HXrmqhrypiTEB": {
-    "symbol": "MERKLE",
-    "price": 9.655e-05,
-    "timestamp": 1797044134.560474
-  },
   "2enanS4thZH5N4R93gfQdHGjp2Jkikte3JG9Zj4NbETH": {
     "symbol": "METH",
     "price": 9.033e-05,
     "timestamp": 1797087935.457463
   },
-  "GATcmKh5yUPN9oqcDMPBt2m7k2JhjjtMH9iyxQmUAYmr": {
-    "symbol": "QNT",
-    "price": 2.896e-05,
-    "timestamp": 1797031837.394852
-  },
-  "DMtUDp8f1PJXyjRuvt9Ax3DpuCB19WtfBJ9Wyj1yNnq7": {
-    "symbol": "DUBS",
-    "price": 0.0001433,
-    "timestamp": 1797056735.538644
-  },
   "C2725ZXzr2E1iTSfjJtaT1k7jiMai1NC6wnK2aukfray": {
     "symbol": "QSD",
     "price": 5.534e-05,
     "timestamp": 1797095735.9256146
+  },
+  "63SgonPnRpqkuQntcKkXP4qFTMvQ2tBLNp9C8gRsDgkL": {
+    "symbol": "GMBL",
+    "price": 2.511e-05,
+    "timestamp": 1797162634.632807
   }
 }
