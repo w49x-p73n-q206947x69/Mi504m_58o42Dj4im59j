@@ -230,6 +230,18 @@
       "net_pct": -40.18,
       "outcome": "loss",
       "closed_at": "2026-12-12 20:20"
+    },
+    {
+      "symbol": "GMBL",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 2.511e-05,
+      "exit": 1.542e-05,
+      "invested_usd": 10.0,
+      "net_usd": -4.06,
+      "net_pct": -40.59,
+      "outcome": "loss",
+      "closed_at": "2026-12-13 15:45"
     }
   ]
 }

@@ -414,9 +414,11 @@
       "sl_mult": 0.62
     },
     "source_wallets": [],
-    "status": "open",
+    "status": "closed",
     "source": "auto_radar",
-    "alerted": [],
+    "alerted": [
+      "sl"
+    ],
     "opened_at": "2026-12-13 13:50"
   }
 ]
