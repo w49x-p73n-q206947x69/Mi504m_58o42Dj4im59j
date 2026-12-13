@@ -270,5 +270,16 @@
     "last_active": 1797141926.4843445,
     "banned": false,
     "added_at": "2026-12-13 08:05"
+  },
+  "2mUaGnTaNDRitJEdRzea6jThN1tpgyqBZhKefwBEBQmm": {
+    "label": "Whale_BTC",
+    "wins": 1,
+    "roi_pct": 140.0,
+    "max_hit_pct": 140.0,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797143416.5654325,
+    "banned": false,
+    "added_at": "2026-12-13 08:30"
   }
 }
