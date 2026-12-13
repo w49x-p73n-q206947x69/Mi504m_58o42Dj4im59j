@@ -1,4 +1,11 @@
 {
+  "59xzupabGyjo7SaNsXZgDENZ16Xoqyd1gT1Hp63dVtJk": {
+    "wins": 1,
+    "last_seen": 1797123620.2052724,
+    "tokens": [
+      "BEPE"
+    ]
+  },
   "HGevpvnSnE4A1uqUK6K8cUYSVb4hvZT7rCDLiHuoc5ch": {
     "wins": 1,
     "last_seen": 1797122725.7879665,
@@ -550,13 +557,6 @@
     "last_seen": 1796920515.5714984,
     "tokens": [
       "BABYBTC"
-    ]
-  },
-  "6mYuxBf2dkEFvLeZnBgjoKkBrnFoZz2uQ7Z5N6DGe2NK": {
-    "wins": 1,
-    "last_seen": 1796910317.1039531,
-    "tokens": [
-      "Calypso"
     ]
   }
 }
