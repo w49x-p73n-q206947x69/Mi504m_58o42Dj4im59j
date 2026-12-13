@@ -1,4 +1,11 @@
 {
+  "HGevpvnSnE4A1uqUK6K8cUYSVb4hvZT7rCDLiHuoc5ch": {
+    "wins": 1,
+    "last_seen": 1797122725.7879665,
+    "tokens": [
+      "BEPE"
+    ]
+  },
   "AaRo68DazSuXWWjkgrx2VT4tRrrJkS9Hr8qa99RwaKZo": {
     "wins": 1,
     "last_seen": 1797120916.0776699,
@@ -550,13 +557,6 @@
     "last_seen": 1796910317.1039531,
     "tokens": [
       "Calypso"
-    ]
-  },
-  "8BAdSxSjnaeH8XSfPP1qfsGEC9kKKmUWqipZJcGYBxuV": {
-    "wins": 1,
-    "last_seen": 1796906425.2411668,
-    "tokens": [
-      "CONFESS"
     ]
   }
 }
