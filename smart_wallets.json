@@ -1,4 +1,11 @@
 {
+  "5LXzzPgPRQ2My5uNcvbPXSLqpp21mmQ1v16HYNVV9dYm": {
+    "wins": 1,
+    "last_seen": 1797150924.012036,
+    "tokens": [
+      "PULSE"
+    ]
+  },
   "GAUh3Hnmnfe3qzX3wB7MzJU4N3gP1iZDx72wEx4ixidP": {
     "wins": 1,
     "last_seen": 1797126026.759735,
@@ -548,13 +555,6 @@
   "AnqLGeCivG8tavnmSc5SqCgnAFMX7113A2SFYnbTLsg3": {
     "wins": 1,
     "last_seen": 1796925620.564994,
-    "tokens": [
-      "QLAUDIA"
-    ]
-  },
-  "DmJU9Xjy28R7zR3hyVBvV492Yd8NDqMJKVYKz5xG1S8M": {
-    "wins": 1,
-    "last_seen": 1796925024.2141294,
     "tokens": [
       "QLAUDIA"
     ]
