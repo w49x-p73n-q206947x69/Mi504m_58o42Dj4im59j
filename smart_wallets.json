@@ -1,4 +1,25 @@
 {
+  "5N2tFqwiU9u19nLTqr2bjjTo5fNk9hgwbrPHZ1jC6STn": {
+    "wins": 1,
+    "last_seen": 1797204012.421007,
+    "tokens": [
+      "QSATOSHI"
+    ]
+  },
+  "ud9jX9VJ9dBeb7WgrALEbaKDtLZ1fmq6Mso65FA52sw": {
+    "wins": 1,
+    "last_seen": 1797204012.421007,
+    "tokens": [
+      "QSATOSHI"
+    ]
+  },
+  "CV4M28epzbECAbH6z6Q1xtqJAdk5X31kD64rfC92hRrm": {
+    "wins": 1,
+    "last_seen": 1797204012.421007,
+    "tokens": [
+      "QSATOSHI"
+    ]
+  },
   "AELL5ss6fN9sura6sKdLS3vK9KsvE9Hx2Q3xi5h82BqE": {
     "wins": 1,
     "last_seen": 1797160816.0678515,
@@ -536,27 +557,6 @@
     "last_seen": 1796926816.614525,
     "tokens": [
       "FOMOCAT"
-    ]
-  },
-  "dde1Mej31Q8fS4D2eN2Qzyw7HLaNdj8Ls5Fpeqb5Leh": {
-    "wins": 1,
-    "last_seen": 1796926816.614525,
-    "tokens": [
-      "FOMOCAT"
-    ]
-  },
-  "2VucDXPwaqn5H22TDKjZpXQTSYfYa47wuDWtxFeqFbe3": {
-    "wins": 1,
-    "last_seen": 1796926514.315962,
-    "tokens": [
-      "BITPE"
-    ]
-  },
-  "An2Y3ocCTaayeJxRtShwYpnbJo694Mg2HjB5B6SC6Vwv": {
-    "wins": 1,
-    "last_seen": 1796926514.315962,
-    "tokens": [
-      "BITPE"
     ]
   }
 }
