@@ -1,4 +1,18 @@
 {
+  "AaRo68DazSuXWWjkgrx2VT4tRrrJkS9Hr8qa99RwaKZo": {
+    "wins": 1,
+    "last_seen": 1797120916.0776699,
+    "tokens": [
+      "BOOM"
+    ]
+  },
+  "BW37eYBm81FFqm2LxGko5JUG3DfytfzRRm1DKwYRvDjp": {
+    "wins": 1,
+    "last_seen": 1797120916.0776699,
+    "tokens": [
+      "BOOM"
+    ]
+  },
   "62JxwDrn9P9d744DxnovkXZ4554E3dBrqNgqJ3x4UbWt": {
     "wins": 1,
     "last_seen": 1797118215.822786,
@@ -543,20 +557,6 @@
     "last_seen": 1796906425.2411668,
     "tokens": [
       "CONFESS"
-    ]
-  },
-  "9kZKVSmxFo2MNmcQAmvFS3N8g1k7KJukvGoZwYYdK2D2": {
-    "wins": 1,
-    "last_seen": 1796893827.703426,
-    "tokens": [
-      "מלחמה"
-    ]
-  },
-  "92hygvPFNhnYxpKtQG95srBsGQxbySdsx7eJyHdUcEmX": {
-    "wins": 1,
-    "last_seen": 1796892315.189615,
-    "tokens": [
-      "SC"
     ]
   }
 }
