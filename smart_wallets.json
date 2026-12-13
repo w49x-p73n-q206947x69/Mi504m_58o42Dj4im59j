@@ -1,4 +1,11 @@
 {
+  "GAUh3Hnmnfe3qzX3wB7MzJU4N3gP1iZDx72wEx4ixidP": {
+    "wins": 1,
+    "last_seen": 1797126026.759735,
+    "tokens": [
+      "TRUMPMAS"
+    ]
+  },
   "2mUaGnTaNDRitJEdRzea6jThN1tpgyqBZhKefwBEBQmm": {
     "wins": 1,
     "last_seen": 1797125425.6909244,
@@ -550,13 +557,6 @@
     "last_seen": 1796925024.2141294,
     "tokens": [
       "QLAUDIA"
-    ]
-  },
-  "J3KdPdbNHqwb42P8LkM4L4WaaegeAquAkg7B5CwEPBDa": {
-    "wins": 1,
-    "last_seen": 1796924715.5493522,
-    "tokens": [
-      "FOMOCAT"
     ]
   }
 }
