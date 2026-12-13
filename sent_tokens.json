@@ -1,17 +1,12 @@
 {
-  "2enanS4thZH5N4R93gfQdHGjp2Jkikte3JG9Zj4NbETH": {
-    "symbol": "METH",
-    "price": 9.033e-05,
-    "timestamp": 1797087935.457463
-  },
-  "C2725ZXzr2E1iTSfjJtaT1k7jiMai1NC6wnK2aukfray": {
-    "symbol": "QSD",
-    "price": 5.534e-05,
-    "timestamp": 1797095735.9256146
-  },
   "63SgonPnRpqkuQntcKkXP4qFTMvQ2tBLNp9C8gRsDgkL": {
     "symbol": "GMBL",
     "price": 2.511e-05,
     "timestamp": 1797162634.632807
+  },
+  "BiqKFx4AKjqoY6oQjLKb6HeCpphiv8LSwNfmTACVu9sj": {
+    "symbol": "STARKY",
+    "price": 3.017e-05,
+    "timestamp": 1797193536.0609696
   }
 }
