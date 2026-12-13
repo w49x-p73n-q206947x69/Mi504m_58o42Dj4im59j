@@ -1,4 +1,18 @@
 {
+  "7XsWaz7TDqAdqqaaL3hwXy84tfxZJ18BbGVHdK8dkGUS": {
+    "wins": 1,
+    "last_seen": 1797151215.1702886,
+    "tokens": [
+      "PULSE"
+    ]
+  },
+  "DZJJs7uHKfMUaAHozR6SwU4a8JqAgrNxcfhtMtNwXBnK": {
+    "wins": 1,
+    "last_seen": 1797151215.1702886,
+    "tokens": [
+      "PULSE"
+    ]
+  },
   "5LXzzPgPRQ2My5uNcvbPXSLqpp21mmQ1v16HYNVV9dYm": {
     "wins": 1,
     "last_seen": 1797150924.012036,
@@ -543,20 +557,6 @@
     "last_seen": 1796926216.767152,
     "tokens": [
       "FOMOCAT"
-    ]
-  },
-  "AV5svqWwXb1qHD7N31qZmyp26ZHBrZmfakGGjiHuvFtD": {
-    "wins": 1,
-    "last_seen": 1796926216.767152,
-    "tokens": [
-      "FOMOCAT"
-    ]
-  },
-  "AnqLGeCivG8tavnmSc5SqCgnAFMX7113A2SFYnbTLsg3": {
-    "wins": 1,
-    "last_seen": 1796925620.564994,
-    "tokens": [
-      "QLAUDIA"
     ]
   }
 }
