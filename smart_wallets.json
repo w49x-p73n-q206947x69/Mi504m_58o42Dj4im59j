@@ -1,4 +1,11 @@
 {
+  "EehgrhABgVCNfCG2pSE9AHbp23qDmt6DjMcZsHrTAwHW": {
+    "wins": 1,
+    "last_seen": 1797124816.9345415,
+    "tokens": [
+      "BTC"
+    ]
+  },
   "GsFesmANhw4aV4nJT8zkixWSaNCTNsSveKJecL6S9yRF": {
     "wins": 1,
     "last_seen": 1797124523.4053342,
@@ -550,13 +557,6 @@
     "last_seen": 1796924715.5493522,
     "tokens": [
       "FOMOCAT"
-    ]
-  },
-  "GzqMvEa5t7CTA9StmDTsuAZvDqgz6EQCf7rkMf9iL7zj": {
-    "wins": 1,
-    "last_seen": 1796922614.998367,
-    "tokens": [
-      "bob"
     ]
   }
 }
