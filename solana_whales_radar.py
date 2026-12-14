@@ -6,13 +6,18 @@ from datetime import datetime, timezone, timedelta
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 try:
+    import fcntl
+except ImportError:
+    fcntl = None
+
+try:
     from zoneinfo import ZoneInfo
     CAIRO_TZ = ZoneInfo("Africa/Cairo")
 except Exception:
     CAIRO_TZ = timezone(timedelta(hours=2))
 
 # ==========================================
-# إعدادات المفاتيح والخطة المالية (V9.1 - حساب الأرباح الفوري + وقف خسارة مرن -32%/-38% + درع ربح مضمون)
+# إعدادات المفاتيح والخطة المالية (V9.1 - نسخة مصححة)
 # ==========================================
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
@@ -41,6 +46,9 @@ USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
 USDT_MINT = "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
 TOKEN_2022_PROGRAM = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
 IGNORED_MINTS = {SOL_MINT, USDC_MINT, USDT_MINT}
+
+_LOCK_FD = None
+_SOL_PRICE_CACHE = {"price": 150.0, "ts": 0.0}
 
 # ==========================================
 # 1. أدوات المساعدة والكتابة الذرية الآمنة
@@ -73,9 +81,26 @@ def save_json(path, data):
     os.replace(tmp_path, path)
 
 def acquire_lock():
+    global _LOCK_FD
+    if fcntl is not None:
+        try:
+            _LOCK_FD = open(LOCK_FILE, "w")
+            fcntl.flock(_LOCK_FD.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            _LOCK_FD.write(str(os.getpid()))
+            _LOCK_FD.flush()
+            return True
+        except Exception:
+            if _LOCK_FD is not None:
+                try:
+                    _LOCK_FD.close()
+                except Exception:
+                    pass
+                _LOCK_FD = None
+            return False
+
     if os.path.exists(LOCK_FILE):
         try:
-            if time.time() - os.path.getmtime(LOCK_FILE) < 120:
+            if time.time() - os.path.getmtime(LOCK_FILE) < 300:
                 return False
         except Exception:
             pass
@@ -87,11 +112,38 @@ def acquire_lock():
     return True
 
 def release_lock():
+    global _LOCK_FD
+    if fcntl is not None and _LOCK_FD is not None:
+        try:
+            fcntl.flock(_LOCK_FD.fileno(), fcntl.LOCK_UN)
+            _LOCK_FD.close()
+        except Exception:
+            pass
+        _LOCK_FD = None
     try:
         if os.path.exists(LOCK_FILE):
             os.remove(LOCK_FILE)
     except Exception:
         pass
+
+def get_sol_usd_price():
+    now_ts = time.time()
+    if now_ts - _SOL_PRICE_CACHE["ts"] < 300 and _SOL_PRICE_CACHE["price"] > 0:
+        return _SOL_PRICE_CACHE["price"]
+    try:
+        res = requests.get(f"https://api.dexscreener.com/latest/dex/tokens/{SOL_MINT}", timeout=8)
+        if res.status_code == 200:
+            pairs = [p for p in (res.json().get("pairs") or []) if p.get("chainId") == "solana"]
+            if pairs:
+                best = max(pairs, key=lambda p: float((p.get("liquidity") or {}).get("usd", 0)))
+                price = float(best.get("priceUsd") or 0)
+                if price > 0:
+                    _SOL_PRICE_CACHE["price"] = price
+                    _SOL_PRICE_CACHE["ts"] = now_ts
+                    return price
+    except Exception:
+        pass
+    return _SOL_PRICE_CACHE["price"]
 
 def should_notify(ca, history):
     if ca not in history:
@@ -279,9 +331,8 @@ def record_closed_trade(
         t1_gain_pct = (t1_mult - 1.0) * 100.0
         blended_pct = (t1_gain_pct * 0.50) + (raw_pct * 0.50)
         net_pct = round(blended_pct - FEE_PCT, 2)
-    elif is_be:
-        net_pct = round(max(raw_pct, 0.0) - FEE_PCT, 2)
     else:
+        # احتساب العائد الفعلي بدقة حتى في حالة ارتداد درع الحماية (is_be)
         net_pct = round(raw_pct - FEE_PCT, 2)
 
     net_usd = round((invested_usd * net_pct) / 100.0, 2)
@@ -502,11 +553,15 @@ def handle_buy_command(parts):
         return
     ca = parts[1].strip()
     live_price, symbol, dex, mc, liq = get_token_live_info(ca)
-    entry_price = float(parts[2]) if len(parts) >= 3 else live_price
-    inv_usd = float(parts[3]) if len(parts) >= 4 else ENTRY_AMOUNT
+    try:
+        entry_price = float(parts[2]) if len(parts) >= 3 else live_price
+        inv_usd = float(parts[3]) if len(parts) >= 4 else ENTRY_AMOUNT
+    except ValueError:
+        send_telegram("❌ تأكد من إدخال أرقام صحيحة لسعر الدخول ومبلغ الدخول.")
+        return
 
-    if entry_price <= 0:
-        send_telegram("❌ تعذر جلب سعر العملة، تأكد من صحة عقد العملة (CA).")
+    if entry_price <= 0 or inv_usd <= 0:
+        send_telegram("❌ تعذر تسجيل الصفقة: تأكد من صحة عقد العملة (CA) وأن السعر والمبلغ أكبر من صفر.")
         return
 
     targets = calculate_dynamic_targets(mc, liq)
@@ -605,39 +660,42 @@ def check_telegram_commands():
 
             processed_cmds = set()
             for u in updates:
-                msg = u.get("message") or {}
-                chat_id_str = str((msg.get("chat") or {}).get("id", ""))
-                raw_text = (msg.get("text") or "").strip()
+                try:
+                    msg = u.get("message") or {}
+                    chat_id_str = str((msg.get("chat") or {}).get("id", ""))
+                    raw_text = (msg.get("text") or "").strip()
 
-                if chat_id_str != str(CHAT_ID) or not raw_text:
+                    if chat_id_str != str(CHAT_ID) or not raw_text:
+                        continue
+
+                    parts = raw_text.split()
+                    cmd = parts[0].lower()
+
+                    if cmd in ["/reset", "reset", "تصفير", "فرمتة"] and "reset" not in processed_cmds:
+                        handle_reset_command()
+                        processed_cmds.add("reset")
+                    elif cmd in ["/stats", "stats", "احصائيات", "تقرير"] and "stats" not in processed_cmds:
+                        send_telegram(build_stats_report())
+                        processed_cmds.add("stats")
+                    elif cmd in ["/trades", "trades", "صفقاتي", "الصفقات"] and "trades" not in processed_cmds:
+                        send_telegram(build_open_trades_report())
+                        processed_cmds.add("trades")
+                    elif cmd in ["/buy", "buy", "شراء"]:
+                        handle_buy_command(parts)
+                    elif cmd in ["/sell", "sell", "بيع"]:
+                        handle_sell_command(parts)
+                    elif cmd in ["/add_vip", "add_vip", "اضافة_محفظة"]:
+                        handle_add_vip_command(parts)
+                    elif cmd in ["/del_vip", "del_vip", "حذف_محفظة"]:
+                        handle_del_vip_command(parts)
+                    elif cmd in ["/clear_vips", "clear_vips", "مسح_المحافظ"] and "clear_vips" not in processed_cmds:
+                        handle_clear_vips_command()
+                        processed_cmds.add("clear_vips")
+                    elif cmd in ["/vips", "vips", "المحافظ", "/status"] and "vips" not in processed_cmds:
+                        send_telegram(build_vips_report())
+                        processed_cmds.add("vips")
+                except Exception:
                     continue
-
-                parts = raw_text.split()
-                cmd = parts[0].lower()
-
-                if cmd in ["/reset", "reset", "تصفير", "فرمتة"] and "reset" not in processed_cmds:
-                    handle_reset_command()
-                    processed_cmds.add("reset")
-                elif cmd in ["/stats", "stats", "احصائيات", "تقرير"] and "stats" not in processed_cmds:
-                    send_telegram(build_stats_report())
-                    processed_cmds.add("stats")
-                elif cmd in ["/trades", "trades", "صفقاتي", "الصفقات"] and "trades" not in processed_cmds:
-                    send_telegram(build_open_trades_report())
-                    processed_cmds.add("trades")
-                elif cmd in ["/buy", "buy", "شراء"]:
-                    handle_buy_command(parts)
-                elif cmd in ["/sell", "sell", "بيع"]:
-                    handle_sell_command(parts)
-                elif cmd in ["/add_vip", "add_vip", "اضافة_محفظة"]:
-                    handle_add_vip_command(parts)
-                elif cmd in ["/del_vip", "del_vip", "حذف_محفظة"]:
-                    handle_del_vip_command(parts)
-                elif cmd in ["/clear_vips", "clear_vips", "مسح_المحافظ"] and "clear_vips" not in processed_cmds:
-                    handle_clear_vips_command()
-                    processed_cmds.add("clear_vips")
-                elif cmd in ["/vips", "vips", "المحافظ", "/status"] and "vips" not in processed_cmds:
-                    send_telegram(build_vips_report())
-                    processed_cmds.add("vips")
     except Exception:
         pass
 
@@ -749,16 +807,7 @@ def monitor_active_trades():
                 alerted.append("be_armed")
                 state_changed = True
 
-            elif be_active and "t1" not in alerted and mult <= 1.22 and "sl" not in alerted:
-                net_usd = record_closed_trade(symbol, dex, strategy, entry_price, curr_price, invested_usd=inv_usd, is_be=True, source_wallets=src_w)
-                alerts.append(
-                    f"🔒 <b>إغلاق مؤمّن بربح — {symbol} ({dex})</b>\n"
-                    f"• ارتد السعر لـ <code>{fmt_price(curr_price)}$</code>، تم تسجيل ربح صافي: <b>{net_usd:+.2f}$</b>"
-                )
-                alerted.append("sl")
-                trade["status"] = "closed"
-                state_changed = True
-
+            # فحص وقف الخسارة قبل درع الحماية لتفادي تسجيل هبوط حاد كتعادل
             elif mult <= sl_m and "sl" not in alerted:
                 net_usd = record_closed_trade(
                     symbol, dex, strategy, entry_price, curr_price,
@@ -776,6 +825,20 @@ def monitor_active_trades():
                         f"• <b>الخسارة المسجلة:</b> <b>{net_usd:+.2f}$</b>\n"
                         f"🔗 <a href='{dex_url}'>افتح الشارت</a>"
                     )
+                alerted.append("sl")
+                trade["status"] = "closed"
+                state_changed = True
+
+            elif be_active and "t1" not in alerted and mult <= 1.22 and "sl" not in alerted:
+                net_usd = record_closed_trade(
+                    symbol, dex, strategy, entry_price, curr_price,
+                    invested_usd=inv_usd, is_be=True, source_wallets=src_w
+                )
+                be_title = "إغلاق مؤمّن بربح" if net_usd > 0 else "إغلاق عند ارتداد درع الحماية"
+                alerts.append(
+                    f"🔒 <b>{be_title} — {symbol} ({dex})</b>\n"
+                    f"• ارتد السعر لـ <code>{fmt_price(curr_price)}$</code>، النتيجة المسجلة: <b>{net_usd:+.2f}$</b>"
+                )
                 alerted.append("sl")
                 trade["status"] = "closed"
                 state_changed = True
@@ -803,17 +866,20 @@ def rpc_batch_transactions(signatures, limit=12):
         }
         for i, sig in enumerate(signatures[:limit])
     ]
-    try:
-        res = requests.post(SOLANA_RPC, json=batch_payload, timeout=14)
-        if res.status_code == 200 and isinstance(res.json(), list):
-            return [item.get("result") for item in res.json() if item.get("result")]
-        elif res.status_code == 429:
-            time.sleep(2.0)
-    except Exception:
-        pass
+    for attempt in range(2):
+        try:
+            res = requests.post(SOLANA_RPC, json=batch_payload, timeout=14)
+            if res.status_code == 200 and isinstance(res.json(), list):
+                return [item.get("result") for item in res.json() if item.get("result")]
+            elif res.status_code == 429:
+                time.sleep(2.0 * (attempt + 1))
+                continue
+        except Exception:
+            if attempt == 0:
+                time.sleep(1.0)
     return []
 
-def get_wallet_effective_sol_delta(wallet, meta, account_keys):
+def get_wallet_effective_sol_delta(wallet, meta, account_keys, sol_usd_price=150.0):
     pre_sol = meta.get("preBalances") or []
     post_sol = meta.get("postBalances") or []
     pre_tb = meta.get("preTokenBalances") or []
@@ -835,16 +901,18 @@ def get_wallet_effective_sol_delta(wallet, meta, account_keys):
                      for tb in pre_tb if tb.get("owner") == wallet and tb.get("mint") in {USDC_MINT, USDT_MINT})
     stable_post = sum(float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
                       for tb in post_tb if tb.get("owner") == wallet and tb.get("mint") in {USDC_MINT, USDT_MINT})
-    stable_in_sol = (stable_post - stable_pre) / 150.0
+    safe_sol_price = sol_usd_price if sol_usd_price > 0 else 150.0
+    stable_in_sol = (stable_post - stable_pre) / safe_sol_price
 
     return native_delta + wsol_delta + stable_in_sol
 
 def audit_wallet_realized_pnl(wallet):
     try:
+        sol_price = get_sol_usd_price()
         payload = {
             "jsonrpc": "2.0", "id": 1,
             "method": "getSignaturesForAddress",
-            "params": [wallet, {"limit": 30}]
+            "params": [wallet, {"limit": 40}]
         }
         res = requests.post(SOLANA_RPC, json=payload, timeout=9).json()
         raw_sigs = res.get("result") or []
@@ -853,11 +921,16 @@ def audit_wallet_realized_pnl(wallet):
         if len(recent_5m) >= 12:
             return "loss", -100.0, 0.0, 0
 
-        valid_sigs = [s["signature"] for s in raw_sigs if not s.get("err")][:12]
+        valid_sigs = [s["signature"] for s in raw_sigs if not s.get("err")][:20]
         if len(valid_sigs) < 3:
             return "inconclusive", 0.0, 0.0, 0
 
-        tx_results = rpc_batch_transactions(valid_sigs, limit=12)
+        tx_results = []
+        for i in range(0, len(valid_sigs), 10):
+            tx_results.extend(rpc_batch_transactions(valid_sigs[i:i+10], limit=10))
+            if i + 10 < len(valid_sigs):
+                time.sleep(0.25)
+
         if not tx_results:
             return "inconclusive", 0.0, 0.0, 0
 
@@ -871,7 +944,7 @@ def audit_wallet_realized_pnl(wallet):
             raw_keys = (result.get("transaction") or {}).get("message", {}).get("accountKeys", [])
             account_keys = [k.get("pubkey") if isinstance(k, dict) else k for k in raw_keys]
 
-            eff_delta = get_wallet_effective_sol_delta(wallet, meta, account_keys)
+            eff_delta = get_wallet_effective_sol_delta(wallet, meta, account_keys, sol_price)
 
             pre_map = {tb.get("mint"): float((tb.get("uiTokenAmount") or {}).get("uiAmount") or 0)
                        for tb in pre_tb if tb.get("owner") == wallet}
@@ -909,6 +982,7 @@ def audit_wallet_realized_pnl(wallet):
 
 def discover_winning_wallets(top_pairs, wallets_db, vip_db):
     now_ts = time.time()
+    sol_price = get_sol_usd_price()
 
     wallets_db = {
         w: info for w, info in wallets_db.items()
@@ -988,7 +1062,7 @@ def discover_winning_wallets(top_pairs, wallets_db, vip_db):
                         pre_amt = pre_map.get(owner, 0.0)
 
                         if post_amt > 0 and pre_amt == 0:
-                            eff_delta = get_wallet_effective_sol_delta(owner, meta, account_keys)
+                            eff_delta = get_wallet_effective_sol_delta(owner, meta, account_keys, sol_price)
                             sol_spent = abs(eff_delta) if eff_delta < 0 else 0.0
 
                             if 0.25 <= sol_spent <= 30.0:
@@ -1051,6 +1125,7 @@ def discover_winning_wallets(top_pairs, wallets_db, vip_db):
 def _check_single_wallet(wallet, is_vip=False):
     found_mints = []
     try:
+        sol_price = get_sol_usd_price()
         time.sleep(0.20)
         payload = {
             "jsonrpc": "2.0", "id": 1,
@@ -1072,7 +1147,7 @@ def _check_single_wallet(wallet, is_vip=False):
             raw_keys = (result.get("transaction") or {}).get("message", {}).get("accountKeys", [])
             account_keys = [k.get("pubkey") if isinstance(k, dict) else k for k in raw_keys]
 
-            eff_delta = get_wallet_effective_sol_delta(wallet, meta, account_keys)
+            eff_delta = get_wallet_effective_sol_delta(wallet, meta, account_keys, sol_price)
             sol_spent = abs(eff_delta) if eff_delta < 0 else 0.0
             if sol_spent < 0.15:
                 continue
@@ -1124,9 +1199,13 @@ def check_rugcheck_strict(ca, is_vip_pick=False):
         url = f"https://api.rugcheck.xyz/v1/tokens/{ca}/report"
         res = requests.get(url, timeout=10)
         if res.status_code == 404:
-            if ca.endswith("pump"):
-                return True, "عملة Pump.fun حديثة (قيد الفهرسة)"
-            return False, "مرفوض (عملة غير مفهرسة)"
+            time.sleep(1.0)
+            res = requests.get(url, timeout=10)
+
+        if res.status_code == 404:
+            if ca.endswith("pump") and is_vip_pick:
+                return True, "عملة Pump.fun حديثة (قيد الفهرسة — دخول حوت VIP)"
+            return False, "مرفوض (عملة غير مفهرسة في RugCheck)"
 
         if res.status_code == 200:
             data = res.json()
