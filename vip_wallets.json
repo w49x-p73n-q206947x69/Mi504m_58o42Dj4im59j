@@ -278,5 +278,16 @@
     "last_active": 1797241513.735115,
     "banned": false,
     "added_at": "2026-12-14 11:45"
+  },
+  "6fFPbvo3d1GxLCYwNQrWEarjCtk2LYMCbCa2MiX2x3GH": {
+    "label": "Whale_GCAT",
+    "wins": 1,
+    "roi_pct": 1133.2,
+    "max_hit_pct": 1133.2,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797242420.8402004,
+    "banned": false,
+    "added_at": "2026-12-14 12:00"
   }
 }
