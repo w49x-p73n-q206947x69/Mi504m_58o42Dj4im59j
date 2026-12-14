@@ -1,4 +1,11 @@
 {
+  "CpQsDDXYq3RkNjnVvtuhoQwPBdySYWBbpXXULqYxioqE": {
+    "wins": 1,
+    "last_seen": 1797274832.3000379,
+    "tokens": [
+      "UPDUCK"
+    ]
+  },
   "GrATTUkMeXVdg4rQA1HFSGrcC2kbZneTgE5oEtuDoMQs": {
     "wins": 1,
     "last_seen": 1797270015.049123,
@@ -550,13 +557,6 @@
     "last_seen": 1796987413.4437983,
     "tokens": [
       "Jack"
-    ]
-  },
-  "6d96PxiSVabvdnyD12YYTP9fFe5nhoJUZpJwnthGU3gw": {
-    "wins": 1,
-    "last_seen": 1796972713.391891,
-    "tokens": [
-      "MERKLE"
     ]
   }
 }
