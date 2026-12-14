@@ -1,4 +1,11 @@
 {
+  "wJDv8gqP8TFqUJdLGdrVpEA1vJ8sdMWiqkHT9ubCEmn": {
+    "wins": 1,
+    "last_seen": 1797243017.607672,
+    "tokens": [
+      "JEPA"
+    ]
+  },
   "6tGDCyYs1TgJzBeZBgs1hgZeMbNqufNucrt9bPmHc6bH": {
     "wins": 1,
     "last_seen": 1797242715.806235,
@@ -550,13 +557,6 @@
     "last_seen": 1796939713.921464,
     "tokens": [
       "QWOJAK"
-    ]
-  },
-  "QzpHtGQ4eT5Kzj24mf18hcejrvef7Dk4EKzRgfHmgwd": {
-    "wins": 1,
-    "last_seen": 1796937315.738375,
-    "tokens": [
-      "ABTC"
     ]
   }
 }
