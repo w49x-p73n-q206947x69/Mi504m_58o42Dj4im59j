@@ -330,5 +330,16 @@
     "last_active": 1797247524.6210964,
     "banned": false,
     "added_at": "2026-12-14 13:26"
+  },
+  "6tGDCyYs1TgJzBeZBgs1hgZeMbNqufNucrt9bPmHc6bH": {
+    "label": "Whale_JEPA",
+    "wins": 1,
+    "roi_pct": 292.3,
+    "max_hit_pct": 292.3,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797249015.7207525,
+    "banned": false,
+    "added_at": "2026-12-14 13:50"
   }
 }
