@@ -266,6 +266,18 @@
       "net_pct": 2.96,
       "outcome": "breakeven",
       "closed_at": "2026-12-14 10:05"
+    },
+    {
+      "symbol": "ORDYNALS",
+      "dex": "METEORA",
+      "strategy": "BALANCED_GEM",
+      "entry": 5.321e-05,
+      "exit": 5.469e-05,
+      "invested_usd": 10.0,
+      "net_usd": 0.08,
+      "net_pct": 0.78,
+      "outcome": "breakeven",
+      "closed_at": "2026-12-14 16:30"
     }
   ]
 }
