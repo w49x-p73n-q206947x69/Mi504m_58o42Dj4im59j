@@ -1,4 +1,11 @@
 {
+  "2aon9PjDripGcEZ2hYeLkVDnS8dUbehtarGXhKrq2zxW": {
+    "wins": 1,
+    "last_seen": 1797238827.8823862,
+    "tokens": [
+      "GCAT"
+    ]
+  },
   "6mRhHatfh281uTWqBEc9EGeZ5tw76yt3Pt72H34WNiGr": {
     "wins": 1,
     "last_seen": 1797237617.4559517,
@@ -548,13 +555,6 @@
   "8mCFkQrFf9Vt8UCyTZCyPaQuw9y8y3TPi4amcDGMsmJ": {
     "wins": 1,
     "last_seen": 1796937014.9625802,
-    "tokens": [
-      "ABTC"
-    ]
-  },
-  "8Yeuv6t3tGqzNd6VjmwkHH433LX2ioeRGGnLEYRhTAH6": {
-    "wins": 1,
-    "last_seen": 1796936114.0876245,
     "tokens": [
       "ABTC"
     ]
