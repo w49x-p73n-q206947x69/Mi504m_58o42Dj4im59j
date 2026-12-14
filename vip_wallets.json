@@ -319,5 +319,16 @@
     "last_active": 1797247213.5575562,
     "banned": false,
     "added_at": "2026-12-14 13:20"
+  },
+  "ANE3Hp7HCpDNSK2PzZjdfhcu1VB4DZGLee2vdY9HnpSm": {
+    "label": "Whale_Snowloop",
+    "wins": 1,
+    "roi_pct": 129.8,
+    "max_hit_pct": 129.8,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797247524.6210964,
+    "banned": false,
+    "added_at": "2026-12-14 13:26"
   }
 }
