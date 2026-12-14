@@ -1,4 +1,25 @@
 {
+  "y2yWag3J9w7DFsUCEg2LBTLgu5xA4G3eH6aGuCsEj74": {
+    "wins": 1,
+    "last_seen": 1797283515.509818,
+    "tokens": [
+      "SI"
+    ]
+  },
+  "6FXAcvtCXbdxC9syLtnig2GKnukcctqKV3BT6yphkSFU": {
+    "wins": 1,
+    "last_seen": 1797283515.509818,
+    "tokens": [
+      "SI"
+    ]
+  },
+  "AKnA6kSJYhAw1kuizcN21hxCjni5wniYDZ5rLzvWHTrE": {
+    "wins": 1,
+    "last_seen": 1797283515.509818,
+    "tokens": [
+      "SI"
+    ]
+  },
   "GsdtBSmn1nivDKRpMKukk2nija484TDXUEafDC2pmhnX": {
     "wins": 1,
     "last_seen": 1797282613.0199108,
@@ -536,27 +557,6 @@
     "last_seen": 1797017112.3346384,
     "tokens": [
       "https"
-    ]
-  },
-  "AjQwGumwGLGK7ei4Q6jeNP6yiErFNdR36HRVMUidqkc2": {
-    "wins": 1,
-    "last_seen": 1797017112.3346384,
-    "tokens": [
-      "https"
-    ]
-  },
-  "CWYuFjDYaoSeHFBtG7LWSoa4uXS8tyC5dSGmk7M3iUZ5": {
-    "wins": 1,
-    "last_seen": 1797013215.5896578,
-    "tokens": [
-      "BELIEVE"
-    ]
-  },
-  "D5MJKA8TQgFU2HfLrB2fxNZh66FqCZch9MPVRMuqfy47": {
-    "wins": 1,
-    "last_seen": 1797013215.5896578,
-    "tokens": [
-      "BELIEVE"
     ]
   }
 }
