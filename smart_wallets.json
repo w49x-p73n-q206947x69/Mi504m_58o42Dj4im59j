@@ -1,4 +1,11 @@
 {
+  "H1pvYuksboNfRshXn5W6i3Ra4wY6uFbTNwRPrb8G2zwE": {
+    "wins": 1,
+    "last_seen": 1797275115.6369717,
+    "tokens": [
+      "UPDUCK"
+    ]
+  },
   "CpQsDDXYq3RkNjnVvtuhoQwPBdySYWBbpXXULqYxioqE": {
     "wins": 1,
     "last_seen": 1797274832.3000379,
@@ -550,13 +557,6 @@
     "last_seen": 1797003615.9562228,
     "tokens": [
       "PERPUP"
-    ]
-  },
-  "Gz64KAhmMyXh6UjZPzVg4xTRmJECeSDWK29JYqNtvH82": {
-    "wins": 1,
-    "last_seen": 1796987413.4437983,
-    "tokens": [
-      "Jack"
     ]
   }
 }
