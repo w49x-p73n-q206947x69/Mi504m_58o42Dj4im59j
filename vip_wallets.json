@@ -259,5 +259,27 @@
     "last_active": 1797192913.6971157,
     "banned": false,
     "added_at": "2026-12-13 22:15"
+  },
+  "BGR9ytdMSC2k6NhGUHdUJUKqgad8mayp7PV1LxoHRMre": {
+    "label": "Whale_Snowloop",
+    "wins": 1,
+    "roi_pct": 88.7,
+    "max_hit_pct": 88.7,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797217221.1896584,
+    "banned": false,
+    "added_at": "2026-12-14 05:00"
+  },
+  "39QTdbLg3DCgg1H2Bg3bLbfRbjXmQzaVKuvQbXT4N49h": {
+    "label": "Whale_Snowloop",
+    "wins": 1,
+    "roi_pct": 318.6,
+    "max_hit_pct": 318.6,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797217221.1896584,
+    "banned": false,
+    "added_at": "2026-12-14 05:00"
   }
 }
