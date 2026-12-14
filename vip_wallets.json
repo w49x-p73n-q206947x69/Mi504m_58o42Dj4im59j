@@ -356,5 +356,16 @@
     "last_active": 1797285627.2646472,
     "banned": false,
     "added_at": "2026-12-15 00:01"
+  },
+  "y2yWag3J9w7DFsUCEg2LBTLgu5xA4G3eH6aGuCsEj74": {
+    "label": "Whale_SI",
+    "wins": 1,
+    "roi_pct": 85.5,
+    "max_hit_pct": 85.5,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797287425.4745524,
+    "banned": false,
+    "added_at": "2026-12-15 00:30"
   }
 }
