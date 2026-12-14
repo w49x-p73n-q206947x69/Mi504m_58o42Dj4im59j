@@ -8,5 +8,10 @@
     "symbol": "STARKY",
     "price": 3.017e-05,
     "timestamp": 1797193536.0609696
+  },
+  "4TXCFmW6aKoRmjzmKEeyd1iarqymngoxd1sxaPENFKNL": {
+    "symbol": "KNEL",
+    "price": 2.256e-05,
+    "timestamp": 1797233462.3083227
   }
 }
