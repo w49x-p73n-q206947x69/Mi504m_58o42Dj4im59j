@@ -1,4 +1,11 @@
 {
+  "6m1honQLKV3Cwh9uSUG2AbaRJnHn26Nxoz7xgD2xM62F": {
+    "wins": 1,
+    "last_seen": 1797276918.008747,
+    "tokens": [
+      "SI"
+    ]
+  },
   "G3tZKwRkx7g9jaj3BjQkv9FL12B1968yRMhfH4s3SwUe": {
     "wins": 1,
     "last_seen": 1797275412.6483765,
@@ -550,13 +557,6 @@
     "last_seen": 1797004819.0608742,
     "tokens": [
       "BULLISH"
-    ]
-  },
-  "JBWBBZpmcQpMR5KWbCcoANaSvQhnJmTHgXCMuq5ukSZd": {
-    "wins": 1,
-    "last_seen": 1797003914.136052,
-    "tokens": [
-      "PERPUP"
     ]
   }
 }
