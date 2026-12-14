@@ -1,9 +1,4 @@
 {
-  "63SgonPnRpqkuQntcKkXP4qFTMvQ2tBLNp9C8gRsDgkL": {
-    "symbol": "GMBL",
-    "price": 2.511e-05,
-    "timestamp": 1797162634.632807
-  },
   "BiqKFx4AKjqoY6oQjLKb6HeCpphiv8LSwNfmTACVu9sj": {
     "symbol": "STARKY",
     "price": 3.017e-05,
@@ -13,5 +8,10 @@
     "symbol": "KNEL",
     "price": 2.256e-05,
     "timestamp": 1797233462.3083227
+  },
+  "BTMoS9bQfNitPpZQkBrLW4Njd4G3GW7ESZyA7cxnETCH": {
+    "symbol": "ORDYNALS",
+    "price": 5.321e-05,
+    "timestamp": 1797256877.095883
   }
 }
