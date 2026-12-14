@@ -1,4 +1,18 @@
 {
+  "GrATTUkMeXVdg4rQA1HFSGrcC2kbZneTgE5oEtuDoMQs": {
+    "wins": 1,
+    "last_seen": 1797270015.049123,
+    "tokens": [
+      "BEIGHTS"
+    ]
+  },
+  "Hq76np9ZxxLK8vkmT2zvrcfo7TtYonaegotpJfyXwFPG": {
+    "wins": 1,
+    "last_seen": 1797270015.049123,
+    "tokens": [
+      "BEIGHTS"
+    ]
+  },
   "D2KgVG7pxFHyGFYkP1KQgdZPtynzrgJr4LH6sSi6BZmr": {
     "wins": 1,
     "last_seen": 1797269422.845141,
@@ -543,20 +557,6 @@
     "last_seen": 1796972713.391891,
     "tokens": [
       "MERKLE"
-    ]
-  },
-  "34zNoK8ES9ego9hLr2FfzBo5CHLiwz5tD2zGdmHSh8fW": {
-    "wins": 1,
-    "last_seen": 1796955318.533199,
-    "tokens": [
-      "QWOJAK"
-    ]
-  },
-  "8a9GxU39mMkxY2nHyRGvL8Cjq35dvZfyuttywqRdPoYA": {
-    "wins": 1,
-    "last_seen": 1796954713.7309499,
-    "tokens": [
-      "QWOJAK"
     ]
   }
 }
