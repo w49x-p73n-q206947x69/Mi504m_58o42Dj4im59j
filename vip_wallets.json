@@ -35,17 +35,6 @@
     "banned": true,
     "banned_until": 1797439222.3372514
   },
-  "DWyS3TfXoAuFhydK4UeXnsRkqkZTuGoMzb7iiHj1wSfo": {
-    "label": "Whale_ForeFork",
-    "wins": 1,
-    "roi_pct": 149.2,
-    "max_hit_pct": 149.2,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1796835314.5384161,
-    "banned": false,
-    "added_at": "2026-12-09 18:55"
-  },
   "4wWppxWevERQDXDHLLnt99yjAeyygSnj9iB8EDC1fXxg": {
     "label": "Whale_ForeFork",
     "wins": 1,
