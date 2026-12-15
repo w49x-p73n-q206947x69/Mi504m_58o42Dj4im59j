@@ -1,4 +1,11 @@
 {
+  "HjUVLnBpGsy2T4EwAqovWBpT64tACFVFJXGo3MoQwiWj": {
+    "wins": 1,
+    "last_seen": 1797378925.94296,
+    "tokens": [
+      "CIA"
+    ]
+  },
   "3xnziGW4pfxeDjqhqe9Aj3vozRSuNXodjZGQYSfpRX1e": {
     "wins": 1,
     "last_seen": 1797378616.1674223,
@@ -550,13 +557,6 @@
     "last_seen": 1797098119.8687484,
     "tokens": [
       "HERTZLINE"
-    ]
-  },
-  "2LT7ubdEPskZYDD3gguhiM6eksiXbPYqy1TU6Lpd8Ypv": {
-    "wins": 1,
-    "last_seen": 1797088813.1738627,
-    "tokens": [
-      "RAIDB"
     ]
   }
 }
