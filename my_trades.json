@@ -521,7 +521,7 @@
     "dex": "METEORA",
     "strategy": "BALANCED_GEM",
     "entry_price": 4.22e-05,
-    "invested_usd": 5.0,
+    "invested_usd": 2.5,
     "targets": {
       "profile": "عملة صغيرة / صيد حوت (أهداف طموحة)",
       "be_mult": 1.45,
@@ -534,7 +534,8 @@
     "status": "open",
     "source": "auto_radar",
     "alerted": [
-      "t1"
+      "t1",
+      "t2"
     ],
     "opened_at": "2026-12-15 22:02"
   }
