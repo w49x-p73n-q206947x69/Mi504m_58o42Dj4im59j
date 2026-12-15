@@ -290,6 +290,18 @@
       "net_pct": -38.36,
       "outcome": "loss",
       "closed_at": "2026-12-15 18:15"
+    },
+    {
+      "symbol": "ULTIMA (الهدف 1)",
+      "dex": "METEORA",
+      "strategy": "BALANCED_GEM",
+      "entry": 4.22e-05,
+      "exit": 9.76e-05,
+      "invested_usd": 5.0,
+      "net_usd": 6.46,
+      "net_pct": 129.28,
+      "outcome": "win",
+      "closed_at": "2026-12-15 22:05"
     }
   ]
 }
