@@ -1,4 +1,11 @@
 {
+  "74n9KrNGLRZ2HGmZ6RDynToPeZX42GrKp86dhqsHNW3M": {
+    "wins": 1,
+    "last_seen": 1797309923.5976012,
+    "tokens": [
+      "2HEARTS"
+    ]
+  },
   "Byg1vZ1KRzZXDRUVeWB1ZqCHLJFMSZJSsrAtRYrJVvEB": {
     "wins": 1,
     "last_seen": 1797304813.7614462,
@@ -550,13 +557,6 @@
     "last_seen": 1797048613.8404872,
     "tokens": [
       "MoonPepe"
-    ]
-  },
-  "6GYpqK3Ph3Awh2L9rCMCwTZQzCqsXSRjpv6GyodbLKif": {
-    "wins": 1,
-    "last_seen": 1797041114.40543,
-    "tokens": [
-      "Calypsius"
     ]
   }
 }
