@@ -1,4 +1,11 @@
 {
+  "E9fQwVqEUf6jS3KXCjWdtV2E6kD1B1tMcECvSFUQpZCs": {
+    "wins": 1,
+    "last_seen": 1797300028.2998114,
+    "tokens": [
+      "XDOGE"
+    ]
+  },
   "654TaWmbUqTg8me5rgYA4BXuQKpCH6uWrwX8eeAcEp6k": {
     "wins": 1,
     "last_seen": 1797294626.693971,
@@ -548,13 +555,6 @@
   "CMEPBVDNLD6AStnxPTWGvJSEaWhHDs6zVfhTRPUbFYS8": {
     "wins": 1,
     "last_seen": 1797039917.3617575,
-    "tokens": [
-      "Calypsius"
-    ]
-  },
-  "Dqsf3NT7TTkhzczUFssYGCj9HyiPnNi9XZmimGcw3hdb": {
-    "wins": 1,
-    "last_seen": 1797039615.5891812,
     "tokens": [
       "Calypsius"
     ]
