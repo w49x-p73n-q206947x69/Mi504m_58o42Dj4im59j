@@ -1,4 +1,11 @@
 {
+  "CQGDHC7xC1MQ5TXNvJunSqzU23hDyyF4sssnUiaRJzVx": {
+    "wins": 1,
+    "last_seen": 1797376814.3223293,
+    "tokens": [
+      "CIA"
+    ]
+  },
   "ADmXV3h26yXR75wXTJ7bNmVdLzzF8BkvC8a9ciuGPzeP": {
     "wins": 1,
     "last_seen": 1797376515.7387474,
@@ -548,13 +555,6 @@
   "B8ECJugvpR4ZyH6kuHojD3w4WDtrrjjSsjeUNwHTA3Sh": {
     "wins": 1,
     "last_seen": 1797088213.6521966,
-    "tokens": [
-      "RAIDB"
-    ]
-  },
-  "8r1X8dPDMmR87bRKCrmz6uZRqnJedBidcMfiS51gLsvz": {
-    "wins": 1,
-    "last_seen": 1797087312.4813602,
     "tokens": [
       "RAIDB"
     ]
