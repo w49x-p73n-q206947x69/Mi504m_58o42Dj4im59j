@@ -1,4 +1,18 @@
 {
+  "24NRnSh6DFRV3CNoN1mHyJsZmT549mmwwcY6HRYf4Hav": {
+    "wins": 1,
+    "last_seen": 1797293114.7231627,
+    "tokens": [
+      "BI"
+    ]
+  },
+  "ARMumXqgCfrXCwmCb96iHkCEQJQikBQojWxb4ueuNEt4": {
+    "wins": 1,
+    "last_seen": 1797293114.7231627,
+    "tokens": [
+      "BI"
+    ]
+  },
   "7weJCDKvqdjz7VYn9tKWxQ4R6VPcFDPeXs7LdyMXCjZx": {
     "wins": 1,
     "last_seen": 1797292818.3163373,
@@ -543,20 +557,6 @@
     "last_seen": 1797035417.78771,
     "tokens": [
       "CRYPTO"
-    ]
-  },
-  "23NCTLmrK3UKbzYSyXxJu43TTUEMXrksLWwLdyVX64C1": {
-    "wins": 1,
-    "last_seen": 1797020716.8134449,
-    "tokens": [
-      "QSATOSHI"
-    ]
-  },
-  "4RjDArG3aQBoyWPSkjZ8K2mZ7VCxxPBwAwaUFouYx1aK": {
-    "wins": 1,
-    "last_seen": 1797018922.3094504,
-    "tokens": [
-      "https"
     ]
   }
 }
