@@ -1,4 +1,18 @@
 {
+  "ADmXV3h26yXR75wXTJ7bNmVdLzzF8BkvC8a9ciuGPzeP": {
+    "wins": 1,
+    "last_seen": 1797376515.7387474,
+    "tokens": [
+      "wifmas"
+    ]
+  },
+  "7po9wH8MjbfD841CK72PnKPMUarMorT5zvrmJCmYacz5": {
+    "wins": 1,
+    "last_seen": 1797376515.7387474,
+    "tokens": [
+      "wifmas"
+    ]
+  },
   "G3ogBit4Ji2hnBhNvokbVFu2SLGbomekUa4PpUW8Xk9R": {
     "wins": 1,
     "last_seen": 1797373515.5163705,
@@ -543,20 +557,6 @@
     "last_seen": 1797087312.4813602,
     "tokens": [
       "RAIDB"
-    ]
-  },
-  "FhDa8k1Xum5wcWcmCnGQmeHbvrLDRqFPH5gjHRFxzHYF": {
-    "wins": 1,
-    "last_seen": 1797060024.5913517,
-    "tokens": [
-      "CLAVICULAR"
-    ]
-  },
-  "2HgjqSw6uHdUa4y6E4pKZ2kswwMj76xP8wByAEF3CnmT": {
-    "wins": 1,
-    "last_seen": 1797059413.3732839,
-    "tokens": [
-      "CLAVICULAR"
     ]
   }
 }
