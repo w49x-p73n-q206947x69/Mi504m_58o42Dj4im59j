@@ -408,5 +408,16 @@
     "last_active": 1797299717.990877,
     "banned": false,
     "added_at": "2026-12-15 03:56"
+  },
+  "C96YmgkCAwPDzspnyr6NKpj52dW3QbjrqozNxV7AUps": {
+    "label": "Whale_FRENS",
+    "wins": 1,
+    "roi_pct": 51.6,
+    "max_hit_pct": 51.6,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797309615.5414138,
+    "banned": false,
+    "added_at": "2026-12-15 06:40"
   }
 }
