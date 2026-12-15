@@ -278,6 +278,18 @@
       "net_pct": 0.78,
       "outcome": "breakeven",
       "closed_at": "2026-12-14 16:30"
+    },
+    {
+      "symbol": "BITCAT",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 7.236e-05,
+      "exit": 4.605e-05,
+      "invested_usd": 10.0,
+      "net_usd": -3.84,
+      "net_pct": -38.36,
+      "outcome": "loss",
+      "closed_at": "2026-12-15 18:15"
     }
   ]
 }
