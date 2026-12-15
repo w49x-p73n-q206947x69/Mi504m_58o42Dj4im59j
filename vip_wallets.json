@@ -386,5 +386,16 @@
   "G3tZKwRkx7g9jaj3BjQkv9FL12B1968yRMhfH4s3SwUe": {
     "banned": true,
     "banned_until": 1797893429.373703
+  },
+  "3Ej19GGwB8svz1sUjdM4bVDbgjMX75SjWAT5crsSNtLE": {
+    "label": "Whale_BI",
+    "wins": 1,
+    "roi_pct": 42.2,
+    "max_hit_pct": 42.2,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797293416.1667159,
+    "banned": false,
+    "added_at": "2026-12-15 02:11"
   }
 }

@@ -1,4 +1,11 @@
 {
+  "HknAPnNUAGCebEtcL1zVE9atEP6XKrS2jW2dKgTNRGGJ": {
+    "wins": 1,
+    "last_seen": 1797293416.1667159,
+    "tokens": [
+      "BI"
+    ]
+  },
   "24NRnSh6DFRV3CNoN1mHyJsZmT549mmwwcY6HRYf4Hav": {
     "wins": 1,
     "last_seen": 1797293114.7231627,
@@ -550,13 +557,6 @@
     "last_seen": 1797038726.0073693,
     "tokens": [
       "TINU"
-    ]
-  },
-  "3w4APN1enMXV4c3kw4ttJDPf1Cg3VgWNYJxYM51o4WZA": {
-    "wins": 1,
-    "last_seen": 1797035417.78771,
-    "tokens": [
-      "CRYPTO"
     ]
   }
 }
