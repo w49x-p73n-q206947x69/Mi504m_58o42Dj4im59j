@@ -1,4 +1,11 @@
 {
+  "5EcPMWcEfbyYeFYche4tsX2s5JDenMrhfq5qmmzo8quz": {
+    "wins": 1,
+    "last_seen": 1797350718.3739855,
+    "tokens": [
+      "PUMPC"
+    ]
+  },
   "4abLw1YURK9w84EkqphEJb8md1CCchB7gdtTC9CdPmUe": {
     "wins": 1,
     "last_seen": 1797330314.445704,
@@ -550,13 +557,6 @@
     "last_seen": 1797058513.3589468,
     "tokens": [
       "CLAVICULAR"
-    ]
-  },
-  "9tmr79aLYr6rjb2piFYC6BrXHnYoA8vm2uPnSuqgXaqV": {
-    "wins": 1,
-    "last_seen": 1797049513.949927,
-    "tokens": [
-      "MoonPepe"
     ]
   }
 }
