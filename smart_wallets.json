@@ -1,4 +1,11 @@
 {
+  "654TaWmbUqTg8me5rgYA4BXuQKpCH6uWrwX8eeAcEp6k": {
+    "wins": 1,
+    "last_seen": 1797294626.693971,
+    "tokens": [
+      "BI"
+    ]
+  },
   "GFDaoccr6ri8BUCDXBY264vPHgUPgXiFQ5TdPYzeTZUv": {
     "wins": 1,
     "last_seen": 1797294015.6342587,
@@ -550,13 +557,6 @@
     "last_seen": 1797039615.5891812,
     "tokens": [
       "Calypsius"
-    ]
-  },
-  "5xPhjs4rPwiZQt4Ma8pyLsj7ziiwKRJc1yEGqCtUk4os": {
-    "wins": 1,
-    "last_seen": 1797038726.0073693,
-    "tokens": [
-      "TINU"
     ]
   }
 }
