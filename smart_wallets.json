@@ -1,4 +1,11 @@
 {
+  "Bq8pgAiDz96M99p2xERrYagQQVUZPo6KamZAstWDY4gh": {
+    "wins": 1,
+    "last_seen": 1797392713.9078505,
+    "tokens": [
+      "MIMI"
+    ]
+  },
   "8DLyyRtcyozEqzZ7Ziq4YRo6hjcUWUY7C8vaHvS9CeTe": {
     "wins": 1,
     "last_seen": 1797385214.5746567,
@@ -548,13 +555,6 @@
   "2mUaGnTaNDRitJEdRzea6jThN1tpgyqBZhKefwBEBQmm": {
     "wins": 1,
     "last_seen": 1797125425.6909244,
-    "tokens": [
-      "BTC"
-    ]
-  },
-  "EehgrhABgVCNfCG2pSE9AHbp23qDmt6DjMcZsHrTAwHW": {
-    "wins": 1,
-    "last_seen": 1797124816.9345415,
     "tokens": [
       "BTC"
     ]
