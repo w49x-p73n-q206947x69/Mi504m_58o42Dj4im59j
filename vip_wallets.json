@@ -484,5 +484,16 @@
     "last_active": 1797451217.7626076,
     "banned": false,
     "added_at": "2026-12-16 22:00"
+  },
+  "GPWj7RAV9LUVADaBBe5zqq4SEmM1MxFJDYqhTBJYs7xi": {
+    "label": "Whale_BROKBTC",
+    "wins": 1,
+    "roi_pct": 217.9,
+    "max_hit_pct": 217.9,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797462913.3606184,
+    "banned": false,
+    "added_at": "2026-12-17 01:15"
   }
 }
