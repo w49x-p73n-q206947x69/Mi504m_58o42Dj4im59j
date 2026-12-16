@@ -1,4 +1,11 @@
 {
+  "Btux9nUBZy4W1ErBzARXwiZ42nB27ZqRZBBinoezLFqf": {
+    "wins": 1,
+    "last_seen": 1797394213.5210133,
+    "tokens": [
+      "MIMI"
+    ]
+  },
   "Bq8pgAiDz96M99p2xERrYagQQVUZPo6KamZAstWDY4gh": {
     "wins": 1,
     "last_seen": 1797392713.9078505,
@@ -550,13 +557,6 @@
     "last_seen": 1797126026.759735,
     "tokens": [
       "TRUMPMAS"
-    ]
-  },
-  "2mUaGnTaNDRitJEdRzea6jThN1tpgyqBZhKefwBEBQmm": {
-    "wins": 1,
-    "last_seen": 1797125425.6909244,
-    "tokens": [
-      "BTC"
     ]
   }
 }
