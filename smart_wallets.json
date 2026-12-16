@@ -1,4 +1,11 @@
 {
+  "CWSX9aA6APSdbD5QYjYvdxuWWbcRiMpK1d9umov1B5kL": {
+    "wins": 1,
+    "last_seen": 1797462025.7759218,
+    "tokens": [
+      "REVV"
+    ]
+  },
   "FT2jrmBkV5fMWFhh98U8KnPw5Am8n17BoxzFaWpR2Rja": {
     "wins": 1,
     "last_seen": 1797458126.775002,
@@ -550,13 +557,6 @@
     "last_seen": 1797269422.845141,
     "tokens": [
       "Solchy"
-    ]
-  },
-  "CVf3pTxAcEYRnSYSssGyA4VqSxMzn8nS6ZyMT9xKMEQr": {
-    "wins": 1,
-    "last_seen": 1797266125.1936255,
-    "tokens": [
-      "2FRENS"
     ]
   }
 }
