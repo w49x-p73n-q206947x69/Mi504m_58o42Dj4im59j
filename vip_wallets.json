@@ -473,5 +473,16 @@
   "FBKpz3jG94tcssniK9WqNWYg2NGySqqqGWN6C2aYgau5": {
     "banned": true,
     "banned_until": 1798055114.536525
+  },
+  "B1cNM5cLKRc3tPXcgV27ZGenyQPRpur6vy5fgDYYdFAf": {
+    "label": "Whale_ZOO",
+    "wins": 1,
+    "roi_pct": 47.2,
+    "max_hit_pct": 47.2,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797451217.7626076,
+    "banned": false,
+    "added_at": "2026-12-16 22:00"
   }
 }
