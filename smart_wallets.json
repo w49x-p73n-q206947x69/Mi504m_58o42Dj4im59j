@@ -1,4 +1,11 @@
 {
+  "3xw9R2azX2m5aCWd3x9Mi9RDg5VVLGUG1W8AixSBdz1T": {
+    "wins": 1,
+    "last_seen": 1797380116.5751705,
+    "tokens": [
+      "MIM"
+    ]
+  },
   "DHPmLyVa4ugdfJZU2bvVEMJK9uthPaA9bwbbjDybTH4r": {
     "wins": 1,
     "last_seen": 1797379219.585515,
@@ -550,13 +557,6 @@
     "last_seen": 1797106520.245317,
     "tokens": [
       "BINARY"
-    ]
-  },
-  "6YZ2tfJjnSVqyQXwDhpgs1FTkQJuvR4jFcArKdMAEW3S": {
-    "wins": 1,
-    "last_seen": 1797103522.2449648,
-    "tokens": [
-      "CRAP"
     ]
   }
 }
