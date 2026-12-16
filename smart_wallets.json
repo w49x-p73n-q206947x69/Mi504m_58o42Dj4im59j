@@ -1,4 +1,18 @@
 {
+  "FT2jrmBkV5fMWFhh98U8KnPw5Am8n17BoxzFaWpR2Rja": {
+    "wins": 1,
+    "last_seen": 1797458126.775002,
+    "tokens": [
+      "BROKBTC"
+    ]
+  },
+  "GPWj7RAV9LUVADaBBe5zqq4SEmM1MxFJDYqhTBJYs7xi": {
+    "wins": 1,
+    "last_seen": 1797458126.775002,
+    "tokens": [
+      "BROKBTC"
+    ]
+  },
   "2YgheJxWvD14myXnwLxJkCKGfXbN55TbPYmXGsJfgUqT": {
     "wins": 1,
     "last_seen": 1797454825.3289661,
@@ -543,20 +557,6 @@
     "last_seen": 1797266125.1936255,
     "tokens": [
       "2FRENS"
-    ]
-  },
-  "5LXoqejxwdFxnaQKHWFoNFTC53xNYW2vYdy8GRcmD9qa": {
-    "wins": 1,
-    "last_seen": 1797263716.2798753,
-    "tokens": [
-      "BDOG"
-    ]
-  },
-  "6tGDCyYs1TgJzBeZBgs1hgZeMbNqufNucrt9bPmHc6bH": {
-    "wins": 1,
-    "last_seen": 1797242715.806235,
-    "tokens": [
-      "JEPA"
     ]
   }
 }
