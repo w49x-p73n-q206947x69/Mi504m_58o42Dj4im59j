@@ -1,4 +1,11 @@
 {
+  "DHPmLyVa4ugdfJZU2bvVEMJK9uthPaA9bwbbjDybTH4r": {
+    "wins": 1,
+    "last_seen": 1797379219.585515,
+    "tokens": [
+      "CIA"
+    ]
+  },
   "HjUVLnBpGsy2T4EwAqovWBpT64tACFVFJXGo3MoQwiWj": {
     "wins": 1,
     "last_seen": 1797378925.94296,
@@ -550,13 +557,6 @@
     "last_seen": 1797103522.2449648,
     "tokens": [
       "CRAP"
-    ]
-  },
-  "5BnA3mRK8Jb7HtJPbzHJ9eh12muMRww3CEEXx5Q8eKnA": {
-    "wins": 1,
-    "last_seen": 1797098119.8687484,
-    "tokens": [
-      "HERTZLINE"
     ]
   }
 }
