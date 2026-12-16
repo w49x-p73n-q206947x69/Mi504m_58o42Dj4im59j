@@ -1,4 +1,11 @@
 {
+  "29i2sPZqLGdBxmpCi3nZRTevFVRE8Lqr3zFroZpmW4NV": {
+    "wins": 1,
+    "last_seen": 1797409217.9515975,
+    "tokens": [
+      "ZERO"
+    ]
+  },
   "HF5uFExveavGvJdW3E24WCvLFzYix8Mb6jo66VyaNa2j": {
     "wins": 1,
     "last_seen": 1797406512.6913466,
@@ -550,13 +557,6 @@
     "last_seen": 1797160816.0678515,
     "tokens": [
       "PRINTER"
-    ]
-  },
-  "8gfTNYognh16vG8wixY3VBymB2oMjH27ix9kfbD387dD": {
-    "wins": 1,
-    "last_seen": 1797151513.4589388,
-    "tokens": [
-      "PULSE"
     ]
   }
 }
