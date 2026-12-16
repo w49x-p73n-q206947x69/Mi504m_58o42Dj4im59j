@@ -1,4 +1,11 @@
 {
+  "CD9QDZYg1gNUr8dBE7vFCaayHaGAwKSVqAvuecMVoyub": {
+    "wins": 1,
+    "last_seen": 1797445818.62414,
+    "tokens": [
+      "ASSTRA"
+    ]
+  },
   "CJHSqzx16MMHiT5QnBs7W5DCxCQTpTKCHNbFWi1T1Vrm": {
     "wins": 1,
     "last_seen": 1797445513.7955325,
@@ -548,13 +555,6 @@
   "39QTdbLg3DCgg1H2Bg3bLbfRbjXmQzaVKuvQbXT4N49h": {
     "wins": 1,
     "last_seen": 1797211820.7885654,
-    "tokens": [
-      "Snowloop"
-    ]
-  },
-  "ANE3Hp7HCpDNSK2PzZjdfhcu1VB4DZGLee2vdY9HnpSm": {
-    "wins": 1,
-    "last_seen": 1797210317.8269303,
     "tokens": [
       "Snowloop"
     ]
