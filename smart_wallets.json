@@ -1,4 +1,11 @@
 {
+  "5YRebQL5eZuW8hfV4gj2QrgwqWn5mvsHiAHgR4S7ucy2": {
+    "wins": 1,
+    "last_seen": 1797380417.3039255,
+    "tokens": [
+      "MIM"
+    ]
+  },
   "3xw9R2azX2m5aCWd3x9Mi9RDg5VVLGUG1W8AixSBdz1T": {
     "wins": 1,
     "last_seen": 1797380116.5751705,
@@ -550,13 +557,6 @@
     "last_seen": 1797115515.536354,
     "tokens": [
       "PUMPBEAT"
-    ]
-  },
-  "6KV3dBfCQ8PoymcZ1W2je52RvCM1CTGPd6xi3NiE9ZHw": {
-    "wins": 1,
-    "last_seen": 1797106520.245317,
-    "tokens": [
-      "BINARY"
     ]
   }
 }
