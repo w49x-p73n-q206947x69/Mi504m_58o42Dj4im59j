@@ -1,4 +1,18 @@
 {
+  "79Yk8F2FV9AoH8vMUkc9yDCt1diJjKNNyoZN9H7taU5W": {
+    "wins": 1,
+    "last_seen": 1797382515.297072,
+    "tokens": [
+      "Zach"
+    ]
+  },
+  "GXS8Gw9CTdY6XXcHXnzmNS7bQdXS5cyWJ2y9AEGxQfsa": {
+    "wins": 1,
+    "last_seen": 1797382515.297072,
+    "tokens": [
+      "Zach"
+    ]
+  },
   "5EnV984w8vyRUwhJJ8YsRP4JZTbheFZdKTNKGLxXWRD8": {
     "wins": 1,
     "last_seen": 1797381613.7579503,
@@ -543,20 +557,6 @@
     "last_seen": 1797122725.7879665,
     "tokens": [
       "BEPE"
-    ]
-  },
-  "AaRo68DazSuXWWjkgrx2VT4tRrrJkS9Hr8qa99RwaKZo": {
-    "wins": 1,
-    "last_seen": 1797120916.0776699,
-    "tokens": [
-      "BOOM"
-    ]
-  },
-  "BW37eYBm81FFqm2LxGko5JUG3DfytfzRRm1DKwYRvDjp": {
-    "wins": 1,
-    "last_seen": 1797120916.0776699,
-    "tokens": [
-      "BOOM"
     ]
   }
 }
