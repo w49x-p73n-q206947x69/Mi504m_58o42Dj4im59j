@@ -1,4 +1,11 @@
 {
+  "2YgheJxWvD14myXnwLxJkCKGfXbN55TbPYmXGsJfgUqT": {
+    "wins": 1,
+    "last_seen": 1797454825.3289661,
+    "tokens": [
+      "ASSTRA"
+    ]
+  },
   "G7pogafWqPJGGhQcqPn1nPXojdfQwgdxVHM7gqZ6uQwD": {
     "wins": 1,
     "last_seen": 1797453917.824397,
@@ -550,13 +557,6 @@
     "last_seen": 1797242715.806235,
     "tokens": [
       "JEPA"
-    ]
-  },
-  "2aon9PjDripGcEZ2hYeLkVDnS8dUbehtarGXhKrq2zxW": {
-    "wins": 1,
-    "last_seen": 1797238827.8823862,
-    "tokens": [
-      "GCAT"
     ]
   }
 }
