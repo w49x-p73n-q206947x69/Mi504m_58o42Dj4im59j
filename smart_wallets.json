@@ -1,4 +1,11 @@
 {
+  "B1rWDgaNAWwqZFzS3qoV7AYBnZP8SEw3o3YjmFNipiPx": {
+    "wins": 1,
+    "last_seen": 1797383715.9786634,
+    "tokens": [
+      "Zach"
+    ]
+  },
   "vdaSiMm2XM63KvTzypMdDRojP3poBxMiJrVJshmAjXc": {
     "wins": 1,
     "last_seen": 1797382819.1582296,
@@ -550,13 +557,6 @@
     "last_seen": 1797124523.4053342,
     "tokens": [
       "BTC"
-    ]
-  },
-  "59xzupabGyjo7SaNsXZgDENZ16Xoqyd1gT1Hp63dVtJk": {
-    "wins": 1,
-    "last_seen": 1797123620.2052724,
-    "tokens": [
-      "BEPE"
     ]
   }
 }
