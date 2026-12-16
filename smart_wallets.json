@@ -1,4 +1,11 @@
 {
+  "3yrqiX7VQfkiBa5uChvGnDLtRGDPum2XLXkbD7PKgnCE": {
+    "wins": 1,
+    "last_seen": 1797453018.0626736,
+    "tokens": [
+      "ASSTRA"
+    ]
+  },
   "BRbibBBcrQMcGwisMrpkQh3xDZP8KxZjF8czrwKwnkXf": {
     "wins": 1,
     "last_seen": 1797452117.764554,
@@ -550,13 +557,6 @@
     "last_seen": 1797237617.4559517,
     "tokens": [
       "GCAT"
-    ]
-  },
-  "HYLNSwNXhz5UMMo8A98gWofpiY6xaHkdd2vuY5iFXVjT": {
-    "wins": 1,
-    "last_seen": 1797224716.7497642,
-    "tokens": [
-      "ELON"
     ]
   }
 }
