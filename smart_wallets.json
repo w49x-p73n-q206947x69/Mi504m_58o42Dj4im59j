@@ -1,4 +1,11 @@
 {
+  "HF5uFExveavGvJdW3E24WCvLFzYix8Mb6jo66VyaNa2j": {
+    "wins": 1,
+    "last_seen": 1797406512.6913466,
+    "tokens": [
+      "SONNY"
+    ]
+  },
   "3kwzfKtqMsZRBta4DEM1sp3meSPbQ5qy41nPqV5sv2AV": {
     "wins": 1,
     "last_seen": 1797402917.1049914,
@@ -548,13 +555,6 @@
   "8gfTNYognh16vG8wixY3VBymB2oMjH27ix9kfbD387dD": {
     "wins": 1,
     "last_seen": 1797151513.4589388,
-    "tokens": [
-      "PULSE"
-    ]
-  },
-  "7XsWaz7TDqAdqqaaL3hwXy84tfxZJ18BbGVHdK8dkGUS": {
-    "wins": 1,
-    "last_seen": 1797151215.1702886,
     "tokens": [
       "PULSE"
     ]
