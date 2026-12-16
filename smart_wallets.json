@@ -1,4 +1,18 @@
 {
+  "6K9thv1poTggHAyLZyE1q6AsAUxizTrXqvECTzq5Cikp": {
+    "wins": 1,
+    "last_seen": 1797438928.2920585,
+    "tokens": [
+      "EVE"
+    ]
+  },
+  "G4w3U2H493NpbnH2RTu8EdnHE17HcdApDkeVVZSiMEnW": {
+    "wins": 1,
+    "last_seen": 1797438928.2920585,
+    "tokens": [
+      "EVE"
+    ]
+  },
   "29i2sPZqLGdBxmpCi3nZRTevFVRE8Lqr3zFroZpmW4NV": {
     "wins": 1,
     "last_seen": 1797409217.9515975,
@@ -543,20 +557,6 @@
     "last_seen": 1797204012.421007,
     "tokens": [
       "QSATOSHI"
-    ]
-  },
-  "CV4M28epzbECAbH6z6Q1xtqJAdk5X31kD64rfC92hRrm": {
-    "wins": 1,
-    "last_seen": 1797204012.421007,
-    "tokens": [
-      "QSATOSHI"
-    ]
-  },
-  "AELL5ss6fN9sura6sKdLS3vK9KsvE9Hx2Q3xi5h82BqE": {
-    "wins": 1,
-    "last_seen": 1797160816.0678515,
-    "tokens": [
-      "PRINTER"
     ]
   }
 }
