@@ -1,4 +1,11 @@
 {
+  "BoAASsh1w5aYPUfNPDBqgsbSXs3PxVTxtUAyMa8rybLs": {
+    "wins": 1,
+    "last_seen": 1797451817.2961853,
+    "tokens": [
+      "PocketBrok"
+    ]
+  },
   "JBrTBWSVctGQQrnon3iect9hobiSbMFywVe26MvTk6Gw": {
     "wins": 1,
     "last_seen": 1797450314.536525,
@@ -550,13 +557,6 @@
     "last_seen": 1797216616.9465115,
     "tokens": [
       "Dogeball"
-    ]
-  },
-  "BGR9ytdMSC2k6NhGUHdUJUKqgad8mayp7PV1LxoHRMre": {
-    "wins": 1,
-    "last_seen": 1797212416.1401427,
-    "tokens": [
-      "Snowloop"
     ]
   }
 }
