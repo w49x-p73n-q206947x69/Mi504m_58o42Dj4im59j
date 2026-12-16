@@ -1,4 +1,11 @@
 {
+  "Cjrnd5i224sc6f2P975kxvrpvdWNrJC87wWSQNnkVrx6": {
+    "wins": 1,
+    "last_seen": 1797400213.0331972,
+    "tokens": [
+      "2AGENTS"
+    ]
+  },
   "6hdEftXAhMLKhUBk24RvcBKuZfAiSb7yx1S2XUHBY9jJ": {
     "wins": 1,
     "last_seen": 1797398715.2206862,
@@ -548,13 +555,6 @@
   "DZJJs7uHKfMUaAHozR6SwU4a8JqAgrNxcfhtMtNwXBnK": {
     "wins": 1,
     "last_seen": 1797151215.1702886,
-    "tokens": [
-      "PULSE"
-    ]
-  },
-  "5LXzzPgPRQ2My5uNcvbPXSLqpp21mmQ1v16HYNVV9dYm": {
-    "wins": 1,
-    "last_seen": 1797150924.012036,
     "tokens": [
       "PULSE"
     ]
