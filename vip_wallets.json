@@ -474,5 +474,16 @@
     "last_active": 1797400513.4954982,
     "banned": false,
     "added_at": "2026-12-16 07:55"
+  },
+  "B1rWDgaNAWwqZFzS3qoV7AYBnZP8SEw3o3YjmFNipiPx": {
+    "label": "Whale_Zach",
+    "wins": 1,
+    "roi_pct": 383.5,
+    "max_hit_pct": 383.5,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797404425.5675676,
+    "banned": false,
+    "added_at": "2026-12-16 09:02"
   }
 }
