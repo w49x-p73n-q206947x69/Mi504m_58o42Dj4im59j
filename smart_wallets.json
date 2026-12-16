@@ -1,4 +1,18 @@
 {
+  "BRbibBBcrQMcGwisMrpkQh3xDZP8KxZjF8czrwKwnkXf": {
+    "wins": 1,
+    "last_seen": 1797452117.764554,
+    "tokens": [
+      "PocketBrok"
+    ]
+  },
+  "CgA6szfNBayvPjVPpoHk7pDo3qGY5QVShc4Rby7cWS5Q": {
+    "wins": 1,
+    "last_seen": 1797452117.764554,
+    "tokens": [
+      "PocketBrok"
+    ]
+  },
   "BoAASsh1w5aYPUfNPDBqgsbSXs3PxVTxtUAyMa8rybLs": {
     "wins": 1,
     "last_seen": 1797451817.2961853,
@@ -543,20 +557,6 @@
     "last_seen": 1797224716.7497642,
     "tokens": [
       "ELON"
-    ]
-  },
-  "6M4q9gJxgNKxV7NxE9LPfT9C8EG5eLNgpPXXZLQDyyv5": {
-    "wins": 1,
-    "last_seen": 1797216616.9465115,
-    "tokens": [
-      "Dogeball"
-    ]
-  },
-  "f8pAsXxt64znTxWRT5AnDuzfWXU9zs53KTb7WozUGxq": {
-    "wins": 1,
-    "last_seen": 1797216616.9465115,
-    "tokens": [
-      "Dogeball"
     ]
   }
 }
