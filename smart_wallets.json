@@ -1,4 +1,11 @@
 {
+  "8DLyyRtcyozEqzZ7Ziq4YRo6hjcUWUY7C8vaHvS9CeTe": {
+    "wins": 1,
+    "last_seen": 1797385214.5746567,
+    "tokens": [
+      "GIVEMAS"
+    ]
+  },
   "B1rWDgaNAWwqZFzS3qoV7AYBnZP8SEw3o3YjmFNipiPx": {
     "wins": 1,
     "last_seen": 1797383715.9786634,
@@ -548,13 +555,6 @@
   "EehgrhABgVCNfCG2pSE9AHbp23qDmt6DjMcZsHrTAwHW": {
     "wins": 1,
     "last_seen": 1797124816.9345415,
-    "tokens": [
-      "BTC"
-    ]
-  },
-  "GsFesmANhw4aV4nJT8zkixWSaNCTNsSveKJecL6S9yRF": {
-    "wins": 1,
-    "last_seen": 1797124523.4053342,
     "tokens": [
       "BTC"
     ]
