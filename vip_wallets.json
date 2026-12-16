@@ -452,5 +452,16 @@
     "last_active": 1797385815.8555973,
     "banned": false,
     "added_at": "2026-12-16 03:51"
+  },
+  "6hdEftXAhMLKhUBk24RvcBKuZfAiSb7yx1S2XUHBY9jJ": {
+    "label": "Whale_2AGENTS",
+    "wins": 1,
+    "roi_pct": 41.0,
+    "max_hit_pct": 41.0,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797398715.2206862,
+    "banned": false,
+    "added_at": "2026-12-16 07:25"
   }
 }
