@@ -1,4 +1,11 @@
 {
+  "EDanpRYkXP8jGFjGJRu7WzwoxqfCLEV7hYNzsPjc2b2M": {
+    "wins": 1,
+    "last_seen": 1797540015.9809859,
+    "tokens": [
+      "TOYS"
+    ]
+  },
   "CocfyLX8uj1Ni6EqYaXWxDu7SvjchuVX1WuXuWwxNbXt": {
     "wins": 1,
     "last_seen": 1797539737.591695,
@@ -550,13 +557,6 @@
     "last_seen": 1797330314.445704,
     "tokens": [
       "Bluvvy"
-    ]
-  },
-  "74n9KrNGLRZ2HGmZ6RDynToPeZX42GrKp86dhqsHNW3M": {
-    "wins": 1,
-    "last_seen": 1797309923.5976012,
-    "tokens": [
-      "2HEARTS"
     ]
   }
 }
