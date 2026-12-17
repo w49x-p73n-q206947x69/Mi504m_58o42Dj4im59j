@@ -1,4 +1,18 @@
 {
+  "G3LuFjTRKC7vRHZychE4Cc8yjy3Sbq2nWuS17Y4PSV8h": {
+    "wins": 1,
+    "last_seen": 1797529814.8686275,
+    "tokens": [
+      "BITCAT"
+    ]
+  },
+  "DqmuGJYmvNpb4JSNLx3GZoX2UfhhKxpRWM7KG9dxPhNy": {
+    "wins": 1,
+    "last_seen": 1797529814.8686275,
+    "tokens": [
+      "BITCAT"
+    ]
+  },
   "BXvMHESeSUsk7HFSHcHPP1H61vh1SUR8SEmxfp1oscmx": {
     "wins": 1,
     "last_seen": 1797528314.26636,
@@ -543,20 +557,6 @@
     "last_seen": 1797300028.2998114,
     "tokens": [
       "XDOGE"
-    ]
-  },
-  "654TaWmbUqTg8me5rgYA4BXuQKpCH6uWrwX8eeAcEp6k": {
-    "wins": 1,
-    "last_seen": 1797294626.693971,
-    "tokens": [
-      "BI"
-    ]
-  },
-  "GFDaoccr6ri8BUCDXBY264vPHgUPgXiFQ5TdPYzeTZUv": {
-    "wins": 1,
-    "last_seen": 1797294015.6342587,
-    "tokens": [
-      "BI"
     ]
   }
 }
