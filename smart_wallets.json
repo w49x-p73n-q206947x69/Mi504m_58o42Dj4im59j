@@ -1,4 +1,11 @@
 {
+  "8CCVz8zxovpSQPvQk9dfHzSQZe32gMWrZLpgvXoDMef1": {
+    "wins": 1,
+    "last_seen": 1797550822.6224904,
+    "tokens": [
+      "Groksia"
+    ]
+  },
   "EZQfLxbLM1GPu34Gu3iM3s7eW51ty5ogVSQa3sv6f9QP": {
     "wins": 1,
     "last_seen": 1797545414.3149366,
@@ -550,13 +557,6 @@
     "last_seen": 1797376515.7387474,
     "tokens": [
       "wifmas"
-    ]
-  },
-  "G3ogBit4Ji2hnBhNvokbVFu2SLGbomekUa4PpUW8Xk9R": {
-    "wins": 1,
-    "last_seen": 1797373515.5163705,
-    "tokens": [
-      "DEADMANROLIN"
     ]
   }
 }
