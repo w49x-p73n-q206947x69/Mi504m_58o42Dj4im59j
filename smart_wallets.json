@@ -1,4 +1,18 @@
 {
+  "4mUVAYd4Nps4Ji24ykFuUPLTgCNMLYm9UMUZBJCkkJ2u": {
+    "wins": 1,
+    "last_seen": 1797527725.030086,
+    "tokens": [
+      "GIFTY"
+    ]
+  },
+  "36kzPvxxvW5y2hxyNnTFL9h3ieKQS7qDtQ9Yfdc5k11e": {
+    "wins": 1,
+    "last_seen": 1797527725.030086,
+    "tokens": [
+      "GIFTY"
+    ]
+  },
   "CGPGKXuZkLkJ9QbRufC8bS4rsvZJv73avip8c1Gxpi2u": {
     "wins": 1,
     "last_seen": 1797527417.6916249,
@@ -543,20 +557,6 @@
     "last_seen": 1797290413.7656138,
     "tokens": [
       "Hamsey"
-    ]
-  },
-  "DweMCXXLbbYQNT2B2S1dhD2jENpdVnWCYUw9ytRb9rsT": {
-    "wins": 1,
-    "last_seen": 1797289815.3062344,
-    "tokens": [
-      "Hamsey"
-    ]
-  },
-  "D5J5rTiT3FjgpbGoFq7X5cQRX2pYyNPn9sG2rWMwc3zz": {
-    "wins": 1,
-    "last_seen": 1797284415.4971373,
-    "tokens": [
-      "SI"
     ]
   }
 }
