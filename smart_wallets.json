@@ -1,4 +1,18 @@
 {
+  "Fk5FcvRPcdckVR59xDDvehXfss7np5bf1ziuvLBrBXe3": {
+    "wins": 1,
+    "last_seen": 1797470418.1406424,
+    "tokens": [
+      "Anthropug"
+    ]
+  },
+  "DcEivjZWoPyjn1RS4g6d3jxnXAZnseY9yErg2FHUuB6a": {
+    "wins": 1,
+    "last_seen": 1797470418.1406424,
+    "tokens": [
+      "Anthropug"
+    ]
+  },
   "FT2jrmBkV5fMWFhh98U8KnPw5Am8n17BoxzFaWpR2Rja": {
     "wins": 1,
     "last_seen": 1797458126.775002,
@@ -543,13 +557,6 @@
     "last_seen": 1797270015.049123,
     "tokens": [
       "BEIGHTS"
-    ]
-  },
-  "D2KgVG7pxFHyGFYkP1KQgdZPtynzrgJr4LH6sSi6BZmr": {
-    "wins": 1,
-    "last_seen": 1797269422.845141,
-    "tokens": [
-      "Solchy"
     ]
   }
 }
