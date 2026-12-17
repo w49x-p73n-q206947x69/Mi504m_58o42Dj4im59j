@@ -27,17 +27,6 @@
     "banned": true,
     "banned_until": 1797699923.980654
   },
-  "5BnA3mRK8Jb7HtJPbzHJ9eh12muMRww3CEEXx5Q8eKnA": {
-    "label": "Whale_HERTZLINE",
-    "wins": 1,
-    "roi_pct": 138.3,
-    "max_hit_pct": 138.3,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797099617.3892624,
-    "banned": false,
-    "added_at": "2026-12-12 20:20"
-  },
   "FuuVxpvNV4UYaSC3RTuRWQzedYZGcnwCvUtfPKEXZXNt": {
     "banned": true,
     "banned_until": 1797726916.7649455
