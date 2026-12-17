@@ -1,4 +1,11 @@
 {
+  "CocfyLX8uj1Ni6EqYaXWxDu7SvjchuVX1WuXuWwxNbXt": {
+    "wins": 1,
+    "last_seen": 1797539737.591695,
+    "tokens": [
+      "DOOM"
+    ]
+  },
   "8DV1JznwyXVqPFp2F2NaSs28YwWg5DtgWVPf9FdjyGTg": {
     "wins": 1,
     "last_seen": 1797539425.3976068,
@@ -550,13 +557,6 @@
     "last_seen": 1797309923.5976012,
     "tokens": [
       "2HEARTS"
-    ]
-  },
-  "Byg1vZ1KRzZXDRUVeWB1ZqCHLJFMSZJSsrAtRYrJVvEB": {
-    "wins": 1,
-    "last_seen": 1797304813.7614462,
-    "tokens": [
-      "FRENS"
     ]
   }
 }
