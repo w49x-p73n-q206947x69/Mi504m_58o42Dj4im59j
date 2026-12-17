@@ -1,4 +1,11 @@
 {
+  "FLL3jui2tud2KtJjhFwNCJMmfpWkUEYj6bEv6xHifcpN": {
+    "wins": 1,
+    "last_seen": 1797481815.1251717,
+    "tokens": [
+      "Achimas"
+    ]
+  },
   "CBKnZXzfACn9XoA81NERYQUJLijKXL6tYRFWmU7sixA7": {
     "wins": 1,
     "last_seen": 1797481513.7744303,
@@ -550,13 +557,6 @@
     "last_seen": 1797274832.3000379,
     "tokens": [
       "UPDUCK"
-    ]
-  },
-  "GrATTUkMeXVdg4rQA1HFSGrcC2kbZneTgE5oEtuDoMQs": {
-    "wins": 1,
-    "last_seen": 1797270015.049123,
-    "tokens": [
-      "BEIGHTS"
     ]
   }
 }
