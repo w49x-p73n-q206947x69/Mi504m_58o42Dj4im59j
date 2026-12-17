@@ -51,6 +51,7 @@ IGNORED_MINTS = {SOL_MINT, USDC_MINT, USDT_MINT}
 
 _LOCK_FD = None
 _SOL_PRICE_CACHE = {"price": 150.0, "ts": 0.0}
+_RPC_429_COUNT = 0
 
 # ==========================================
 # 1. أدوات المساعدة والكتابة الذرية الآمنة
@@ -883,6 +884,7 @@ def monitor_active_trades():
 # 4. محرك الحيتان الذكي (V9.4 - حماية RPC + تدقيق سريع + طرد الخاسرين)
 # ==========================================
 def rpc_single_call(method, params, timeout=9):
+    global _RPC_429_COUNT
     payload = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
     for attempt in range(2):
         try:
@@ -890,6 +892,7 @@ def rpc_single_call(method, params, timeout=9):
             if res.status_code == 200:
                 return res.json()
             elif res.status_code == 429:
+                _RPC_429_COUNT += 1
                 time.sleep(2.0 * (attempt + 1))
                 continue
         except Exception:
@@ -898,6 +901,7 @@ def rpc_single_call(method, params, timeout=9):
     return {}
 
 def rpc_batch_transactions(signatures, limit=12):
+    global _RPC_429_COUNT
     if not signatures:
         return []
     batch_payload = [
@@ -914,6 +918,7 @@ def rpc_batch_transactions(signatures, limit=12):
             if res.status_code == 200 and isinstance(res.json(), list):
                 return [item.get("result") for item in res.json() if item.get("result")]
             elif res.status_code == 429:
+                _RPC_429_COUNT += 1
                 time.sleep(2.0 * (attempt + 1))
                 continue
         except Exception:
@@ -1334,6 +1339,9 @@ def fetch_geckoterminal_new_cas():
     return found
 
 def run_hybrid_radar():
+    global _RPC_429_COUNT
+    _RPC_429_COUNT = 0
+
     if not acquire_lock():
         print("دورة سابقة قيد التنفيذ حالياً، تم تخطي التداخل.")
         return
@@ -1558,7 +1566,11 @@ def run_hybrid_radar():
         top_gems = final_gems[:2]
 
         if not top_gems:
-            print(f"[V9.4] فحص {len(pairs_map)} عملة | مرشحة: {len(preliminary_gems)} | آمنة: {len(final_gems)} | VIP: {active_vip_count} | قيد المتابعة: {len(updated_wallets)}.")
+            print(
+                f"[V9.4] فحص {len(pairs_map)} عملة | مرشحة: {len(preliminary_gems)} | آمنة: {len(final_gems)} "
+                f"| VIP: {active_vip_count} | قيد المتابعة: {len(updated_wallets)} "
+                f"| إشارات VIP: {len(vip_wallet_hits)} | إشارات ذكية: {len(smart_wallet_hits)} | RPC 429: {_RPC_429_COUNT}"
+            )
             return
 
         ai_notes_map = {}
@@ -1586,11 +1598,16 @@ def run_hybrid_radar():
             p_t3 = t["price"] * tg["t3_mult"]
             p_sl = t["price"] * tg["sl_mult"]
 
-            usd_be = ENTRY_AMOUNT * (tg["be_mult"] - 1)
-            usd_t1 = ENTRY_AMOUNT * (tg["t1_mult"] - 1)
-            usd_t2 = ENTRY_AMOUNT * (tg["t2_mult"] - 1)
-            usd_t3 = ENTRY_AMOUNT * (tg["t3_mult"] - 1)
-            usd_sl = ENTRY_AMOUNT * (tg["sl_mult"] - 1)
+            # حساب دقيق للأرباح الصافية لكل جزء مباع (50% ثم 25% ثم 25%) بعد خصم FEE_PCT
+            part_t1 = ENTRY_AMOUNT * 0.50
+            part_t2 = ENTRY_AMOUNT * 0.25
+            part_t3 = ENTRY_AMOUNT * 0.25
+
+            usd_be = ENTRY_AMOUNT * (((tg["be_mult"] - 1) * 100.0 - FEE_PCT) / 100.0)
+            usd_t1 = part_t1 * (((tg["t1_mult"] - 1) * 100.0 - FEE_PCT) / 100.0)
+            usd_t2 = part_t2 * (((tg["t2_mult"] - 1) * 100.0 - FEE_PCT) / 100.0)
+            usd_t3 = part_t3 * (((tg["t3_mult"] - 1) * 100.0 - FEE_PCT) / 100.0)
+            usd_sl = ENTRY_AMOUNT * (((tg["sl_mult"] - 1) * 100.0 - FEE_PCT) / 100.0)
 
             dex_url = f"https://dexscreener.com/solana/{t['ca']}"
             rug_url = f"https://rugcheck.xyz/tokens/{t['ca']}"
@@ -1634,9 +1651,9 @@ def run_hybrid_radar():
                 f"• <b>قراءة الرادار:</b> {ai_note}\n"
                 f"🎯 <b>الأهداف المخصصة تلقائياً ({tg['profile']} — {monitor_status}):</b>\n"
                 f"  🛡️ <b>درع الربح (+{usd_be:.2f}$):</b> عند <code>{fmt_price(p_be)}$</code>\n"
-                f"  1️⃣ <b>الهدف الأول ({tg['t1_mult']}x | +{usd_t1:.2f}$):</b> بيع 50% عند <code>{fmt_price(p_t1)}$</code>\n"
-                f"  2️⃣ <b>الهدف الثاني ({tg['t2_mult']}x | +{usd_t2:.2f}$):</b> بيع 25% عند <code>{fmt_price(p_t2)}$</code>\n"
-                f"  3️⃣ <b>الهدف الثالث ({tg['t3_mult']}x | +{usd_t3:.2f}$ 🚀):</b> بيع الباقي عند <code>{fmt_price(p_t3)}$</code>\n"
+                f"  1️⃣ <b>الهدف الأول ({tg['t1_mult']}x | صافي ~+{usd_t1:.2f}$):</b> بيع 50% عند <code>{fmt_price(p_t1)}$</code>\n"
+                f"  2️⃣ <b>الهدف الثاني ({tg['t2_mult']}x | صافي ~+{usd_t2:.2f}$):</b> بيع 25% عند <code>{fmt_price(p_t2)}$</code>\n"
+                f"  3️⃣ <b>الهدف الثالث ({tg['t3_mult']}x | صافي ~+{usd_t3:.2f}$ 🚀):</b> بيع الباقي عند <code>{fmt_price(p_t3)}$</code>\n"
                 f"  🛑 <b>وقف الخسارة المخصص ({usd_sl:+.2f}$):</b> <code>{fmt_price(p_sl)}$</code>\n"
                 f"🔗 <a href='{dex_url}'>الشارت الحي على DexScreener</a> | <a href='{rug_url}'>تقرير RugCheck</a>"
             )
