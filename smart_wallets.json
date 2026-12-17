@@ -1,4 +1,11 @@
 {
+  "BfoSpvoXJ775ZtegdX2zinwPhPpUgzhs7rUCRnHkrFqJ": {
+    "wins": 1,
+    "last_seen": 1797530720.1203337,
+    "tokens": [
+      "BITCAT"
+    ]
+  },
   "G3LuFjTRKC7vRHZychE4Cc8yjy3Sbq2nWuS17Y4PSV8h": {
     "wins": 1,
     "last_seen": 1797529814.8686275,
@@ -550,13 +557,6 @@
     "last_seen": 1797303915.3177807,
     "tokens": [
       "FRENS"
-    ]
-  },
-  "E9fQwVqEUf6jS3KXCjWdtV2E6kD1B1tMcECvSFUQpZCs": {
-    "wins": 1,
-    "last_seen": 1797300028.2998114,
-    "tokens": [
-      "XDOGE"
     ]
   }
 }
