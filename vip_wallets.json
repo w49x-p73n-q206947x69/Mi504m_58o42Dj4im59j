@@ -495,5 +495,16 @@
   "7biu1NpBurWnwvmsha11PEVR8dt6hz7p3DPaJhzRMCa5": {
     "banned": true,
     "banned_until": 1798098315.7985046
+  },
+  "3V5CU7qZ3QCrWH9iLAWAuFbxDiujNqBZ8YdUhFMEPPcX": {
+    "label": "Whale_AI",
+    "wins": 1,
+    "roi_pct": 74.4,
+    "max_hit_pct": 74.4,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797506717.1751878,
+    "banned": false,
+    "added_at": "2026-12-17 13:25"
   }
 }
