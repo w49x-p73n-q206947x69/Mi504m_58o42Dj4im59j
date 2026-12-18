@@ -1,4 +1,32 @@
 {
+  "B5SFso4iZGeXd3N8Qe4WgjQjx7X2C6mbDKevnTtaHaj5": {
+    "wins": 1,
+    "last_seen": 1797626117.4188325,
+    "tokens": [
+      "PQCA"
+    ]
+  },
+  "EoBRFf7XweuQq7ase9qNyNeK6AHZTfvwakkF9du67ph3": {
+    "wins": 1,
+    "last_seen": 1797626117.4188325,
+    "tokens": [
+      "PQCA"
+    ]
+  },
+  "5VMLCxhdqeU8DwRHCacnzo7M785PiiGBJjew2dr3Kcup": {
+    "wins": 1,
+    "last_seen": 1797626117.4188325,
+    "tokens": [
+      "PQCA"
+    ]
+  },
+  "zNBFrEcv3En724SqktvZiUV9UK4hW3PRS8Vi66MyZD6": {
+    "wins": 1,
+    "last_seen": 1797626117.4188325,
+    "tokens": [
+      "PQCA"
+    ]
+  },
   "EUdrS96ZtqbHstkPH9qQ4PwTNowN7VearMhFmciB5eQ1": {
     "wins": 1,
     "last_seen": 1797625520.8795376,
@@ -529,34 +557,6 @@
     "last_seen": 1797470418.1406424,
     "tokens": [
       "Anthropug"
-    ]
-  },
-  "DcEivjZWoPyjn1RS4g6d3jxnXAZnseY9yErg2FHUuB6a": {
-    "wins": 1,
-    "last_seen": 1797470418.1406424,
-    "tokens": [
-      "Anthropug"
-    ]
-  },
-  "FT2jrmBkV5fMWFhh98U8KnPw5Am8n17BoxzFaWpR2Rja": {
-    "wins": 1,
-    "last_seen": 1797458126.775002,
-    "tokens": [
-      "BROKBTC"
-    ]
-  },
-  "GPWj7RAV9LUVADaBBe5zqq4SEmM1MxFJDYqhTBJYs7xi": {
-    "wins": 1,
-    "last_seen": 1797458126.775002,
-    "tokens": [
-      "BROKBTC"
-    ]
-  },
-  "2YgheJxWvD14myXnwLxJkCKGfXbN55TbPYmXGsJfgUqT": {
-    "wins": 1,
-    "last_seen": 1797454825.3289661,
-    "tokens": [
-      "ASSTRA"
     ]
   }
 }
