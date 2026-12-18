@@ -1,4 +1,11 @@
 {
+  "9KQosoXoprAVkKEWysP17DfgzKQeJyKJWhjwCngvFcaS": {
+    "wins": 1,
+    "last_seen": 1797622818.1226056,
+    "tokens": [
+      "UP"
+    ]
+  },
   "EEQgJErwsmpEsmLC2n8mzEnvaFxXSRbxuvz3KRubmJ2y": {
     "wins": 1,
     "last_seen": 1797622219.7182236,
@@ -548,13 +555,6 @@
   "4YCYmRAh2zjdcwFPFpaiaKnUepA3ZAp8R5TRu6sWTRSE": {
     "wins": 1,
     "last_seen": 1797453917.824397,
-    "tokens": [
-      "ASSTRA"
-    ]
-  },
-  "3yrqiX7VQfkiBa5uChvGnDLtRGDPum2XLXkbD7PKgnCE": {
-    "wins": 1,
-    "last_seen": 1797453018.0626736,
     "tokens": [
       "ASSTRA"
     ]
