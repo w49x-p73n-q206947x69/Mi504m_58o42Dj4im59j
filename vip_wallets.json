@@ -586,5 +586,16 @@
     "last_active": 1797576323.188973,
     "banned": false,
     "added_at": "2026-12-18 08:46"
+  },
+  "BFnhrkeBMQs9hrazSuDiruvDfWKNup9Ma5iBQFTm1HV2": {
+    "label": "Whale_ARUNIKA",
+    "wins": 1,
+    "roi_pct": 47.2,
+    "max_hit_pct": 47.2,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797581418.4464462,
+    "banned": false,
+    "added_at": "2026-12-18 10:10"
   }
 }
