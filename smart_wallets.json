@@ -1,4 +1,18 @@
 {
+  "79y2SZQ3Hx1PVsjwriCdWJz6FCshPoU4aE7yqaETFMY6": {
+    "wins": 1,
+    "last_seen": 1797567618.5274901,
+    "tokens": [
+      "ARUNIKA"
+    ]
+  },
+  "EsCgbC87P4JuU4KHEDVBDGrAExBRKYe3a45c7cgKKuc9": {
+    "wins": 1,
+    "last_seen": 1797567618.5274901,
+    "tokens": [
+      "ARUNIKA"
+    ]
+  },
   "GVTymkvzNrqCsRPRyhGwUx4zbgB4qZqfqPjZbbEukpQq": {
     "wins": 1,
     "last_seen": 1797567319.1408484,
@@ -543,20 +557,6 @@
     "last_seen": 1797406512.6913466,
     "tokens": [
       "SONNY"
-    ]
-  },
-  "3kwzfKtqMsZRBta4DEM1sp3meSPbQ5qy41nPqV5sv2AV": {
-    "wins": 1,
-    "last_seen": 1797402917.1049914,
-    "tokens": [
-      "SONNY"
-    ]
-  },
-  "Cjrnd5i224sc6f2P975kxvrpvdWNrJC87wWSQNnkVrx6": {
-    "wins": 1,
-    "last_seen": 1797400213.0331972,
-    "tokens": [
-      "2AGENTS"
     ]
   }
 }
