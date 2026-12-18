@@ -1,4 +1,18 @@
 {
+  "GjW8mxTYNZGxYLjXb4NiQTpksf4UDahCfFWGJ8fozaTr": {
+    "wins": 1,
+    "last_seen": 1797616220.634972,
+    "tokens": [
+      "2SAKURAS"
+    ]
+  },
+  "HAq8mgSFp2JERp6Ek2Vr1sHAcCDtjEs7NiSvNvBovo5Y": {
+    "wins": 1,
+    "last_seen": 1797616220.634972,
+    "tokens": [
+      "2SAKURAS"
+    ]
+  },
   "e3Kt9hJerSDwYr1VUukFQHLh7RXbJm34dxRYAV4fVcy": {
     "wins": 1,
     "last_seen": 1797615330.0667593,
@@ -543,20 +557,6 @@
     "last_seen": 1797445818.62414,
     "tokens": [
       "ASSTRA"
-    ]
-  },
-  "6K9thv1poTggHAyLZyE1q6AsAUxizTrXqvECTzq5Cikp": {
-    "wins": 1,
-    "last_seen": 1797438928.2920585,
-    "tokens": [
-      "EVE"
-    ]
-  },
-  "G4w3U2H493NpbnH2RTu8EdnHE17HcdApDkeVVZSiMEnW": {
-    "wins": 1,
-    "last_seen": 1797438928.2920585,
-    "tokens": [
-      "EVE"
     ]
   }
 }
