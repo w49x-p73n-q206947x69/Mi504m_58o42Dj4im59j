@@ -31,17 +31,6 @@
     "banned": true,
     "banned_until": 1797737423.8911722
   },
-  "2mUaGnTaNDRitJEdRzea6jThN1tpgyqBZhKefwBEBQmm": {
-    "label": "Whale_BTC",
-    "wins": 1,
-    "roi_pct": 140.0,
-    "max_hit_pct": 140.0,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797143416.5654325,
-    "banned": false,
-    "added_at": "2026-12-13 08:30"
-  },
   "4Rhf8jvWexviHs9ij3BL4bT514tuRYaWX2XTjThRjkxh": {
     "banned": true,
     "banned_until": 1797763813.0881302
@@ -575,5 +564,16 @@
     "last_active": 1797573312.2880292,
     "banned": false,
     "added_at": "2026-12-18 07:55"
+  },
+  "9Ksd7Ef4EsUc3wrCsaoXm28snjzxxy77SNyqGZ19u4tr": {
+    "label": "Whale_ARUNIKA",
+    "wins": 1,
+    "roi_pct": 66.3,
+    "max_hit_pct": 66.3,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797575422.9725358,
+    "banned": false,
+    "added_at": "2026-12-18 08:31"
   }
 }
