@@ -1,4 +1,18 @@
 {
+  "7ZUpPzUynS1CWc78uT6DzNSAPj4aBNp8e7evfqYaGVRK": {
+    "wins": 1,
+    "last_seen": 1797621622.7291415,
+    "tokens": [
+      "vibe"
+    ]
+  },
+  "FkQJobWqthNz7cErmZoQn81EEU2rarzW6iNtZ7GSshQa": {
+    "wins": 1,
+    "last_seen": 1797621622.7291415,
+    "tokens": [
+      "vibe"
+    ]
+  },
   "5aopcUkyUnuwDkgV1hYh8C5zb4zeq6Ec2JSeaJZMGny7": {
     "wins": 1,
     "last_seen": 1797617129.3779185,
@@ -543,20 +557,6 @@
     "last_seen": 1797451817.2961853,
     "tokens": [
       "PocketBrok"
-    ]
-  },
-  "JBrTBWSVctGQQrnon3iect9hobiSbMFywVe26MvTk6Gw": {
-    "wins": 1,
-    "last_seen": 1797450314.536525,
-    "tokens": [
-      "DOOMSDAY"
-    ]
-  },
-  "AX95XhiWj68LReytHdeVDFgikN2KcGKtRpV6N7J8BM5v": {
-    "wins": 1,
-    "last_seen": 1797448517.9986088,
-    "tokens": [
-      "AI"
     ]
   }
 }
