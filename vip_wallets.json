@@ -520,5 +520,16 @@
     "last_active": 1797556813.472927,
     "banned": false,
     "added_at": "2026-12-18 03:20"
+  },
+  "8CCVz8zxovpSQPvQk9dfHzSQZe32gMWrZLpgvXoDMef1": {
+    "label": "Whale_Groksia",
+    "wins": 1,
+    "roi_pct": 563.2,
+    "max_hit_pct": 563.2,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797560425.2134914,
+    "banned": false,
+    "added_at": "2026-12-18 04:20"
   }
 }
