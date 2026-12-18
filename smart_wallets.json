@@ -1,4 +1,11 @@
 {
+  "5aopcUkyUnuwDkgV1hYh8C5zb4zeq6Ec2JSeaJZMGny7": {
+    "wins": 1,
+    "last_seen": 1797617129.3779185,
+    "tokens": [
+      "SI"
+    ]
+  },
   "8zd7jeJ9CazM4e4qmcYvArK1gTkMoU3U1GovYJqnzvEE": {
     "wins": 1,
     "last_seen": 1797616516.875185,
@@ -550,13 +557,6 @@
     "last_seen": 1797448517.9986088,
     "tokens": [
       "AI"
-    ]
-  },
-  "B1cNM5cLKRc3tPXcgV27ZGenyQPRpur6vy5fgDYYdFAf": {
-    "wins": 1,
-    "last_seen": 1797446718.5652711,
-    "tokens": [
-      "ZOO"
     ]
   }
 }
