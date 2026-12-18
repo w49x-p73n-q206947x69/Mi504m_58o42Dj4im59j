@@ -23,17 +23,6 @@
     "banned": true,
     "banned_until": 1797763813.0881302
   },
-  "5LXzzPgPRQ2My5uNcvbPXSLqpp21mmQ1v16HYNVV9dYm": {
-    "label": "Whale_PULSE",
-    "wins": 1,
-    "roi_pct": 74.7,
-    "max_hit_pct": 74.7,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797192913.6971157,
-    "banned": false,
-    "added_at": "2026-12-13 22:15"
-  },
   "BGR9ytdMSC2k6NhGUHdUJUKqgad8mayp7PV1LxoHRMre": {
     "label": "Whale_Snowloop",
     "wins": 1,
