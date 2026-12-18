@@ -1,4 +1,11 @@
 {
+  "5Ny1MWbzNA85z3mUwY9ymsNB4d4wVKAJRMUZK7oGb3qr": {
+    "wins": 1,
+    "last_seen": 1797564038.8052354,
+    "tokens": [
+      "DOOMSDAY"
+    ]
+  },
   "6bHPZobz5oPxLhAU4RRu3syZWdAzrawoErxM5DGUbDeN": {
     "wins": 1,
     "last_seen": 1797563717.2240076,
@@ -548,13 +555,6 @@
   "5YRebQL5eZuW8hfV4gj2QrgwqWn5mvsHiAHgR4S7ucy2": {
     "wins": 1,
     "last_seen": 1797380417.3039255,
-    "tokens": [
-      "MIM"
-    ]
-  },
-  "3xw9R2azX2m5aCWd3x9Mi9RDg5VVLGUG1W8AixSBdz1T": {
-    "wins": 1,
-    "last_seen": 1797380116.5751705,
     "tokens": [
       "MIM"
     ]
