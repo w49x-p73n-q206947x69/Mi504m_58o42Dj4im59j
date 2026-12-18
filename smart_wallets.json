@@ -1,4 +1,32 @@
 {
+  "EEQgJErwsmpEsmLC2n8mzEnvaFxXSRbxuvz3KRubmJ2y": {
+    "wins": 1,
+    "last_seen": 1797622219.7182236,
+    "tokens": [
+      "CLANKER"
+    ]
+  },
+  "5KKsMxKP5TxyvXhCkEMHRVmsXKQopnTcit1eCrkfoZMr": {
+    "wins": 1,
+    "last_seen": 1797622219.7182236,
+    "tokens": [
+      "CLANKER"
+    ]
+  },
+  "DNsQxs4GKn6gnpqoJu1uM7qVvu4HBCJeqzd8UEqsRbXD": {
+    "wins": 1,
+    "last_seen": 1797622219.7182236,
+    "tokens": [
+      "CLANKER"
+    ]
+  },
+  "5da2JRxxxxHh1i39WYxTsWzUtSd59hxMAm1fsT7fFoqv": {
+    "wins": 1,
+    "last_seen": 1797622219.7182236,
+    "tokens": [
+      "CLANKER"
+    ]
+  },
   "FkQJobWqthNz7cErmZoQn81EEU2rarzW6iNtZ7GSshQa": {
     "wins": 1,
     "last_seen": 1797621622.7291415,
@@ -529,27 +557,6 @@
     "last_seen": 1797453018.0626736,
     "tokens": [
       "ASSTRA"
-    ]
-  },
-  "BRbibBBcrQMcGwisMrpkQh3xDZP8KxZjF8czrwKwnkXf": {
-    "wins": 1,
-    "last_seen": 1797452117.764554,
-    "tokens": [
-      "PocketBrok"
-    ]
-  },
-  "CgA6szfNBayvPjVPpoHk7pDo3qGY5QVShc4Rby7cWS5Q": {
-    "wins": 1,
-    "last_seen": 1797452117.764554,
-    "tokens": [
-      "PocketBrok"
-    ]
-  },
-  "BoAASsh1w5aYPUfNPDBqgsbSXs3PxVTxtUAyMa8rybLs": {
-    "wins": 1,
-    "last_seen": 1797451817.2961853,
-    "tokens": [
-      "PocketBrok"
     ]
   }
 }
