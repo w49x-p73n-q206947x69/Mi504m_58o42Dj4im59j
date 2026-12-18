@@ -1,4 +1,11 @@
 {
+  "E8gbt6FyXaBMqpFtrH2VaMKfKAepczysz3tmW3frbKwS": {
+    "wins": 1,
+    "last_seen": 1797555014.875611,
+    "tokens": [
+      "Ollie"
+    ]
+  },
   "EHgLhbpc4fnbmqEcTdPhvRQLjYsYZpe74XYFBBwsyxaq": {
     "wins": 1,
     "last_seen": 1797552314.8079665,
@@ -550,13 +557,6 @@
     "last_seen": 1797376814.3223293,
     "tokens": [
       "CIA"
-    ]
-  },
-  "ADmXV3h26yXR75wXTJ7bNmVdLzzF8BkvC8a9ciuGPzeP": {
-    "wins": 1,
-    "last_seen": 1797376515.7387474,
-    "tokens": [
-      "wifmas"
     ]
   }
 }
