@@ -31,17 +31,6 @@
     "banned": true,
     "banned_until": 1797737423.8911722
   },
-  "GAUh3Hnmnfe3qzX3wB7MzJU4N3gP1iZDx72wEx4ixidP": {
-    "label": "Whale_TRUMPMAS",
-    "wins": 1,
-    "roi_pct": 99.8,
-    "max_hit_pct": 99.8,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797141926.4843445,
-    "banned": false,
-    "added_at": "2026-12-13 08:05"
-  },
   "2mUaGnTaNDRitJEdRzea6jThN1tpgyqBZhKefwBEBQmm": {
     "label": "Whale_BTC",
     "wins": 1,
