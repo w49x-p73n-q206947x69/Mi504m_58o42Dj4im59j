@@ -1,4 +1,11 @@
 {
+  "Dwp4oFQRsXiNbz9VwKxy5VtvgFt6VY9Dg2KgeMpwmTDb": {
+    "wins": 1,
+    "last_seen": 1797627020.520361,
+    "tokens": [
+      "CLANKER"
+    ]
+  },
   "B5SFso4iZGeXd3N8Qe4WgjQjx7X2C6mbDKevnTtaHaj5": {
     "wins": 1,
     "last_seen": 1797626117.4188325,
@@ -550,13 +557,6 @@
     "last_seen": 1797480615.4979599,
     "tokens": [
       "Achimas"
-    ]
-  },
-  "Fk5FcvRPcdckVR59xDDvehXfss7np5bf1ziuvLBrBXe3": {
-    "wins": 1,
-    "last_seen": 1797470418.1406424,
-    "tokens": [
-      "Anthropug"
     ]
   }
 }
