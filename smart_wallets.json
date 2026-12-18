@@ -1,4 +1,11 @@
 {
+  "8zd7jeJ9CazM4e4qmcYvArK1gTkMoU3U1GovYJqnzvEE": {
+    "wins": 1,
+    "last_seen": 1797616516.875185,
+    "tokens": [
+      "2SAKURAS"
+    ]
+  },
   "GjW8mxTYNZGxYLjXb4NiQTpksf4UDahCfFWGJ8fozaTr": {
     "wins": 1,
     "last_seen": 1797616220.634972,
@@ -550,13 +557,6 @@
     "last_seen": 1797446718.5652711,
     "tokens": [
       "ZOO"
-    ]
-  },
-  "CD9QDZYg1gNUr8dBE7vFCaayHaGAwKSVqAvuecMVoyub": {
-    "wins": 1,
-    "last_seen": 1797445818.62414,
-    "tokens": [
-      "ASSTRA"
     ]
   }
 }
