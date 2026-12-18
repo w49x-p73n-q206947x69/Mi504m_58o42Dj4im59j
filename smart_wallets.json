@@ -1,4 +1,11 @@
 {
+  "4VdfCJUT1Hg6DsW27JXG8ozWCdEhnv11VzfPxsR4pnUi": {
+    "wins": 1,
+    "last_seen": 1797560733.6607995,
+    "tokens": [
+      "BTC"
+    ]
+  },
   "3dwo1hdwygQWzio9iAxcpe8h5dP9quhYFrsgKWMh43Jc": {
     "wins": 1,
     "last_seen": 1797560425.2134914,
@@ -548,13 +555,6 @@
   "DHPmLyVa4ugdfJZU2bvVEMJK9uthPaA9bwbbjDybTH4r": {
     "wins": 1,
     "last_seen": 1797379219.585515,
-    "tokens": [
-      "CIA"
-    ]
-  },
-  "HjUVLnBpGsy2T4EwAqovWBpT64tACFVFJXGo3MoQwiWj": {
-    "wins": 1,
-    "last_seen": 1797378925.94296,
     "tokens": [
       "CIA"
     ]
