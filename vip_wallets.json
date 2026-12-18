@@ -597,5 +597,16 @@
   "7ZUpPzUynS1CWc78uT6DzNSAPj4aBNp8e7evfqYaGVRK": {
     "banned": true,
     "banned_until": 1798226738.1650128
+  },
+  "DNsQxs4GKn6gnpqoJu1uM7qVvu4HBCJeqzd8UEqsRbXD": {
+    "label": "Whale_CLANKER",
+    "wins": 1,
+    "roi_pct": 338.6,
+    "max_hit_pct": 338.6,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797623720.4426885,
+    "banned": false,
+    "added_at": "2026-12-18 21:56"
   }
 }

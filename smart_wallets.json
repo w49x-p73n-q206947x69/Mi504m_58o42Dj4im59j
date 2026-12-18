@@ -1,4 +1,11 @@
 {
+  "4GdQwLJcsDh5RRb7LhsSpwvRSiDV2vYxTHp2xwAXAjyJ": {
+    "wins": 1,
+    "last_seen": 1797623720.4426885,
+    "tokens": [
+      "CLANKER"
+    ]
+  },
   "9KQosoXoprAVkKEWysP17DfgzKQeJyKJWhjwCngvFcaS": {
     "wins": 1,
     "last_seen": 1797622818.1226056,
@@ -548,13 +555,6 @@
   "2YgheJxWvD14myXnwLxJkCKGfXbN55TbPYmXGsJfgUqT": {
     "wins": 1,
     "last_seen": 1797454825.3289661,
-    "tokens": [
-      "ASSTRA"
-    ]
-  },
-  "4YCYmRAh2zjdcwFPFpaiaKnUepA3ZAp8R5TRu6sWTRSE": {
-    "wins": 1,
-    "last_seen": 1797453917.824397,
     "tokens": [
       "ASSTRA"
     ]
