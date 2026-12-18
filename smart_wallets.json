@@ -1,4 +1,18 @@
 {
+  "6AFzCht4Sx5QaQd1ryhwLPZd5o7jQraTB6cYgvwa5Bby": {
+    "wins": 1,
+    "last_seen": 1797614717.7085793,
+    "tokens": [
+      "OFF"
+    ]
+  },
+  "5zG3tA7jDF27uoHUMSTLJqzPtdtuVvbeAMcTTnV8XV5q": {
+    "wins": 1,
+    "last_seen": 1797614717.7085793,
+    "tokens": [
+      "OFF"
+    ]
+  },
   "79y2SZQ3Hx1PVsjwriCdWJz6FCshPoU4aE7yqaETFMY6": {
     "wins": 1,
     "last_seen": 1797567618.5274901,
@@ -543,20 +557,6 @@
     "last_seen": 1797438928.2920585,
     "tokens": [
       "EVE"
-    ]
-  },
-  "29i2sPZqLGdBxmpCi3nZRTevFVRE8Lqr3zFroZpmW4NV": {
-    "wins": 1,
-    "last_seen": 1797409217.9515975,
-    "tokens": [
-      "ZERO"
-    ]
-  },
-  "HF5uFExveavGvJdW3E24WCvLFzYix8Mb6jo66VyaNa2j": {
-    "wins": 1,
-    "last_seen": 1797406512.6913466,
-    "tokens": [
-      "SONNY"
     ]
   }
 }
