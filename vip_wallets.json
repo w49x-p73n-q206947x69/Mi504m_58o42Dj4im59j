@@ -531,5 +531,16 @@
   "C6dNCFFqUppyUaPiojLctSxVmjCppsjMCJ58gwfqeeeG": {
     "banned": true,
     "banned_until": 1798173917.3594573
+  },
+  "9SZwnzSE8A6gYPQcSymasknx5aa5WZ4rzUMMceFxANi7": {
+    "label": "Whale_ARUNIKA",
+    "wins": 1,
+    "roi_pct": 62.0,
+    "max_hit_pct": 62.0,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797570614.2211552,
+    "banned": false,
+    "added_at": "2026-12-18 07:10"
   }
 }
