@@ -1,4 +1,11 @@
 {
+  "8Tuw9bB23iCzvhWHXz5qES82WSUewvZHwceBQPBMPkZq": {
+    "wins": 1,
+    "last_seen": 1797649221.8320608,
+    "tokens": [
+      "Monktopuna"
+    ]
+  },
   "9UGVfgjRWyP4tSwq9inUHnHPND2GEm9xWps2nvuYxMcr": {
     "wins": 1,
     "last_seen": 1797648934.1125872,
@@ -550,13 +557,6 @@
     "last_seen": 1797527417.6916249,
     "tokens": [
       "GIFTY"
-    ]
-  },
-  "3YmSaYJpqoAzhm968nJX96hiZCfACpTPiiX9S9FKnSL4": {
-    "wins": 1,
-    "last_seen": 1797498918.7510436,
-    "tokens": [
-      "SI"
     ]
   }
 }
