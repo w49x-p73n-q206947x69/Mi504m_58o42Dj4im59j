@@ -573,5 +573,16 @@
   "BrwuTWmCfJuThJuvHCBBxUm9qQBCya7Pur3XH3gHkuzC": {
     "banned": true,
     "banned_until": 1798312517.3742006
+  },
+  "HDu4BS21BCH3YR91vY663HdUFNUPHyRiGakV77cusTBh": {
+    "label": "Whale_Oatmeow",
+    "wins": 1,
+    "roi_pct": 40.8,
+    "max_hit_pct": 74.8,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797708018.6614792,
+    "banned": false,
+    "added_at": "2026-12-19 21:21"
   }
 }
