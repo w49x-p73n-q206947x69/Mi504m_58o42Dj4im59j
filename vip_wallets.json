@@ -27,17 +27,6 @@
     "banned": true,
     "banned_until": 1797849315.0249557
   },
-  "FZuS1cpGg8vmPy5bY7ggQFRPB7Q5PnCN98WVXGgSkGBH": {
-    "label": "Whale_SI",
-    "wins": 1,
-    "roi_pct": 65.2,
-    "max_hit_pct": 65.2,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797283515.509818,
-    "banned": false,
-    "added_at": "2026-12-14 23:26"
-  },
   "6FXAcvtCXbdxC9syLtnig2GKnukcctqKV3BT6yphkSFU": {
     "banned": true,
     "banned_until": 1797888915.652791
