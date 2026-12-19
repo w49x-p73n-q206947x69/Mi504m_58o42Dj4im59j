@@ -23,17 +23,6 @@
     "banned": true,
     "banned_until": 1797829516.7497642
   },
-  "2aon9PjDripGcEZ2hYeLkVDnS8dUbehtarGXhKrq2zxW": {
-    "label": "Whale_GCAT",
-    "wins": 1,
-    "roi_pct": 60.2,
-    "max_hit_pct": 60.2,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797241513.735115,
-    "banned": false,
-    "added_at": "2026-12-14 11:45"
-  },
   "6fFPbvo3d1GxLCYwNQrWEarjCtk2LYMCbCa2MiX2x3GH": {
     "label": "Whale_GCAT",
     "wins": 1,
