@@ -1,4 +1,11 @@
 {
+  "CtD7Aj68xRtTpFRycoM9YJaHBCwGLoeuMPnjBQgjub8V": {
+    "wins": 1,
+    "last_seen": 1797640819.5312467,
+    "tokens": [
+      "ANGELS"
+    ]
+  },
   "4vVE5AT5e5YKQUJCXxV3RjKo1xzA6da3oNQcjk8Ugx5a": {
     "wins": 1,
     "last_seen": 1797631218.6832144,
@@ -550,13 +557,6 @@
     "last_seen": 1797488122.2971928,
     "tokens": [
       "TOYS"
-    ]
-  },
-  "FLL3jui2tud2KtJjhFwNCJMmfpWkUEYj6bEv6xHifcpN": {
-    "wins": 1,
-    "last_seen": 1797481815.1251717,
-    "tokens": [
-      "Achimas"
     ]
   }
 }
