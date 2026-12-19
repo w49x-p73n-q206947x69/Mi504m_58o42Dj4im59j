@@ -551,5 +551,9 @@
     "last_active": 1797708018.6614792,
     "banned": false,
     "added_at": "2026-12-19 21:21"
+  },
+  "CXHsoXPv1vPYuxrwvWuE87LysypCMpKRR5mZAc4V6mki": {
+    "banned": true,
+    "banned_until": 1798320918.690036
   }
 }
