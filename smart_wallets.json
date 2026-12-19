@@ -1,4 +1,18 @@
 {
+  "51FyMC69TVFDaFtFrcBdo1uhYFJBRfr6odks8y6KD4Me": {
+    "wins": 1,
+    "last_seen": 1797641425.1291196,
+    "tokens": [
+      "ANGELS"
+    ]
+  },
+  "AirjL9JJpANRhE4tFStgUph5vV5jFymHVojnX6eTaevT": {
+    "wins": 1,
+    "last_seen": 1797641425.1291196,
+    "tokens": [
+      "ANGELS"
+    ]
+  },
   "CtD7Aj68xRtTpFRycoM9YJaHBCwGLoeuMPnjBQgjub8V": {
     "wins": 1,
     "last_seen": 1797640819.5312467,
@@ -543,20 +557,6 @@
     "last_seen": 1797498030.5386608,
     "tokens": [
       "AI"
-    ]
-  },
-  "WRRZL3tJZyqdbForUV4C5M9W5x43811mumBGNwVtu7N": {
-    "wins": 1,
-    "last_seen": 1797497714.170751,
-    "tokens": [
-      "SI"
-    ]
-  },
-  "7jsxZTjXyVzE2w8MSkbiwEAKU9hsaxGNz3pyM6JKGr9X": {
-    "wins": 1,
-    "last_seen": 1797488122.2971928,
-    "tokens": [
-      "TOYS"
     ]
   }
 }
