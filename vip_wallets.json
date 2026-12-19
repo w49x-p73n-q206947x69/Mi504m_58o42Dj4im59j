@@ -31,17 +31,6 @@
     "banned": true,
     "banned_until": 1797849315.0249557
   },
-  "ANE3Hp7HCpDNSK2PzZjdfhcu1VB4DZGLee2vdY9HnpSm": {
-    "label": "Whale_Snowloop",
-    "wins": 1,
-    "roi_pct": 129.8,
-    "max_hit_pct": 129.8,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797247524.6210964,
-    "banned": false,
-    "added_at": "2026-12-14 13:26"
-  },
   "6tGDCyYs1TgJzBeZBgs1hgZeMbNqufNucrt9bPmHc6bH": {
     "label": "Whale_JEPA",
     "wins": 1,
