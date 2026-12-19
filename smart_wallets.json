@@ -1,4 +1,25 @@
 {
+  "EZzL5tkfqZYoS1MuNyrKqe93xzC9nB2hq9NawJs7gRsn": {
+    "wins": 1,
+    "last_seen": 1797642618.3932276,
+    "tokens": [
+      "Claude"
+    ]
+  },
+  "GCRspfhZAjzYbo7mMV2RSRKNZ4pUPKVQMktGwEaWzrPF": {
+    "wins": 1,
+    "last_seen": 1797642618.3932276,
+    "tokens": [
+      "Claude"
+    ]
+  },
+  "AbGj2dds9aYfeV85KuD8qGz22Qucm21sNtbUPkZ2LCmd": {
+    "wins": 1,
+    "last_seen": 1797642618.3932276,
+    "tokens": [
+      "Claude"
+    ]
+  },
   "51FyMC69TVFDaFtFrcBdo1uhYFJBRfr6odks8y6KD4Me": {
     "wins": 1,
     "last_seen": 1797641425.1291196,
@@ -536,27 +557,6 @@
     "last_seen": 1797498918.7510436,
     "tokens": [
       "SI"
-    ]
-  },
-  "9mUQECuaYaRSYDt3xbUbjAp9QDB6p9bHaqjzTagZ4w9u": {
-    "wins": 1,
-    "last_seen": 1797498314.266017,
-    "tokens": [
-      "SI"
-    ]
-  },
-  "DiYaxrw2d9ztB6WZ7nWKyMx1xEPteWw86KoNzh9fhtQT": {
-    "wins": 1,
-    "last_seen": 1797498314.266017,
-    "tokens": [
-      "SI"
-    ]
-  },
-  "3V5CU7qZ3QCrWH9iLAWAuFbxDiujNqBZ8YdUhFMEPPcX": {
-    "wins": 1,
-    "last_seen": 1797498030.5386608,
-    "tokens": [
-      "AI"
     ]
   }
 }
