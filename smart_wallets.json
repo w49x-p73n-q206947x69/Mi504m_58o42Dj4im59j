@@ -1,4 +1,18 @@
 {
+  "FGBvRaYeivsj8jrZMgGD8JwTz1XbAqgvwK5J5LePjZzK": {
+    "wins": 1,
+    "last_seen": 1797725120.0980585,
+    "tokens": [
+      "SANTANA"
+    ]
+  },
+  "DxpvMNfQTmACSaqbhR4FBMkvpA6TVoRSoGtCKj3qcMeW": {
+    "wins": 1,
+    "last_seen": 1797725120.0980585,
+    "tokens": [
+      "SANTANA"
+    ]
+  },
   "FHdnFz2MkqawGzHJ7WvF86LKmqCSXSzm3uAo4tCycJNc": {
     "wins": 1,
     "last_seen": 1797724224.404924,
@@ -543,20 +557,6 @@
     "last_seen": 1797529814.8686275,
     "tokens": [
       "BITCAT"
-    ]
-  },
-  "BXvMHESeSUsk7HFSHcHPP1H61vh1SUR8SEmxfp1oscmx": {
-    "wins": 1,
-    "last_seen": 1797528314.26636,
-    "tokens": [
-      "GIFTY"
-    ]
-  },
-  "6HLQz8n5siFStrL8jcv5xS4Fs8YCDt5P6XA2utdn6fLS": {
-    "wins": 1,
-    "last_seen": 1797528314.26636,
-    "tokens": [
-      "GIFTY"
     ]
   }
 }
