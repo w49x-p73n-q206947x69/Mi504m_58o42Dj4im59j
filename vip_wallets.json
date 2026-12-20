@@ -31,17 +31,6 @@
     "banned": true,
     "banned_until": 1797893429.373703
   },
-  "Byg1vZ1KRzZXDRUVeWB1ZqCHLJFMSZJSsrAtRYrJVvEB": {
-    "label": "Whale_FRENS",
-    "wins": 1,
-    "roi_pct": 84.9,
-    "max_hit_pct": 84.9,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797323430.811515,
-    "banned": false,
-    "added_at": "2026-12-15 10:30"
-  },
   "4abLw1YURK9w84EkqphEJb8md1CCchB7gdtTC9CdPmUe": {
     "label": "Whale_Bluvvy",
     "wins": 1,
