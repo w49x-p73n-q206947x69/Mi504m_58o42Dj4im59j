@@ -526,5 +526,16 @@
     "last_active": 1797750617.3642557,
     "banned": false,
     "added_at": "2026-12-20 09:11"
+  },
+  "FTBnPpjmqDnQL8VzBB2bJoP6MANok1EEaCGwmJEjot4A": {
+    "label": "Whale_WAVE",
+    "wins": 1,
+    "roi_pct": 900.1,
+    "max_hit_pct": 900.1,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797753917.0620165,
+    "banned": false,
+    "added_at": "2026-12-20 10:05"
   }
 }
