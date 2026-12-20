@@ -1,8 +1,4 @@
 {
-  "4Rhf8jvWexviHs9ij3BL4bT514tuRYaWX2XTjThRjkxh": {
-    "banned": true,
-    "banned_until": 1797763813.0881302
-  },
   "BbnYwLWfHNQyc8wWf1B4JNFXWqNkRLGVCH29imVLKEw3": {
     "banned": true,
     "banned_until": 1797825617.4876494
@@ -30,17 +26,6 @@
   "G3tZKwRkx7g9jaj3BjQkv9FL12B1968yRMhfH4s3SwUe": {
     "banned": true,
     "banned_until": 1797893429.373703
-  },
-  "4abLw1YURK9w84EkqphEJb8md1CCchB7gdtTC9CdPmUe": {
-    "label": "Whale_Bluvvy",
-    "wins": 1,
-    "roi_pct": 47.5,
-    "max_hit_pct": 47.5,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797331814.3157973,
-    "banned": false,
-    "added_at": "2026-12-15 12:50"
   },
   "5ZtzVYRuF7sEhot31S68xHRCKDMkDdFtTp1iujTRjowV": {
     "banned": true,
