@@ -1,4 +1,11 @@
 {
+  "FQvmmB6R6YcBtCMVFDsxTb3GdcKQkTeT1iWtFCxDbZBJ": {
+    "wins": 1,
+    "last_seen": 1797728421.5792546,
+    "tokens": [
+      "WAVE"
+    ]
+  },
   "8Tgr781x9XqrhH7vyFcUj6y42Cp7XvrBmH1TdKuVRZ5N": {
     "wins": 1,
     "last_seen": 1797727818.5284944,
@@ -550,13 +557,6 @@
     "last_seen": 1797540015.9809859,
     "tokens": [
       "TOYS"
-    ]
-  },
-  "CocfyLX8uj1Ni6EqYaXWxDu7SvjchuVX1WuXuWwxNbXt": {
-    "wins": 1,
-    "last_seen": 1797539737.591695,
-    "tokens": [
-      "DOOM"
     ]
   }
 }
