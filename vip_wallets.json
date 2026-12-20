@@ -35,17 +35,6 @@
     "banned": true,
     "banned_until": 1797958819.2112617
   },
-  "G3ogBit4Ji2hnBhNvokbVFu2SLGbomekUa4PpUW8Xk9R": {
-    "label": "Whale_DEADMANROLIN",
-    "wins": 1,
-    "roi_pct": 690.7,
-    "max_hit_pct": 690.7,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797377714.261848,
-    "banned": false,
-    "added_at": "2026-12-16 01:36"
-  },
   "6mFmADcCEMf3XSGQxyuryK8UsuPru3EmBuBQEHrQ19ku": {
     "banned": true,
     "banned_until": 1797990319.817502
