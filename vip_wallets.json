@@ -549,5 +549,16 @@
   "GynGzLxJbiymVKFK3Ba4UUtYFTkAYW6Ht8yCNh4Gnv7T": {
     "banned": true,
     "banned_until": 1798404918.185491
+  },
+  "wyveGtBME9STW6XGmGzzikmEQTZZhzwXY7ZrWXatb7u": {
+    "label": "Whale_KIN3TIQ",
+    "wins": 1,
+    "roi_pct": 60.4,
+    "max_hit_pct": 60.4,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797806732.6920013,
+    "banned": false,
+    "added_at": "2026-12-21 00:45"
   }
 }
