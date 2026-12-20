@@ -1,4 +1,11 @@
 {
+  "6k5txvs67YHdcWeTF4zeKCFGbwFZ3aHi6wVFsJqLKYnR": {
+    "wins": 1,
+    "last_seen": 1797793224.4047692,
+    "tokens": [
+      "KISS"
+    ]
+  },
   "ECTWiaD7ZfRtJB4JYp9oZ3tAyath6x5Xnhx7GKARrkBd": {
     "wins": 1,
     "last_seen": 1797791419.8485763,
@@ -550,13 +557,6 @@
     "last_seen": 1797545414.3149366,
     "tokens": [
       "MDX"
-    ]
-  },
-  "9bKUfaAu8Hc267EtqGBCzgkrGs6xqsiL7kVaUjepLyG5": {
-    "wins": 1,
-    "last_seen": 1797543626.8689032,
-    "tokens": [
-      "TOYS"
     ]
   }
 }
