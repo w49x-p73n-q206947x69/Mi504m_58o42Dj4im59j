@@ -1,4 +1,11 @@
 {
+  "3Yp82uRzbZKn9qBpFzhASmxmPe9GPGUDGr2PAjcpEnon": {
+    "wins": 1,
+    "last_seen": 1797727222.4704208,
+    "tokens": [
+      "WAVE"
+    ]
+  },
   "8HsWLPiN96TfazTd15hAWJ7nsUXSJzCG4ZyLPJuQZrzX": {
     "wins": 1,
     "last_seen": 1797726919.1810489,
@@ -550,13 +557,6 @@
     "last_seen": 1797538528.634658,
     "tokens": [
       "DOOM"
-    ]
-  },
-  "BfoSpvoXJ775ZtegdX2zinwPhPpUgzhs7rUCRnHkrFqJ": {
-    "wins": 1,
-    "last_seen": 1797530720.1203337,
-    "tokens": [
-      "BITCAT"
     ]
   }
 }
