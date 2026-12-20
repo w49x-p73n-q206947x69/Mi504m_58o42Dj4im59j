@@ -519,5 +519,16 @@
   "13Q2SJ2btKyQGkc4mTipVx7k8oAd2iWnwWcarxdmcVNC": {
     "banned": true,
     "banned_until": 1798377317.456721
+  },
+  "HBUE2rWrwJ7eT7D32WULEVLMqvzo2L2MKQKkCe35GuWh": {
+    "label": "Whale_NIKUMARU",
+    "wins": 1,
+    "roi_pct": 101.9,
+    "max_hit_pct": 101.9,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797773420.688988,
+    "banned": false,
+    "added_at": "2026-12-20 15:30"
   }
 }
