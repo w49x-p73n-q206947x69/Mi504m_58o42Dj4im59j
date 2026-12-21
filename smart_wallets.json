@@ -1,4 +1,18 @@
 {
+  "FFK7kW4rnCVtQm47biBb2G6mJ9B1PVFgQbEBwnaCpa9S": {
+    "wins": 1,
+    "last_seen": 1797879318.863433,
+    "tokens": [
+      "SANTACHEESE"
+    ]
+  },
+  "6CV967kjnLgBtxLkAh7rw7DwfEmqakrqpw94fNZKpHLJ": {
+    "wins": 1,
+    "last_seen": 1797879318.863433,
+    "tokens": [
+      "SANTACHEESE"
+    ]
+  },
   "29um5c3SaFc9zrMFYsGJi3GFFbCDsHvXKrDwcGK6P7CW": {
     "wins": 1,
     "last_seen": 1797878716.7947237,
@@ -543,20 +557,6 @@
     "last_seen": 1797565834.0418668,
     "tokens": [
       "ARUNIKA"
-    ]
-  },
-  "GYvps5VjBoJqQrgXLCr7Bbe4F7zHAqBGJCK5JQuXjMPS": {
-    "wins": 1,
-    "last_seen": 1797564919.3493595,
-    "tokens": [
-      "DOOMSDAY"
-    ]
-  },
-  "8jRpR6hbacUzKLbTQgP2D92ex3wXt2Y8CCZ5KdoVicX6": {
-    "wins": 1,
-    "last_seen": 1797564616.3754325,
-    "tokens": [
-      "DOOMSDAY"
     ]
   }
 }
