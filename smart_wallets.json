@@ -1,4 +1,11 @@
 {
+  "5f6vw5XprcXZbx193TfUxVaizSyNG6nJpk426jU6sraF": {
+    "wins": 1,
+    "last_seen": 1797817817.0829368,
+    "tokens": [
+      "XEXE"
+    ]
+  },
   "59bgUXjrcdFy9udJguojCNDf61MPpHWwqv2vyRorpbDs": {
     "wins": 1,
     "last_seen": 1797815718.46843,
@@ -550,13 +557,6 @@
     "last_seen": 1797558326.311867,
     "tokens": [
       "BTCAT"
-    ]
-  },
-  "E8gbt6FyXaBMqpFtrH2VaMKfKAepczysz3tmW3frbKwS": {
-    "wins": 1,
-    "last_seen": 1797555014.875611,
-    "tokens": [
-      "Ollie"
     ]
   }
 }
