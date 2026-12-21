@@ -35,17 +35,6 @@
     "banned": true,
     "banned_until": 1797990319.817502
   },
-  "Cjrnd5i224sc6f2P975kxvrpvdWNrJC87wWSQNnkVrx6": {
-    "label": "Whale_2AGENTS",
-    "wins": 1,
-    "roi_pct": 153.9,
-    "max_hit_pct": 153.9,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797400513.4954982,
-    "banned": false,
-    "added_at": "2026-12-16 07:55"
-  },
   "B1rWDgaNAWwqZFzS3qoV7AYBnZP8SEw3o3YjmFNipiPx": {
     "label": "Whale_Zach",
     "wins": 1,
