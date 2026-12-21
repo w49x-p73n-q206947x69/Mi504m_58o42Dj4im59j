@@ -497,5 +497,16 @@
     "last_active": 1797876316.4030702,
     "banned": false,
     "added_at": "2026-12-21 20:05"
+  },
+  "6615qutGP94kURy3LXkSwYAHL9vVkTYTr9yLqmGKdU7A": {
+    "label": "Whale_CATEMAS",
+    "wins": 1,
+    "roi_pct": 110.3,
+    "max_hit_pct": 110.3,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797893119.0145934,
+    "banned": false,
+    "added_at": "2026-12-22 00:45"
   }
 }

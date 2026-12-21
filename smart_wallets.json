@@ -1,4 +1,18 @@
 {
+  "77tNBFqB5BFqKD8FgZ4iLKPHxJUN1E6Nwx3XLpmtNQoj": {
+    "wins": 1,
+    "last_seen": 1797893119.0145934,
+    "tokens": [
+      "StonksC"
+    ]
+  },
+  "2u8KwJcCVPratjxvbiVoj4HMB6SJr4g7t4YLTFFZqvRP": {
+    "wins": 1,
+    "last_seen": 1797893119.0145934,
+    "tokens": [
+      "StonksC"
+    ]
+  },
   "CtVSAx4yrPQ7bcnpp9fES4qN4YSctvZdJFC3fKhidikN": {
     "wins": 1,
     "last_seen": 1797887721.6718948,
@@ -543,20 +557,6 @@
     "last_seen": 1797616220.634972,
     "tokens": [
       "2SAKURAS"
-    ]
-  },
-  "e3Kt9hJerSDwYr1VUukFQHLh7RXbJm34dxRYAV4fVcy": {
-    "wins": 1,
-    "last_seen": 1797615330.0667593,
-    "tokens": [
-      "OFF"
-    ]
-  },
-  "5zG3tA7jDF27uoHUMSTLJqzPtdtuVvbeAMcTTnV8XV5q": {
-    "wins": 1,
-    "last_seen": 1797614717.7085793,
-    "tokens": [
-      "OFF"
     ]
   }
 }
