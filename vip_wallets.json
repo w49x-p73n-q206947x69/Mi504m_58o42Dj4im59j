@@ -512,5 +512,16 @@
   "7hr9wsY77czqri56KhM4291bYvRfVmFmTjphgv13A1Qx": {
     "banned": true,
     "banned_until": 1798474517.6003895
+  },
+  "6QsZaCw758K9umuzYS6x6Z1HEQiwv64ikG4mk22FPRE4": {
+    "label": "Whale_BUBU",
+    "wins": 1,
+    "roi_pct": 68.0,
+    "max_hit_pct": 68.0,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797876316.4030702,
+    "banned": false,
+    "added_at": "2026-12-21 20:05"
   }
 }
