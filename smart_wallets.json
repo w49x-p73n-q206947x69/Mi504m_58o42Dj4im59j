@@ -1,4 +1,11 @@
 {
+  "64p1sW748hzp7X2FCXRurYrefnQvR9XsbH8R5zjweCMh": {
+    "wins": 1,
+    "last_seen": 1797855630.9161742,
+    "tokens": [
+      "POPCAT"
+    ]
+  },
   "bQaPy4HRiboFZrJxKASzyqTcBogCFQgsAQ89VghSicH": {
     "wins": 1,
     "last_seen": 1797846619.264239,
@@ -548,13 +555,6 @@
   "3dwo1hdwygQWzio9iAxcpe8h5dP9quhYFrsgKWMh43Jc": {
     "wins": 1,
     "last_seen": 1797560425.2134914,
-    "tokens": [
-      "BTC"
-    ]
-  },
-  "5YnVwiGA7Nd3MRyNgqg13FV7h1toN8vickK3zhRqL1BU": {
-    "wins": 1,
-    "last_seen": 1797560115.5693114,
     "tokens": [
       "BTC"
     ]
