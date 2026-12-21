@@ -1,4 +1,11 @@
 {
+  "AouS7LP3qVp3C11tF8S7QKMC8d4jfCEvM3Hm7s2hdEPR": {
+    "wins": 1,
+    "last_seen": 1797862218.663694,
+    "tokens": [
+      "Goonman"
+    ]
+  },
   "64p1sW748hzp7X2FCXRurYrefnQvR9XsbH8R5zjweCMh": {
     "wins": 1,
     "last_seen": 1797855630.9161742,
@@ -548,13 +555,6 @@
   "4VdfCJUT1Hg6DsW27JXG8ozWCdEhnv11VzfPxsR4pnUi": {
     "wins": 1,
     "last_seen": 1797560733.6607995,
-    "tokens": [
-      "BTC"
-    ]
-  },
-  "3dwo1hdwygQWzio9iAxcpe8h5dP9quhYFrsgKWMh43Jc": {
-    "wins": 1,
-    "last_seen": 1797560425.2134914,
     "tokens": [
       "BTC"
     ]
