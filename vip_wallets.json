@@ -489,5 +489,16 @@
     "last_active": 1797893119.0145934,
     "banned": false,
     "added_at": "2026-12-22 00:45"
+  },
+  "77tNBFqB5BFqKD8FgZ4iLKPHxJUN1E6Nwx3XLpmtNQoj": {
+    "label": "Whale_StonksC",
+    "wins": 1,
+    "roi_pct": 265.9,
+    "max_hit_pct": 265.9,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797895516.6421692,
+    "banned": false,
+    "added_at": "2026-12-22 01:26"
   }
 }
