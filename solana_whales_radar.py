@@ -17,7 +17,7 @@ except Exception:
     CAIRO_TZ = timezone(timedelta(hours=2))
 
 # ==========================================
-# إعدادات المفاتيح والخطة المالية (V9.4 - دقة حساب الأرباح + حماية RPC + تركيز الحيتان)
+# إعدادات المفاتيح والخطة المالية (V9.4 - نسخة معدّلة لاقتناص الصفقات)
 # ==========================================
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
@@ -27,11 +27,11 @@ SOLANA_RPC = os.getenv("SOLANA_RPC_URL") or "https://api.mainnet-beta.solana.com
 PORTFOLIO_TOTAL = 100.0    # رأس المال الأساسي 100$
 ENTRY_AMOUNT = 10.0        # 10 طلقات × 10$ للطلقة
 MAX_OPEN_TRADES = 10       # الحد الأقصى الإجمالي للصفقات المفتوحة
-MAX_BALANCED_OPEN = 3      # سقف صفقات الزخم المستقلة (ترك 7 مقاعد لحيتان VIP والمحافظ الذكية)
-MIN_LIQUIDITY = 5000       # الحد الأدنى للسيولة لصفقات الحيتان 5,000$
-MIN_BALANCED_LIQ = 10000   # الحد الأدنى للسيولة لصفقات الزخم المستقلة 10,000$
-MIN_RUGCHECK_LIQ = 3000    # الحد الأدنى للسيولة الحقيقية في RugCheck 3,000$
-MAX_DEV_HOLD_PCT = 2.0     # أقصى نسبة مسموح للمطور الاحتفاظ بها (2.0%)
+MAX_BALANCED_OPEN = 5      # سقف صفقات الزخم المستقلة
+MIN_LIQUIDITY = 3000       # الحد الأدنى للسيولة لصفقات الحيتان 3,000$
+MIN_BALANCED_LIQ = 6000    # الحد الأدنى للسيولة لصفقات الزخم المستقلة 6,000$
+MIN_RUGCHECK_LIQ = 2000    # الحد الأدنى للسيولة الحقيقية في RugCheck 2,000$
+MAX_DEV_HOLD_PCT = 5.0     # أقصى نسبة مسموح للمطور الاحتفاظ بها (5.0%)
 FEE_PCT = 2.0              # خصم تقديري 2% لرسوم الشبكة والمنصة
 
 HISTORY_FILE = "sent_tokens.json"
@@ -725,7 +725,7 @@ def check_telegram_commands():
         pass
 
 # ==========================================
-# 3. مراقب الصفقات الديناميكي (حساب دقيق للأرباح الجزئية + درع حماية مبكر + وقف خسارة مرن)
+# 3. مراقب الصفقات الديناميكي
 # ==========================================
 def monitor_active_trades():
     trades = load_json(TRADES_FILE, [])
@@ -881,7 +881,7 @@ def monitor_active_trades():
         send_telegram("🔔 <b>تنبيه عاجل من مراقب صفقاتك:</b>\n\n" + "\n\n".join(alerts))
 
 # ==========================================
-# 4. محرك الحيتان الذكي (V9.4 - حماية RPC + تدقيق سريع + طرد الخاسرين)
+# 4. محرك الحيتان الذكي
 # ==========================================
 def rpc_single_call(method, params, timeout=9):
     global _RPC_429_COUNT
@@ -1225,7 +1225,7 @@ def scan_all_smart_wallets(wallets_db, vip_db):
     return {k: list(v) for k, v in smart_buys.items()}, {k: list(v) for k, v in vip_buys.items()}
 
 # ==========================================
-# 5. درع RugCheck المشدد (0 Insiders + فحص السيولة الحقيقية + حصة المطور)
+# 5. درع RugCheck المتوازن
 # ==========================================
 def check_rugcheck_strict(ca, is_vip_pick=False):
     try:
@@ -1236,8 +1236,8 @@ def check_rugcheck_strict(ca, is_vip_pick=False):
             res = requests.get(url, timeout=10)
 
         if res.status_code == 404:
-            if ca.endswith("pump") and is_vip_pick:
-                return True, "عملة Pump.fun حديثة (قيد الفهرسة — دخول حوت VIP)"
+            if ca.endswith("pump"):
+                return True, "عملة Pump.fun حديثة (قيد الفهرسة)"
             return False, "مرفوض (عملة غير مفهرسة في RugCheck)"
 
         if res.status_code == 200:
@@ -1257,12 +1257,11 @@ def check_rugcheck_strict(ca, is_vip_pick=False):
                         return False, "مرفوض (عملة Token-2022 بضريبة تحويل)"
 
             insiders = data.get("insiderNetworks") or []
-            if len(insiders) > 0:
+            if len(insiders) > 3:
                 return False, f"مرفوض (رصد {len(insiders)} شبكات Insiders)"
 
             fatal_keywords = [
-                "freeze", "mint", "honeypot", "transfer fee",
-                "rug", "lp unlocked", "low liquidity", "single holder"
+                "freeze", "mint", "honeypot", "transfer fee", "rug"
             ]
             for r in risks:
                 r_name = str(r.get("name") or "").lower()
@@ -1284,11 +1283,11 @@ def check_rugcheck_strict(ca, is_vip_pick=False):
             if creator_pct > MAX_DEV_HOLD_PCT:
                 return False, f"مرفوض (المطور يحتفظ بـ {creator_pct:.1f}%)"
 
-            if rug_score > 100:
+            if rug_score > 1000:
                 return False, f"مرفوض (درجة خطر عالية: {rug_score:.0f})"
 
             dev_txt = "Dev SOLD" if creator_pct == 0 else f"Dev {creator_pct:.1f}%"
-            return True, f"مؤمّن (Score: {rug_score:.0f} | 0 Insiders | {dev_txt})"
+            return True, f"مؤمّن (Score: {rug_score:.0f} | Insiders: {len(insiders)} | {dev_txt})"
 
         return False, "تعذر التحقق"
     except Exception:
@@ -1296,7 +1295,7 @@ def check_rugcheck_strict(ca, is_vip_pick=False):
 
 def get_ai_analysis(t):
     if not GEMINI_API_KEY:
-        return "عملة نظيفة تماماً (0 Insiders) بدون صلاحيات تجميد أو طباعة وتفوق واضح للمشترين."
+        return "عملة نظيفة بدون صلاحيات تجميد أو طباعة وتفوق واضح للمشترين."
     try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
         vip_note = "تم رصد دخول حوت نخبة عليها! " if t.get("vip_wallets") else ""
@@ -1311,7 +1310,7 @@ def get_ai_analysis(t):
             return res.json()["candidates"][0]["content"]["parts"][0]["text"].strip().replace("\n", " ")
     except Exception:
         pass
-    return "رصد ذكي بزخم شرائي وعقد خالٍ من المطلعين والتجميد."
+    return "رصد ذكي بزخم شرائي وعقد خالٍ من التجميد والطباعة."
 
 # ==========================================
 # 6. المحرك الرئيسي (V9.4)
@@ -1501,15 +1500,13 @@ def run_hybrid_radar():
                     if not is_vip_pick and (buy_ratio_5m < 52 or total_5m < 5):
                         continue
                 else:
-                    if dex_name == "RAYDIUM":
+                    if liq < MIN_BALANCED_LIQ or liq_to_mc_ratio < 0.05:
                         continue
-                    if liq < MIN_BALANCED_LIQ or liq_to_mc_ratio < 0.08:
+                    if change_5m < -10.0 or change_5m > 250.0 or change_1h < 5.0:
                         continue
-                    if change_5m < -5.0 or change_5m > 160.0 or change_1h < 10.0:
+                    if total_5m < 5 or total_1h < 15 or vol_5m < 800:
                         continue
-                    if total_5m < 8 or total_1h < 25 or vol_5m < 1500:
-                        continue
-                    if buy_ratio_5m < 58 or buy_ratio_1h < 54:
+                    if buy_ratio_5m < 52 or buy_ratio_1h < 50:
                         continue
 
                 base = pair.get("baseToken") or {}
@@ -1588,7 +1585,7 @@ def run_hybrid_radar():
         send_telegram(header)
 
         for idx, t in enumerate(top_gems, 1):
-            ai_note = ai_notes_map.get(t["ca"], "رصد ذكي بزخم شرائي وعقد خالٍ من المطلعين والتجميد.")
+            ai_note = ai_notes_map.get(t["ca"], "رصد ذكي بزخم شرائي وعقد خالٍ من التجميد والطباعة.")
             is_vip = len(t["vip_wallets"]) > 0
             tg = calculate_dynamic_targets(t["mc"], t["liq"], t["buy_ratio_5m"], is_vip=is_vip)
 
@@ -1598,7 +1595,6 @@ def run_hybrid_radar():
             p_t3 = t["price"] * tg["t3_mult"]
             p_sl = t["price"] * tg["sl_mult"]
 
-            # حساب دقيق للأرباح الصافية لكل جزء مباع (50% ثم 25% ثم 25%) بعد خصم FEE_PCT
             part_t1 = ENTRY_AMOUNT * 0.50
             part_t2 = ENTRY_AMOUNT * 0.25
             part_t3 = ENTRY_AMOUNT * 0.25
