@@ -1,4 +1,11 @@
 {
+  "7VVn7RyRCWmskSC43oPCBtjgrGVmnemhNRLfqak7WHKw": {
+    "wins": 1,
+    "last_seen": 1797825917.8625846,
+    "tokens": [
+      "SPEPE"
+    ]
+  },
   "5f6vw5XprcXZbx193TfUxVaizSyNG6nJpk426jU6sraF": {
     "wins": 1,
     "last_seen": 1797817817.0829368,
@@ -550,13 +557,6 @@
     "last_seen": 1797560115.5693114,
     "tokens": [
       "BTC"
-    ]
-  },
-  "4rKWLy87HaSZRqTAMxwoC3698bQk9bCRunno9CFJeFF4": {
-    "wins": 1,
-    "last_seen": 1797558326.311867,
-    "tokens": [
-      "BTCAT"
     ]
   }
 }
