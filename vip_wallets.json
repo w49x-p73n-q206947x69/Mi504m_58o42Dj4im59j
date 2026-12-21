@@ -23,17 +23,6 @@
     "banned": true,
     "banned_until": 1798055114.536525
   },
-  "GPWj7RAV9LUVADaBBe5zqq4SEmM1MxFJDYqhTBJYs7xi": {
-    "label": "Whale_BROKBTC",
-    "wins": 1,
-    "roi_pct": 217.9,
-    "max_hit_pct": 217.9,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797462913.3606184,
-    "banned": false,
-    "added_at": "2026-12-17 01:15"
-  },
   "CWSX9aA6APSdbD5QYjYvdxuWWbcRiMpK1d9umov1B5kL": {
     "banned": true,
     "banned_until": 1798068015.1195984
