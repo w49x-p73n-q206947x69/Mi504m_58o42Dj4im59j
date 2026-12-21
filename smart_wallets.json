@@ -1,4 +1,11 @@
 {
+  "oQBzTtHeUftWghNG3nxJ5xSKoRutv2acjQSTrVskJ1x": {
+    "wins": 1,
+    "last_seen": 1797896116.298628,
+    "tokens": [
+      "StonksC"
+    ]
+  },
   "4nvnuSkBN2xaUSEtUNQ2HrzHSwPCTEKQLCm8aBsHC6j5": {
     "wins": 1,
     "last_seen": 1797893739.0510056,
@@ -550,13 +557,6 @@
     "last_seen": 1797617129.3779185,
     "tokens": [
       "SI"
-    ]
-  },
-  "8zd7jeJ9CazM4e4qmcYvArK1gTkMoU3U1GovYJqnzvEE": {
-    "wins": 1,
-    "last_seen": 1797616516.875185,
-    "tokens": [
-      "2SAKURAS"
     ]
   }
 }
