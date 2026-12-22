@@ -28,6 +28,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-22 03:05"
+    },
+    {
+      "symbol": "FIESTA",
+      "dex": "METEORA",
+      "strategy": "BALANCED_GEM",
+      "entry": 8.556e-05,
+      "exit": 5.582e-05,
+      "invested_usd": 10.0,
+      "net_usd": -3.68,
+      "net_pct": -36.76,
+      "outcome": "loss",
+      "is_partial": false,
+      "closed_at": "2026-12-22 08:25"
     }
   ]
 }
