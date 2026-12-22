@@ -41,6 +41,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-22 08:25"
+    },
+    {
+      "symbol": "L2E",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 0.0001169,
+      "exit": 0.0001183,
+      "invested_usd": 10.0,
+      "net_usd": -0.08,
+      "net_pct": -0.8,
+      "outcome": "breakeven",
+      "is_partial": false,
+      "closed_at": "2026-12-22 17:40"
     }
   ]
 }
