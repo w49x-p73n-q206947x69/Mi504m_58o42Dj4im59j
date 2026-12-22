@@ -509,5 +509,16 @@
   "E9fvz1yHf6a5oTbqqSfdPqJRpTknUkqSV8SRXLY7A9cV": {
     "banned": true,
     "banned_until": 1798551331.537654
+  },
+  "BYZGEMZRhMJGJSoMkVXwsdVCDjNTzkUyYBASDmEsPrBx": {
+    "label": "Whale_FIESTA",
+    "wins": 1,
+    "roi_pct": 57.5,
+    "max_hit_pct": 57.5,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797948022.52429,
+    "banned": false,
+    "added_at": "2026-12-22 16:00"
   }
 }
