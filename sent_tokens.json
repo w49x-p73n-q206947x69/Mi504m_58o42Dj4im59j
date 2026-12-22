@@ -3,5 +3,10 @@
     "symbol": "BUBU",
     "price": 0.000196,
     "timestamp": 1797872478.626949
+  },
+  "AKVZgv2ydt4Bv2rZC99chooU5ANXdsJuQSVkFTSMWTaG": {
+    "symbol": "LANA",
+    "price": 3.013e-05,
+    "timestamp": 1797897766.824015
   }
 }
