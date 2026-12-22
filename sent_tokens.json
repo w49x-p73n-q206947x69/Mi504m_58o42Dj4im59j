@@ -18,5 +18,10 @@
     "symbol": "FIESTA",
     "price": 8.556e-05,
     "timestamp": 1797920180.565159
+  },
+  "D41ACMWr9pf8hi41VDQCadp8JgeCycu2BktjzNV94L2E": {
+    "symbol": "L2E",
+    "price": 0.0001169,
+    "timestamp": 1797952893.0612023
   }
 }
