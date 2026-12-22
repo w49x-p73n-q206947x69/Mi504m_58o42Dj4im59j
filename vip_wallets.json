@@ -516,5 +516,16 @@
   "CNDfdyfyQTYKkxN6YcTmopqidMfiXYQxG1DCzUQij3hH": {
     "banned": true,
     "banned_until": 1798516217.4656482
+  },
+  "7j7FuaVaKaB5XLvme88XQ6TEaMgF1mvZ7namW6ifQVpU": {
+    "label": "Whale_Loom",
+    "wins": 1,
+    "roi_pct": 64.4,
+    "max_hit_pct": 141.7,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1797919223.4699593,
+    "banned": false,
+    "added_at": "2026-12-22 08:00"
   }
 }
