@@ -15,6 +15,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-22 02:05"
+    },
+    {
+      "symbol": "Pilly",
+      "dex": "PUMPSWAP",
+      "strategy": "VIP_WHALE",
+      "entry": 4.163e-05,
+      "exit": 2.005e-05,
+      "invested_usd": 10.0,
+      "net_usd": -5.38,
+      "net_pct": -53.84,
+      "outcome": "loss",
+      "is_partial": false,
+      "closed_at": "2026-12-22 03:05"
     }
   ]
 }

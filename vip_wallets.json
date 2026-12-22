@@ -241,7 +241,7 @@
     "roi_pct": 78.6,
     "max_hit_pct": 78.6,
     "manual": false,
-    "consecutive_losses": 0,
+    "consecutive_losses": 1,
     "last_active": 1797649517.2706747,
     "banned": false,
     "added_at": "2026-12-19 05:05"
