@@ -6,7 +6,7 @@
     "strategy": "BALANCED_GEM",
     "entry_price": 0.000196,
     "invested_usd": 10.0,
-    "remaining_usd": 10.0,
+    "remaining_usd": 0.0,
     "targets": {
       "profile": "عملة كبيرة (جني سريع وحماية مشددة)",
       "be_mult": 1.25,
@@ -17,9 +17,11 @@
       "sl_mult": 0.75
     },
     "source_wallets": [],
-    "status": "open",
+    "status": "closed",
     "source": "auto_radar",
-    "alerted": [],
+    "alerted": [
+      "sl"
+    ],
     "opened_at": "2026-12-21 19:01"
   },
   {
