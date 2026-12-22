@@ -1,4 +1,11 @@
 {
+  "7P1sVxGzhPyS6yemPSiMmcLVbo3jMEQrSyPi7tXDbomu": {
+    "wins": 1,
+    "last_seen": 1797898220.2506926,
+    "tokens": [
+      "CLANKER"
+    ]
+  },
   "oQBzTtHeUftWghNG3nxJ5xSKoRutv2acjQSTrVskJ1x": {
     "wins": 1,
     "last_seen": 1797896116.298628,
@@ -550,13 +557,6 @@
     "last_seen": 1797621622.7291415,
     "tokens": [
       "vibe"
-    ]
-  },
-  "5aopcUkyUnuwDkgV1hYh8C5zb4zeq6Ec2JSeaJZMGny7": {
-    "wins": 1,
-    "last_seen": 1797617129.3779185,
-    "tokens": [
-      "SI"
     ]
   }
 }
