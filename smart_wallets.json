@@ -1,4 +1,18 @@
 {
+  "EzCtEXt9KCwYE5fyYYb4sNEBxxUJ6UqYjjyZK9VAXcJy": {
+    "wins": 1,
+    "last_seen": 1797950118.7087452,
+    "tokens": [
+      "KESTREL"
+    ]
+  },
+  "H34P7WHdbdaGDWgQJv98wuDAkLi17e9Z5K7F2Tsqek2z": {
+    "wins": 1,
+    "last_seen": 1797950118.7087452,
+    "tokens": [
+      "KESTREL"
+    ]
+  },
   "Gg2VHBTKmtHyqzZiMQvx9K4nmYry1hysSkFHXbFUg8XA": {
     "wins": 1,
     "last_seen": 1797949217.6891384,
@@ -543,20 +557,6 @@
     "last_seen": 1797626117.4188325,
     "tokens": [
       "PQCA"
-    ]
-  },
-  "EUdrS96ZtqbHstkPH9qQ4PwTNowN7VearMhFmciB5eQ1": {
-    "wins": 1,
-    "last_seen": 1797625520.8795376,
-    "tokens": [
-      "Retail"
-    ]
-  },
-  "4GdQwLJcsDh5RRb7LhsSpwvRSiDV2vYxTHp2xwAXAjyJ": {
-    "wins": 1,
-    "last_seen": 1797623720.4426885,
-    "tokens": [
-      "CLANKER"
     ]
   }
 }
