@@ -1,4 +1,11 @@
 {
+  "2mecf6KZKJK27nog981XTeQK5KJKakVcjhtDeNJPVGf9": {
+    "wins": 1,
+    "last_seen": 1797906041.204247,
+    "tokens": [
+      "SANTAPILL"
+    ]
+  },
   "9QYFCsfzRyan3rqrQx6z4nZujYpf8PFjGX5BKMZHnVd2": {
     "wins": 1,
     "last_seen": 1797905723.3781984,
@@ -550,13 +557,6 @@
     "last_seen": 1797622219.7182236,
     "tokens": [
       "CLANKER"
-    ]
-  },
-  "FkQJobWqthNz7cErmZoQn81EEU2rarzW6iNtZ7GSshQa": {
-    "wins": 1,
-    "last_seen": 1797621622.7291415,
-    "tokens": [
-      "vibe"
     ]
   }
 }
