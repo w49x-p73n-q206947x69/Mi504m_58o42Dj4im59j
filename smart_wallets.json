@@ -1,4 +1,11 @@
 {
+  "H7Zf6EqzAqRBTv49HkTSnUnoJ1QnyPio7yLBwrG3gpYf": {
+    "wins": 1,
+    "last_seen": 1798062318.8401585,
+    "tokens": [
+      "ELONIUS"
+    ]
+  },
   "FhAaMxv7CaqT25q1w2VVWxxzPbTJ99z4gN8CRBTpSeai": {
     "wins": 1,
     "last_seen": 1798061117.8919296,
@@ -550,13 +557,6 @@
     "last_seen": 1797862218.663694,
     "tokens": [
       "Goonman"
-    ]
-  },
-  "64p1sW748hzp7X2FCXRurYrefnQvR9XsbH8R5zjweCMh": {
-    "wins": 1,
-    "last_seen": 1797855630.9161742,
-    "tokens": [
-      "POPCAT"
     ]
   }
 }
