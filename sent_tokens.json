@@ -1,19 +1,4 @@
 {
-  "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc": {
-    "symbol": "BUBU",
-    "price": 0.000196,
-    "timestamp": 1797872478.626949
-  },
-  "AKVZgv2ydt4Bv2rZC99chooU5ANXdsJuQSVkFTSMWTaG": {
-    "symbol": "LANA",
-    "price": 3.013e-05,
-    "timestamp": 1797897766.824015
-  },
-  "HjMHHEiewoRJSj7VPBJzD8RuHPq64Q4XyT4Nf26BG1ba": {
-    "symbol": "Pilly",
-    "price": 4.163e-05,
-    "timestamp": 1797899590.2008984
-  },
   "9FfrEi3qVHNPMHmwHfLbuyvyYTFUMK7HVv2yiAYgBAGS": {
     "symbol": "FIESTA",
     "price": 8.556e-05,
@@ -23,5 +8,10 @@
     "symbol": "L2E",
     "price": 0.0001169,
     "timestamp": 1797952893.0612023
+  },
+  "Ab3uAro4WftNC3GZ5TAWFe8eZrRti5aSEawLswVkAvXZ": {
+    "symbol": "ZIP",
+    "price": 5.408e-05,
+    "timestamp": 1797996701.9730368
   }
 }

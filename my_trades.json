@@ -126,5 +126,28 @@
       "sl"
     ],
     "opened_at": "2026-12-22 17:21"
+  },
+  {
+    "ca": "Ab3uAro4WftNC3GZ5TAWFe8eZrRti5aSEawLswVkAvXZ",
+    "symbol": "ZIP",
+    "dex": "METEORA",
+    "strategy": "BALANCED_GEM",
+    "entry_price": 5.408e-05,
+    "invested_usd": 10.0,
+    "remaining_usd": 10.0,
+    "targets": {
+      "profile": "عملة صغيرة / صيد حوت (أهداف طموحة)",
+      "be_mult": 1.32,
+      "be_exit": 1.15,
+      "t1_mult": 1.9,
+      "t2_mult": 5.5,
+      "t3_mult": 25.0,
+      "sl_mult": 0.64
+    },
+    "source_wallets": [],
+    "status": "open",
+    "source": "auto_radar",
+    "alerted": [],
+    "opened_at": "2026-12-23 05:31"
   }
 ]
