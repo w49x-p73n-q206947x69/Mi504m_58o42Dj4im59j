@@ -13,5 +13,10 @@
     "symbol": "PUMPC",
     "price": 7.977e-05,
     "timestamp": 1798036588.9165845
+  },
+  "7AfYZmna8J2CoMWd56ZDiNWZU9V8Q12zePBTbq4YZSoL": {
+    "symbol": "ZSOL",
+    "price": 2.587e-05,
+    "timestamp": 1798038666.5250926
   }
 }
