@@ -119,6 +119,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-23 17:35"
+    },
+    {
+      "symbol": "CHIPS",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 9.544e-05,
+      "exit": 5.887e-05,
+      "invested_usd": 10.0,
+      "net_usd": -4.03,
+      "net_pct": -40.32,
+      "outcome": "loss",
+      "is_partial": false,
+      "closed_at": "2026-12-23 19:25"
     }
   ]
 }
