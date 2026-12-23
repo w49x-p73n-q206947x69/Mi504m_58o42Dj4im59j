@@ -1,9 +1,4 @@
 {
-  "D41ACMWr9pf8hi41VDQCadp8JgeCycu2BktjzNV94L2E": {
-    "symbol": "L2E",
-    "price": 0.0001169,
-    "timestamp": 1797952893.0612023
-  },
   "Ab3uAro4WftNC3GZ5TAWFe8eZrRti5aSEawLswVkAvXZ": {
     "symbol": "ZIP",
     "price": 5.408e-05,
@@ -18,5 +13,10 @@
     "symbol": "ZSOL",
     "price": 2.587e-05,
     "timestamp": 1798038666.5250926
+  },
+  "CmyodEwonNn6siTmLQ72dmRrSa9ekyLKF3ZfMaK8pVjE": {
+    "symbol": "CHIPS",
+    "price": 9.544e-05,
+    "timestamp": 1798043176.3268082
   }
 }
