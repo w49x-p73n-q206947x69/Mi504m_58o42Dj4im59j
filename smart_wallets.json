@@ -1,4 +1,11 @@
 {
+  "8mbv5NdYoTtDWKB7GcPpaHSXErtec3juDnGLvREUvPoq": {
+    "wins": 1,
+    "last_seen": 1797990919.827116,
+    "tokens": [
+      "Blizzard"
+    ]
+  },
   "8HGydJu7B95mkRy7B5pyakgYVs87fPmSRbvMhGCf5pxJ": {
     "wins": 1,
     "last_seen": 1797973817.8707788,
@@ -548,13 +555,6 @@
   "9hU9oBSKoRiGB4hpXTCBqTcwHdYBp9c4dz1be3cv8bu7": {
     "wins": 1,
     "last_seen": 1797627317.3910174,
-    "tokens": [
-      "CLANKER"
-    ]
-  },
-  "Dwp4oFQRsXiNbz9VwKxy5VtvgFt6VY9Dg2KgeMpwmTDb": {
-    "wins": 1,
-    "last_seen": 1797627020.520361,
     "tokens": [
       "CLANKER"
     ]
