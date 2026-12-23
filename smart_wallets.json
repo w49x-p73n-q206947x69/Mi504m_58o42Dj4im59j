@@ -1,4 +1,25 @@
 {
+  "EwVibbR2PHW8yCdvWP7QDzHtfjd7eKwf3zMeZ4ZHdjqa": {
+    "wins": 1,
+    "last_seen": 1798026018.9838853,
+    "tokens": [
+      "ROKKO"
+    ]
+  },
+  "3x3sZh5NjASrnZE1WXBrFjwH2ABdwWReVW5tihEARwDP": {
+    "wins": 1,
+    "last_seen": 1798026018.9838853,
+    "tokens": [
+      "ROKKO"
+    ]
+  },
+  "qXMfQBanpoShWFuCxsf9a5GyhvfM2HnVoYeGSuskW2a": {
+    "wins": 1,
+    "last_seen": 1798026018.9838853,
+    "tokens": [
+      "ROKKO"
+    ]
+  },
   "FUBHj9U2VhhdJNAXCyxfHJWw81aeCr8eyr7Dwr1K1MSg": {
     "wins": 1,
     "last_seen": 1798025716.6815596,
@@ -536,27 +557,6 @@
     "last_seen": 1797642618.3932276,
     "tokens": [
       "Claude"
-    ]
-  },
-  "AbGj2dds9aYfeV85KuD8qGz22Qucm21sNtbUPkZ2LCmd": {
-    "wins": 1,
-    "last_seen": 1797642618.3932276,
-    "tokens": [
-      "Claude"
-    ]
-  },
-  "51FyMC69TVFDaFtFrcBdo1uhYFJBRfr6odks8y6KD4Me": {
-    "wins": 1,
-    "last_seen": 1797641425.1291196,
-    "tokens": [
-      "ANGELS"
-    ]
-  },
-  "AirjL9JJpANRhE4tFStgUph5vV5jFymHVojnX6eTaevT": {
-    "wins": 1,
-    "last_seen": 1797641425.1291196,
-    "tokens": [
-      "ANGELS"
     ]
   }
 }
