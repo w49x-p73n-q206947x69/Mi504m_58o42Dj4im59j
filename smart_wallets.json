@@ -1,4 +1,11 @@
 {
+  "CZ5VZ4nSk3Qev4H5KWoTiTwqGZ2S9oUgGBRP2oscYF6N": {
+    "wins": 1,
+    "last_seen": 1798001438.7964005,
+    "tokens": [
+      "GCAT"
+    ]
+  },
   "8ReMProQz51AuLeq3oEADk6wFzNffRuKrymwN1H34A8U": {
     "wins": 1,
     "last_seen": 1797991818.711187,
@@ -550,13 +557,6 @@
     "last_seen": 1797640819.5312467,
     "tokens": [
       "ANGELS"
-    ]
-  },
-  "4vVE5AT5e5YKQUJCXxV3RjKo1xzA6da3oNQcjk8Ugx5a": {
-    "wins": 1,
-    "last_seen": 1797631218.6832144,
-    "tokens": [
-      "CLANKER"
     ]
   }
 }
