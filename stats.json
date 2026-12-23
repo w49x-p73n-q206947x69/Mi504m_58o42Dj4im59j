@@ -67,6 +67,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-22 19:05"
+    },
+    {
+      "symbol": "ZIP",
+      "dex": "METEORA",
+      "strategy": "BALANCED_GEM",
+      "entry": 5.408e-05,
+      "exit": 4.264e-05,
+      "invested_usd": 10.0,
+      "net_usd": -2.31,
+      "net_pct": -23.15,
+      "outcome": "loss",
+      "is_partial": false,
+      "closed_at": "2026-12-23 06:05"
     }
   ]
 }
