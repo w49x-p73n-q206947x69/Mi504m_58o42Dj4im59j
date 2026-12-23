@@ -19,17 +19,6 @@
     "banned": true,
     "banned_until": 1798098315.7985046
   },
-  "8CCVz8zxovpSQPvQk9dfHzSQZe32gMWrZLpgvXoDMef1": {
-    "label": "Whale_Groksia",
-    "wins": 1,
-    "roi_pct": 563.2,
-    "max_hit_pct": 563.2,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797560425.2134914,
-    "banned": false,
-    "added_at": "2026-12-18 04:20"
-  },
   "C6dNCFFqUppyUaPiojLctSxVmjCppsjMCJ58gwfqeeeG": {
     "banned": true,
     "banned_until": 1798173917.3594573
