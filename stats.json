@@ -80,6 +80,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-23 06:05"
+    },
+    {
+      "symbol": "PUMPC (الهدف 1)",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 7.977e-05,
+      "exit": 0.0001494,
+      "invested_usd": 5.0,
+      "net_usd": 4.26,
+      "net_pct": 85.29,
+      "outcome": "win",
+      "is_partial": true,
+      "closed_at": "2026-12-23 16:45"
     }
   ]
 }

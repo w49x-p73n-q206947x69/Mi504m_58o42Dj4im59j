@@ -160,7 +160,7 @@
     "strategy": "BALANCED_GEM",
     "entry_price": 7.977e-05,
     "invested_usd": 10.0,
-    "remaining_usd": 10.0,
+    "remaining_usd": 5.0,
     "targets": {
       "profile": "عملة متوسطة (أهداف متوازنة)",
       "be_mult": 1.28,
@@ -173,7 +173,9 @@
     "source_wallets": [],
     "status": "open",
     "source": "auto_radar",
-    "alerted": [],
+    "alerted": [
+      "t1"
+    ],
     "opened_at": "2026-12-23 16:36"
   }
 ]
