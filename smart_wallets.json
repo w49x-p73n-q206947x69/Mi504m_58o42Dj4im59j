@@ -1,4 +1,32 @@
 {
+  "4wN8K35BfYtEAm95RiBQc3T81wM1JiUcuMQCRJSadZH1": {
+    "wins": 1,
+    "last_seen": 1798027519.8629951,
+    "tokens": [
+      "ROKKO"
+    ]
+  },
+  "CtKx3bYeX9x9SpYq2eUevTacFig8cE7JY6kDDxBUk2cR": {
+    "wins": 1,
+    "last_seen": 1798027519.8629951,
+    "tokens": [
+      "ROKKO"
+    ]
+  },
+  "8TaMb2EaCDt9XbdoJLZtzBUR8o69ZXAm1CWHfdT9ParL": {
+    "wins": 1,
+    "last_seen": 1798027519.8629951,
+    "tokens": [
+      "ROKKO"
+    ]
+  },
+  "GsuLhBfhYxrZ8qSRn8msh5Lgi1fW4r7h7LBoWjdV55UV": {
+    "wins": 1,
+    "last_seen": 1798027519.8629951,
+    "tokens": [
+      "ROKKO"
+    ]
+  },
   "8a73puq93Gi9m6abTUWDCZxVfKMMwtzUj9CwMFdSc1KG": {
     "wins": 1,
     "last_seen": 1798027222.4047198,
@@ -529,34 +557,6 @@
     "last_seen": 1797727517.7868237,
     "tokens": [
       "WAVE"
-    ]
-  },
-  "3Yp82uRzbZKn9qBpFzhASmxmPe9GPGUDGr2PAjcpEnon": {
-    "wins": 1,
-    "last_seen": 1797727222.4704208,
-    "tokens": [
-      "WAVE"
-    ]
-  },
-  "8HsWLPiN96TfazTd15hAWJ7nsUXSJzCG4ZyLPJuQZrzX": {
-    "wins": 1,
-    "last_seen": 1797726919.1810489,
-    "tokens": [
-      "WAVE"
-    ]
-  },
-  "6MmDaVy6VzRNGyniQRSeTnY1heAEXJgeoEcRksy8ygnC": {
-    "wins": 1,
-    "last_seen": 1797726919.1810489,
-    "tokens": [
-      "WAVE"
-    ]
-  },
-  "FGBvRaYeivsj8jrZMgGD8JwTz1XbAqgvwK5J5LePjZzK": {
-    "wins": 1,
-    "last_seen": 1797725120.0980585,
-    "tokens": [
-      "SANTANA"
     ]
   }
 }
