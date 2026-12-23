@@ -1,4 +1,32 @@
 {
+  "3BBu5Wu1pkX9XHMxu1eSD85rTnSX2dDSsa298GC9vsYX": {
+    "wins": 1,
+    "last_seen": 1798026618.0527322,
+    "tokens": [
+      "ROKKO"
+    ]
+  },
+  "3t3oTF7wGx7TgcVnDLVtk5uJDRjgq4uzDGDb4nhVFhye": {
+    "wins": 1,
+    "last_seen": 1798026618.0527322,
+    "tokens": [
+      "ROKKO"
+    ]
+  },
+  "FB8wm1LXRAzS1LQtgWwobC3SFPSpJdyGyFVtgMMCRq17": {
+    "wins": 1,
+    "last_seen": 1798026618.0527322,
+    "tokens": [
+      "ROKKO"
+    ]
+  },
+  "3V7tN8cmaqjbSdUC7NNWMbMoJVMNmAWim9h3dCszTsKz": {
+    "wins": 1,
+    "last_seen": 1798026618.0527322,
+    "tokens": [
+      "ROKKO"
+    ]
+  },
   "ChAjYFpeP2hY3n7LW2sRRJTvubTSCDTueBnPiktuswTd": {
     "wins": 1,
     "last_seen": 1798026317.5289967,
@@ -529,34 +557,6 @@
     "last_seen": 1797672920.424852,
     "tokens": [
       "SANTAMUS"
-    ]
-  },
-  "HATeeYj2gRw9x93REnGutoCnPKR1kgvf7ZRp8oVDkxyq": {
-    "wins": 1,
-    "last_seen": 1797671115.5463629,
-    "tokens": [
-      "CLAV"
-    ]
-  },
-  "htfBFCv4jstU13umkg1p8GcK4rEJJHXK9QjCQRsAmVg": {
-    "wins": 1,
-    "last_seen": 1797670216.6101534,
-    "tokens": [
-      "CLAV"
-    ]
-  },
-  "61p86bp12uj5aMeSSf5TyYBeMchRQ6uwWCnQQCzkxng4": {
-    "wins": 1,
-    "last_seen": 1797669920.888192,
-    "tokens": [
-      "CLAV"
-    ]
-  },
-  "5BeGr5WKsbxCC8aZzmGgwCv5Mn1cH9vqJxxDnxtSHpp7": {
-    "wins": 1,
-    "last_seen": 1797663033.6622849,
-    "tokens": [
-      "SCLAUDE"
     ]
   }
 }
