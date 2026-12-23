@@ -152,5 +152,28 @@
       "sl"
     ],
     "opened_at": "2026-12-23 05:31"
+  },
+  {
+    "ca": "CyUCqup5nzXtQzV2i5SKa5ah7213WgUB3UFau2gEdudT",
+    "symbol": "PUMPC",
+    "dex": "RAYDIUM",
+    "strategy": "BALANCED_GEM",
+    "entry_price": 7.977e-05,
+    "invested_usd": 10.0,
+    "remaining_usd": 10.0,
+    "targets": {
+      "profile": "عملة متوسطة (أهداف متوازنة)",
+      "be_mult": 1.28,
+      "be_exit": 1.14,
+      "t1_mult": 1.75,
+      "t2_mult": 4.2,
+      "t3_mult": 15.0,
+      "sl_mult": 0.7
+    },
+    "source_wallets": [],
+    "status": "open",
+    "source": "auto_radar",
+    "alerted": [],
+    "opened_at": "2026-12-23 16:36"
   }
 ]
