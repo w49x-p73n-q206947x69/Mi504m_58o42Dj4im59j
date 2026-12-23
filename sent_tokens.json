@@ -18,5 +18,10 @@
     "symbol": "CHIPS",
     "price": 9.544e-05,
     "timestamp": 1798043176.3268082
+  },
+  "E4wBTD7sWMYS1NihTuFkpJsEb9rKW5BswfhvystVhjKQ": {
+    "symbol": "PLEDGY",
+    "price": 0.0001876,
+    "timestamp": 1798066889.3159144
   }
 }

@@ -229,5 +229,28 @@
       "sl"
     ],
     "opened_at": "2026-12-23 18:26"
+  },
+  {
+    "ca": "E4wBTD7sWMYS1NihTuFkpJsEb9rKW5BswfhvystVhjKQ",
+    "symbol": "PLEDGY",
+    "dex": "RAYDIUM",
+    "strategy": "BALANCED_GEM",
+    "entry_price": 0.0001876,
+    "invested_usd": 10.0,
+    "remaining_usd": 10.0,
+    "targets": {
+      "profile": "عملة كبيرة (جني سريع وحماية مشددة)",
+      "be_mult": 1.25,
+      "be_exit": 1.12,
+      "t1_mult": 1.6,
+      "t2_mult": 3.2,
+      "t3_mult": 8.0,
+      "sl_mult": 0.75
+    },
+    "source_wallets": [],
+    "status": "open",
+    "source": "auto_radar",
+    "alerted": [],
+    "opened_at": "2026-12-24 01:01"
   }
 ]
