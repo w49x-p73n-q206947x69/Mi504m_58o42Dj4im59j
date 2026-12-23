@@ -27,17 +27,6 @@
     "banned": true,
     "banned_until": 1798098315.7985046
   },
-  "E8gbt6FyXaBMqpFtrH2VaMKfKAepczysz3tmW3frbKwS": {
-    "label": "Whale_Ollie",
-    "wins": 1,
-    "roi_pct": 54.0,
-    "max_hit_pct": 54.0,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797556813.472927,
-    "banned": false,
-    "added_at": "2026-12-18 03:20"
-  },
   "8CCVz8zxovpSQPvQk9dfHzSQZe32gMWrZLpgvXoDMef1": {
     "label": "Whale_Groksia",
     "wins": 1,
