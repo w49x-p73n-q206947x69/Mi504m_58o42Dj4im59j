@@ -27,28 +27,6 @@
     "banned": true,
     "banned_until": 1798226738.1650128
   },
-  "4GdQwLJcsDh5RRb7LhsSpwvRSiDV2vYxTHp2xwAXAjyJ": {
-    "label": "Whale_CLANKER",
-    "wins": 1,
-    "roi_pct": 158.4,
-    "max_hit_pct": 158.4,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797625233.5491455,
-    "banned": false,
-    "added_at": "2026-12-18 22:20"
-  },
-  "EEQgJErwsmpEsmLC2n8mzEnvaFxXSRbxuvz3KRubmJ2y": {
-    "label": "Whale_CLANKER",
-    "wins": 1,
-    "roi_pct": 133.4,
-    "max_hit_pct": 133.4,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797625233.5491455,
-    "banned": false,
-    "added_at": "2026-12-18 22:21"
-  },
   "5KKsMxKP5TxyvXhCkEMHRVmsXKQopnTcit1eCrkfoZMr": {
     "banned": true,
     "banned_until": 1798230320.8795376
