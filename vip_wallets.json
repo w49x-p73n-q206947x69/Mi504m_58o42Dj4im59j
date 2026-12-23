@@ -23,28 +23,6 @@
     "banned": true,
     "banned_until": 1798173917.3594573
   },
-  "79y2SZQ3Hx1PVsjwriCdWJz6FCshPoU4aE7yqaETFMY6": {
-    "label": "Whale_ARUNIKA",
-    "wins": 1,
-    "roi_pct": 64.8,
-    "max_hit_pct": 64.8,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797571819.9028885,
-    "banned": false,
-    "added_at": "2026-12-18 07:30"
-  },
-  "GVTymkvzNrqCsRPRyhGwUx4zbgB4qZqfqPjZbbEukpQq": {
-    "label": "Whale_ARUNIKA",
-    "wins": 1,
-    "roi_pct": 133.4,
-    "max_hit_pct": 133.4,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797571819.9028885,
-    "banned": false,
-    "added_at": "2026-12-18 07:30"
-  },
   "EsCgbC87P4JuU4KHEDVBDGrAExBRKYe3a45c7cgKKuc9": {
     "label": "Whale_ARUNIKA",
     "wins": 1,
