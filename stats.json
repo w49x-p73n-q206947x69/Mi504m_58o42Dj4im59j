@@ -93,6 +93,19 @@
       "outcome": "win",
       "is_partial": true,
       "closed_at": "2026-12-23 16:45"
+    },
+    {
+      "symbol": "ZSOL",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 2.587e-05,
+      "exit": 2.615e-05,
+      "invested_usd": 10.0,
+      "net_usd": -0.09,
+      "net_pct": -0.92,
+      "outcome": "breakeven",
+      "is_partial": false,
+      "closed_at": "2026-12-23 17:30"
     }
   ]
 }
