@@ -1,4 +1,11 @@
 {
+  "FhAaMxv7CaqT25q1w2VVWxxzPbTJ99z4gN8CRBTpSeai": {
+    "wins": 1,
+    "last_seen": 1798061117.8919296,
+    "tokens": [
+      "ELONIUS"
+    ]
+  },
   "BiepjBspPLy16tjiH1ycbhHJ2TR2ZVjEiT6RX2bPaRgh": {
     "wins": 1,
     "last_seen": 1798059920.1854022,
@@ -550,13 +557,6 @@
     "last_seen": 1797855630.9161742,
     "tokens": [
       "POPCAT"
-    ]
-  },
-  "bQaPy4HRiboFZrJxKASzyqTcBogCFQgsAQ89VghSicH": {
-    "wins": 1,
-    "last_seen": 1797846619.264239,
-    "tokens": [
-      "MIRIN"
     ]
   }
 }
