@@ -1,4 +1,11 @@
 {
+  "HKx9veVVMp4wu9fUo6R38aqVMzQuFoAVt6wsSezxRxGN": {
+    "wins": 1,
+    "last_seen": 1798068931.413062,
+    "tokens": [
+      "GIVEMAS"
+    ]
+  },
   "H7Zf6EqzAqRBTv49HkTSnUnoJ1QnyPio7yLBwrG3gpYf": {
     "wins": 1,
     "last_seen": 1798062318.8401585,
@@ -550,13 +557,6 @@
     "last_seen": 1797873920.3693643,
     "tokens": [
       "BUBU"
-    ]
-  },
-  "AouS7LP3qVp3C11tF8S7QKMC8d4jfCEvM3Hm7s2hdEPR": {
-    "wins": 1,
-    "last_seen": 1797862218.663694,
-    "tokens": [
-      "Goonman"
     ]
   }
 }
