@@ -106,6 +106,19 @@
       "outcome": "breakeven",
       "is_partial": false,
       "closed_at": "2026-12-23 17:30"
+    },
+    {
+      "symbol": "PUMPC",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 7.977e-05,
+      "exit": 3.699e-05,
+      "invested_usd": 5.0,
+      "net_usd": -2.78,
+      "net_pct": -55.63,
+      "outcome": "loss",
+      "is_partial": false,
+      "closed_at": "2026-12-23 17:35"
     }
   ]
 }
