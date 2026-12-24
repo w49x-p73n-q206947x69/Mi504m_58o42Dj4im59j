@@ -132,6 +132,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-23 19:25"
+    },
+    {
+      "symbol": "PLEDGY",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 0.0001876,
+      "exit": 0.0001385,
+      "invested_usd": 10.0,
+      "net_usd": -2.82,
+      "net_pct": -28.17,
+      "outcome": "loss",
+      "is_partial": false,
+      "closed_at": "2026-12-24 02:05"
     }
   ]
 }
