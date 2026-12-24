@@ -1,9 +1,4 @@
 {
-  "Ab3uAro4WftNC3GZ5TAWFe8eZrRti5aSEawLswVkAvXZ": {
-    "symbol": "ZIP",
-    "price": 5.408e-05,
-    "timestamp": 1797996701.9730368
-  },
   "CyUCqup5nzXtQzV2i5SKa5ah7213WgUB3UFau2gEdudT": {
     "symbol": "PUMPC",
     "price": 7.977e-05,
@@ -16,8 +11,8 @@
   },
   "CmyodEwonNn6siTmLQ72dmRrSa9ekyLKF3ZfMaK8pVjE": {
     "symbol": "CHIPS",
-    "price": 9.544e-05,
-    "timestamp": 1798043176.3268082
+    "price": 0.0001123,
+    "timestamp": 1798087585.0476296
   },
   "E4wBTD7sWMYS1NihTuFkpJsEb9rKW5BswfhvystVhjKQ": {
     "symbol": "PLEDGY",
