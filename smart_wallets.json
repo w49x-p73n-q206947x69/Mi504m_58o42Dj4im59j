@@ -1,4 +1,11 @@
 {
+  "ByVJG9wf5rM9H6FKe32otdJtnBXCdpMQZWLP2pgaESHj": {
+    "wins": 1,
+    "last_seen": 1798103417.989718,
+    "tokens": [
+      "GOAT"
+    ]
+  },
   "FNi4k8TcEf5MxkAW1SLwVFYVS63Sou7HGsBpCMW1vyrv": {
     "wins": 1,
     "last_seen": 1798102229.594501,
@@ -550,13 +557,6 @@
     "last_seen": 1797878716.7947237,
     "tokens": [
       "CATMAS"
-    ]
-  },
-  "5MB8mxYm8phhWdQm7w8ADkTbe2QmDNfv2devCZnX3fMC": {
-    "wins": 1,
-    "last_seen": 1797878118.0765069,
-    "tokens": [
-      "SANTACHEESE"
     ]
   }
 }
