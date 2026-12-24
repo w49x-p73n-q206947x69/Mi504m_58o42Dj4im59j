@@ -1,4 +1,11 @@
 {
+  "AEAoNsB1d8aaNT52YXEAxz6jfmkHXdK7U5E62ZDdaMSz": {
+    "wins": 1,
+    "last_seen": 1798138822.3290248,
+    "tokens": [
+      "SA"
+    ]
+  },
   "F3Pj9QqPPxpFPzrqLHeLzxswchRiHpkU23XsVxkccfkF": {
     "wins": 1,
     "last_seen": 1798138517.7313032,
@@ -550,13 +557,6 @@
     "last_seen": 1797887420.5032907,
     "tokens": [
       "CATEMAS"
-    ]
-  },
-  "W4WkFnKnt2Sfd6es3y7NJMjBopGJpN1ZWZaxYWAYd74": {
-    "wins": 1,
-    "last_seen": 1797885917.8524659,
-    "tokens": [
-      "CC"
     ]
   }
 }
