@@ -1,14 +1,4 @@
 {
-  "CyUCqup5nzXtQzV2i5SKa5ah7213WgUB3UFau2gEdudT": {
-    "symbol": "PUMPC",
-    "price": 7.977e-05,
-    "timestamp": 1798036588.9165845
-  },
-  "7AfYZmna8J2CoMWd56ZDiNWZU9V8Q12zePBTbq4YZSoL": {
-    "symbol": "ZSOL",
-    "price": 2.587e-05,
-    "timestamp": 1798038666.5250926
-  },
   "CmyodEwonNn6siTmLQ72dmRrSa9ekyLKF3ZfMaK8pVjE": {
     "symbol": "CHIPS",
     "price": 0.0001123,
@@ -33,5 +23,10 @@
     "symbol": "BIT",
     "price": 0.0001092,
     "timestamp": 1798121219.8263648
+  },
+  "BHpznM3keSTmC7KvQCRxYGhVMqV7NXcBfriMWouuARNx": {
+    "symbol": "RAIL",
+    "price": 4.32e-05,
+    "timestamp": 1798136504.7945316
   }
 }
