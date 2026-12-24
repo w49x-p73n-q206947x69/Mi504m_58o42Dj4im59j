@@ -1,4 +1,11 @@
 {
+  "GYTQfmG8tMzNa8w3JfWBgLVhNXjjAm2SqydfG7xzmqV4": {
+    "wins": 1,
+    "last_seen": 1798078219.3544233,
+    "tokens": [
+      "ZOLC"
+    ]
+  },
   "HKx9veVVMp4wu9fUo6R38aqVMzQuFoAVt6wsSezxRxGN": {
     "wins": 1,
     "last_seen": 1798068931.413062,
@@ -550,13 +557,6 @@
     "last_seen": 1797878118.0765069,
     "tokens": [
       "SANTACHEESE"
-    ]
-  },
-  "6QsZaCw758K9umuzYS6x6Z1HEQiwv64ikG4mk22FPRE4": {
-    "wins": 1,
-    "last_seen": 1797873920.3693643,
-    "tokens": [
-      "BUBU"
     ]
   }
 }
