@@ -236,6 +236,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-24 20:45"
+    },
+    {
+      "symbol": "SEALX",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 5.251e-05,
+      "exit": 3.151e-05,
+      "invested_usd": 10.0,
+      "net_usd": -4.2,
+      "net_pct": -41.99,
+      "outcome": "loss",
+      "is_partial": false,
+      "closed_at": "2026-12-24 21:15"
     }
   ]
 }
