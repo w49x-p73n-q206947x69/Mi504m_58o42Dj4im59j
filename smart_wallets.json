@@ -1,4 +1,11 @@
 {
+  "F3Pj9QqPPxpFPzrqLHeLzxswchRiHpkU23XsVxkccfkF": {
+    "wins": 1,
+    "last_seen": 1798138517.7313032,
+    "tokens": [
+      "SA"
+    ]
+  },
   "H641QgmctKopK1f9UxEkggL1Cu7xgmy5JpQRwYDNWtkn": {
     "wins": 1,
     "last_seen": 1798137922.0645666,
@@ -548,13 +555,6 @@
   "W4WkFnKnt2Sfd6es3y7NJMjBopGJpN1ZWZaxYWAYd74": {
     "wins": 1,
     "last_seen": 1797885917.8524659,
-    "tokens": [
-      "CC"
-    ]
-  },
-  "7vFHt1c7h917Yb9RjUPi5bcLtRAGcVxtnWgME6hmUvea": {
-    "wins": 1,
-    "last_seen": 1797883822.7395253,
     "tokens": [
       "CC"
     ]
