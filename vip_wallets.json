@@ -401,5 +401,16 @@
   "Z8G5Kb4bRdTfzmBvJ6FGjQWyfSaReb5UXpN4vTdq3oz": {
     "banned": true,
     "banned_until": 1798705217.6496747
+  },
+  "FNi4k8TcEf5MxkAW1SLwVFYVS63Sou7HGsBpCMW1vyrv": {
+    "label": "Whale_GOAT",
+    "wins": 1,
+    "roi_pct": 56.3,
+    "max_hit_pct": 56.3,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798105518.0371063,
+    "banned": false,
+    "added_at": "2026-12-24 11:45"
   }
 }
