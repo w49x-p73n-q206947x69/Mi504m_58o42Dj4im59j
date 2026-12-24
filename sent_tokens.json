@@ -28,5 +28,10 @@
     "symbol": "COVID-19",
     "price": 3.309e-05,
     "timestamp": 1798113361.644859
+  },
+  "569Km53Gy6mgr5fvDAfFJS7WP2gnk6C5df1LzB92Dbit": {
+    "symbol": "BIT",
+    "price": 0.0001092,
+    "timestamp": 1798121219.8263648
   }
 }
