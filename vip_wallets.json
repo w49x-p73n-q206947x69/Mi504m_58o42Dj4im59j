@@ -382,5 +382,16 @@
   "BqWhXT1EB6V8qPrBQqohPEPmAnFiP2Dy9UsA1cMQB3CR": {
     "banned": true,
     "banned_until": 1798688116.5977519
+  },
+  "GYTQfmG8tMzNa8w3JfWBgLVhNXjjAm2SqydfG7xzmqV4": {
+    "label": "Whale_ZOLC",
+    "wins": 1,
+    "roi_pct": 45.7,
+    "max_hit_pct": 45.7,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798089021.116147,
+    "banned": false,
+    "added_at": "2026-12-24 07:10"
   }
 }
