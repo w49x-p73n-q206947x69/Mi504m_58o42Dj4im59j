@@ -33,5 +33,10 @@
     "symbol": "SEALX",
     "price": 5.251e-05,
     "timestamp": 1798139612.3628771
+  },
+  "4qz4JjW7zv8mr1PT3o7szqSce72gFz8vuAaZMBQstack": {
+    "symbol": "STACK",
+    "price": 3.356e-05,
+    "timestamp": 1798154166.2747242
   }
 }
