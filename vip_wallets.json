@@ -31,17 +31,6 @@
     "banned": true,
     "banned_until": 1798232420.618458
   },
-  "9UGVfgjRWyP4tSwq9inUHnHPND2GEm9xWps2nvuYxMcr": {
-    "label": "Whale_Monktopuna",
-    "wins": 1,
-    "roi_pct": 78.6,
-    "max_hit_pct": 78.6,
-    "manual": false,
-    "consecutive_losses": 1,
-    "last_active": 1797649517.2706747,
-    "banned": false,
-    "added_at": "2026-12-19 05:05"
-  },
   "8Tuw9bB23iCzvhWHXz5qES82WSUewvZHwceBQPBMPkZq": {
     "banned": true,
     "banned_until": 1798260319.4707887
