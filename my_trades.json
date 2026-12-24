@@ -330,5 +330,28 @@
       "sl"
     ],
     "opened_at": "2026-12-24 07:21"
+  },
+  {
+    "ca": "5SDYdKvwLPk3ghcVqjr94S9otATHTYa9KcdmexonXLdg",
+    "symbol": "COVID-19",
+    "dex": "PUMPSWAP",
+    "strategy": "BALANCED_GEM",
+    "entry_price": 3.309e-05,
+    "invested_usd": 10.0,
+    "remaining_usd": 10.0,
+    "targets": {
+      "profile": "عملة صغيرة / صيد حوت (أهداف طموحة)",
+      "be_mult": 1.32,
+      "be_exit": 1.15,
+      "t1_mult": 1.9,
+      "t2_mult": 5.5,
+      "t3_mult": 25.0,
+      "sl_mult": 0.64
+    },
+    "source_wallets": [],
+    "status": "open",
+    "source": "auto_radar",
+    "alerted": [],
+    "opened_at": "2026-12-24 13:56"
   }
 ]
