@@ -223,6 +223,19 @@
       "outcome": "win",
       "is_partial": false,
       "closed_at": "2026-12-24 19:20"
+    },
+    {
+      "symbol": "RAIL",
+      "dex": "METEORA",
+      "strategy": "BALANCED_GEM",
+      "entry": 4.32e-05,
+      "exit": 2.976e-05,
+      "invested_usd": 10.0,
+      "net_usd": -3.31,
+      "net_pct": -33.11,
+      "outcome": "loss",
+      "is_partial": false,
+      "closed_at": "2026-12-24 20:45"
     }
   ]
 }
