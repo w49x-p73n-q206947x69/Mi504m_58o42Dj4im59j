@@ -210,6 +210,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-24 16:45"
+    },
+    {
+      "symbol": "COVID-19",
+      "dex": "PUMPSWAP",
+      "strategy": "BALANCED_GEM",
+      "entry": 3.309e-05,
+      "exit": 3.625e-05,
+      "invested_usd": 10.0,
+      "net_usd": 0.76,
+      "net_pct": 7.55,
+      "outcome": "win",
+      "is_partial": false,
+      "closed_at": "2026-12-24 19:20"
     }
   ]
 }
