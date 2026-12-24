@@ -1,4 +1,11 @@
 {
+  "2qJ1KQN8m9PCow1ti6QAs75gH8F4KsFeaHApF5P6x2Bj": {
+    "wins": 1,
+    "last_seen": 1798124118.2408595,
+    "tokens": [
+      "BIT"
+    ]
+  },
   "ByVJG9wf5rM9H6FKe32otdJtnBXCdpMQZWLP2pgaESHj": {
     "wins": 1,
     "last_seen": 1798103417.989718,
@@ -550,13 +557,6 @@
     "last_seen": 1797879318.863433,
     "tokens": [
       "SANTACHEESE"
-    ]
-  },
-  "29um5c3SaFc9zrMFYsGJi3GFFbCDsHvXKrDwcGK6P7CW": {
-    "wins": 1,
-    "last_seen": 1797878716.7947237,
-    "tokens": [
-      "CATMAS"
     ]
   }
 }
