@@ -28,5 +28,10 @@
     "symbol": "RAIL",
     "price": 4.32e-05,
     "timestamp": 1798136504.7945316
+  },
+  "7yHvbLxa4NMpifPty4MKmJH78nkuTnKdUry9PfponvSu": {
+    "symbol": "SEALX",
+    "price": 5.251e-05,
+    "timestamp": 1798139612.3628771
   }
 }

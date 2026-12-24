@@ -1,4 +1,11 @@
 {
+  "9RmZx6AS4pXtVof2DSwjdUUuR3vKUDRjuJc8eCvTzQL2": {
+    "wins": 1,
+    "last_seen": 1798139419.8851814,
+    "tokens": [
+      "SA"
+    ]
+  },
   "ABf69itAkDXGnFXUvspRCEZ1HVjF8y6FahcaCfzbJZsK": {
     "wins": 1,
     "last_seen": 1798139118.6466184,
@@ -550,13 +557,6 @@
     "last_seen": 1797887721.6718948,
     "tokens": [
       "PEPEC"
-    ]
-  },
-  "6615qutGP94kURy3LXkSwYAHL9vVkTYTr9yLqmGKdU7A": {
-    "wins": 1,
-    "last_seen": 1797887420.5032907,
-    "tokens": [
-      "CATEMAS"
     ]
   }
 }
