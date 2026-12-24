@@ -184,6 +184,19 @@
       "outcome": "breakeven",
       "is_partial": false,
       "closed_at": "2026-12-24 09:45"
+    },
+    {
+      "symbol": "BIT",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 0.0001092,
+      "exit": 5.998e-05,
+      "invested_usd": 10.0,
+      "net_usd": -4.71,
+      "net_pct": -47.07,
+      "outcome": "loss",
+      "is_partial": false,
+      "closed_at": "2026-12-24 16:25"
     }
   ]
 }
