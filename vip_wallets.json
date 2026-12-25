@@ -59,17 +59,6 @@
     "banned": true,
     "banned_until": 1798377317.456721
   },
-  "6k5txvs67YHdcWeTF4zeKCFGbwFZ3aHi6wVFsJqLKYnR": {
-    "label": "Whale_KISS",
-    "wins": 1,
-    "roi_pct": 51.2,
-    "max_hit_pct": 51.2,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797793521.4445148,
-    "banned": false,
-    "added_at": "2026-12-20 21:05"
-  },
   "ECTWiaD7ZfRtJB4JYp9oZ3tAyath6x5Xnhx7GKARrkBd": {
     "banned": true,
     "banned_until": 1798398617.6749773
