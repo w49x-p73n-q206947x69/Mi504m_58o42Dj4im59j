@@ -275,6 +275,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-25 14:15"
+    },
+    {
+      "symbol": "REPL",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 0.0001153,
+      "exit": 0.0001221,
+      "invested_usd": 10.0,
+      "net_usd": 0.39,
+      "net_pct": 3.9,
+      "outcome": "win",
+      "is_partial": false,
+      "closed_at": "2026-12-25 17:55"
     }
   ]
 }
