@@ -1,29 +1,4 @@
 {
-  "CmyodEwonNn6siTmLQ72dmRrSa9ekyLKF3ZfMaK8pVjE": {
-    "symbol": "CHIPS",
-    "price": 0.0001123,
-    "timestamp": 1798087585.0476296
-  },
-  "E4wBTD7sWMYS1NihTuFkpJsEb9rKW5BswfhvystVhjKQ": {
-    "symbol": "PLEDGY",
-    "price": 0.0001595,
-    "timestamp": 1798118499.643805
-  },
-  "GZjEvTYqkYjCEHqFiv4qRkq35GxnMBhYTx4FALhfkzHn": {
-    "symbol": "MANLETS",
-    "price": 2.859e-05,
-    "timestamp": 1798071166.4407356
-  },
-  "5SDYdKvwLPk3ghcVqjr94S9otATHTYa9KcdmexonXLdg": {
-    "symbol": "COVID-19",
-    "price": 3.309e-05,
-    "timestamp": 1798113361.644859
-  },
-  "569Km53Gy6mgr5fvDAfFJS7WP2gnk6C5df1LzB92Dbit": {
-    "symbol": "BIT",
-    "price": 0.0001092,
-    "timestamp": 1798121219.8263648
-  },
   "BHpznM3keSTmC7KvQCRxYGhVMqV7NXcBfriMWouuARNx": {
     "symbol": "RAIL",
     "price": 4.32e-05,
@@ -38,5 +13,10 @@
     "symbol": "STACK",
     "price": 3.356e-05,
     "timestamp": 1798154166.2747242
+  },
+  "EFVFJzM2WsjzXim2gQmXsmS6T7H8tu8uA3LdeRCSREPL": {
+    "symbol": "REPL",
+    "price": 0.0001153,
+    "timestamp": 1798210267.4647484
   }
 }
