@@ -1,4 +1,11 @@
 {
+  "5xLBZHpbkyDS2SZC7eyv1tTGUotW4XUSqbRxUWi19413": {
+    "wins": 1,
+    "last_seen": 1798187736.21751,
+    "tokens": [
+      "DSI"
+    ]
+  },
   "B2o1qgUqNfuPXtCfqzLSevncGweWmVic9BZHX49Fd7ty": {
     "wins": 1,
     "last_seen": 1798187417.527833,
@@ -550,13 +557,6 @@
     "last_seen": 1797898220.2506926,
     "tokens": [
       "CLANKER"
-    ]
-  },
-  "oQBzTtHeUftWghNG3nxJ5xSKoRutv2acjQSTrVskJ1x": {
-    "wins": 1,
-    "last_seen": 1797896116.298628,
-    "tokens": [
-      "StonksC"
     ]
   }
 }
