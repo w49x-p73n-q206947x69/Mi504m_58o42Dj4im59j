@@ -545,7 +545,7 @@
     "strategy": "VIP_WHALE",
     "entry_price": 3.027e-05,
     "invested_usd": 10.0,
-    "remaining_usd": 10.0,
+    "remaining_usd": 0.0,
     "targets": {
       "profile": "عملة صغيرة / صيد حوت (أهداف طموحة)",
       "be_mult": 1.32,
@@ -558,9 +558,11 @@
     "source_wallets": [
       "7j7FuaVaKaB5XLvme88XQ6TEaMgF1mvZ7namW6ifQVpU"
     ],
-    "status": "open",
+    "status": "closed",
     "source": "auto_radar",
-    "alerted": [],
+    "alerted": [
+      "sl"
+    ],
     "opened_at": "2026-12-25 20:16"
   }
 ]

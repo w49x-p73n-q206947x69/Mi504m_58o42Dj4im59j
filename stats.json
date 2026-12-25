@@ -301,6 +301,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-25 18:55"
+    },
+    {
+      "symbol": "UNOBI",
+      "dex": "RAYDIUM",
+      "strategy": "VIP_WHALE",
+      "entry": 3.027e-05,
+      "exit": 1.886e-05,
+      "invested_usd": 10.0,
+      "net_usd": -3.97,
+      "net_pct": -39.69,
+      "outcome": "loss",
+      "is_partial": false,
+      "closed_at": "2026-12-25 20:25"
     }
   ]
 }
