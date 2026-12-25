@@ -366,5 +366,16 @@
     "last_active": 1798220720.567264,
     "banned": false,
     "added_at": "2026-12-25 19:45"
+  },
+  "7GKrpwUwo41vXt5foyfXwnuAvtSwvt8UuYurfQV6zo4m": {
+    "label": "Whale_TRANSPARENCY",
+    "wins": 1,
+    "roi_pct": 1625.5,
+    "max_hit_pct": 1625.5,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798233915.8529556,
+    "banned": false,
+    "added_at": "2026-12-25 23:25"
   }
 }
