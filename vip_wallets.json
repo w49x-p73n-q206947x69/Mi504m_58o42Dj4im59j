@@ -377,5 +377,16 @@
     "last_active": 1798238716.3113577,
     "banned": false,
     "added_at": "2026-12-26 00:45"
+  },
+  "GpMDMbFbL7bohBHysaYZjSmCmXEumTRyiDMrDk9X5uHa": {
+    "label": "Whale_2027",
+    "wins": 1,
+    "roi_pct": 99.2,
+    "max_hit_pct": 99.2,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798239923.5458553,
+    "banned": false,
+    "added_at": "2026-12-26 01:05"
   }
 }
