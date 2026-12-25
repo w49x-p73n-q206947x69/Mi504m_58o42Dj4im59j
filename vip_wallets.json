@@ -377,5 +377,16 @@
     "last_active": 1798233915.8529556,
     "banned": false,
     "added_at": "2026-12-25 23:25"
+  },
+  "GPAR4xSLEfpVN2e1bj55xM3b7utBL984CELgSicEdiy": {
+    "label": "Whale_SKYNETCAT",
+    "wins": 1,
+    "roi_pct": 105.7,
+    "max_hit_pct": 105.7,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798238716.3113577,
+    "banned": false,
+    "added_at": "2026-12-26 00:45"
   }
 }
