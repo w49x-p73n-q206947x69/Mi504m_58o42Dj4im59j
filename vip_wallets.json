@@ -386,5 +386,16 @@
   "DtTBBZGGNg9YQysuBp7DBc1vLWaCegXs1Ty5NwCv8yZc": {
     "banned": true,
     "banned_until": 1798804216.2094505
+  },
+  "B2o1qgUqNfuPXtCfqzLSevncGweWmVic9BZHX49Fd7ty": {
+    "label": "Whale_DSI",
+    "wins": 1,
+    "roi_pct": 102.7,
+    "max_hit_pct": 102.7,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798201514.8766768,
+    "banned": false,
+    "added_at": "2026-12-25 14:25"
   }
 }
