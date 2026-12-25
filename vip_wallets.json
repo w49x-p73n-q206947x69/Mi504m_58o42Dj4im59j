@@ -384,5 +384,16 @@
   "HbNS4pnGKP5JZPpff3nFQPsWidazbpTTjMHibTA4JaCR": {
     "banned": true,
     "banned_until": 1798780820.1799102
+  },
+  "ArnJ3mRXtY2Nz1ciGNBNo4t6goHEk8kkTdZpjPuNaxoH": {
+    "label": "Whale_67MAS",
+    "wins": 1,
+    "roi_pct": 159.8,
+    "max_hit_pct": 159.8,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798176922.8036587,
+    "banned": false,
+    "added_at": "2026-12-25 07:35"
   }
 }
