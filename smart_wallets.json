@@ -1,4 +1,11 @@
 {
+  "4zPB9H4VAUaJZSUAiBU27DwCU5BVfFmnFrpqGYU34Vzx": {
+    "wins": 1,
+    "last_seen": 1798189819.213879,
+    "tokens": [
+      "DSI"
+    ]
+  },
   "5xLBZHpbkyDS2SZC7eyv1tTGUotW4XUSqbRxUWi19413": {
     "wins": 1,
     "last_seen": 1798187736.21751,
@@ -550,13 +557,6 @@
     "last_seen": 1797908716.1563418,
     "tokens": [
       "stan"
-    ]
-  },
-  "7P1sVxGzhPyS6yemPSiMmcLVbo3jMEQrSyPi7tXDbomu": {
-    "wins": 1,
-    "last_seen": 1797898220.2506926,
-    "tokens": [
-      "CLANKER"
     ]
   }
 }
