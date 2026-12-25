@@ -510,5 +510,30 @@
       "sl"
     ],
     "opened_at": "2026-12-25 16:51"
+  },
+  {
+    "ca": "FYtmzgvspFbjPYXcgZWcX8wnh75jUt9i6zaMK3Gwpump",
+    "symbol": "FUKU",
+    "dex": "PUMPSWAP",
+    "strategy": "VIP_WHALE",
+    "entry_price": 2.53e-05,
+    "invested_usd": 10.0,
+    "remaining_usd": 10.0,
+    "targets": {
+      "profile": "عملة صغيرة / صيد حوت (أهداف طموحة)",
+      "be_mult": 1.32,
+      "be_exit": 1.15,
+      "t1_mult": 1.9,
+      "t2_mult": 5.5,
+      "t3_mult": 25.0,
+      "sl_mult": 0.64
+    },
+    "source_wallets": [
+      "728HdT6ME7V8xYqiKzXurEefKeZWFRNHtMmge3gddgGG"
+    ],
+    "status": "open",
+    "source": "auto_radar",
+    "alerted": [],
+    "opened_at": "2026-12-25 18:37"
   }
 ]

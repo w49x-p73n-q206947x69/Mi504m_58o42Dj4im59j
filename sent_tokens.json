@@ -18,5 +18,10 @@
     "symbol": "REPL",
     "price": 0.0001153,
     "timestamp": 1798210267.4647484
+  },
+  "FYtmzgvspFbjPYXcgZWcX8wnh75jUt9i6zaMK3Gwpump": {
+    "symbol": "FUKU",
+    "price": 2.53e-05,
+    "timestamp": 1798216664.3056915
   }
 }
