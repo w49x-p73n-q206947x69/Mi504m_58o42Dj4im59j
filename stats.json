@@ -249,6 +249,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-24 21:15"
+    },
+    {
+      "symbol": "STACK (الهدف 1)",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 3.356e-05,
+      "exit": 7.197e-05,
+      "invested_usd": 5.0,
+      "net_usd": 5.62,
+      "net_pct": 112.45,
+      "outcome": "win",
+      "is_partial": true,
+      "closed_at": "2026-12-25 02:00"
     }
   ]
 }
