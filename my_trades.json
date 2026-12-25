@@ -465,7 +465,7 @@
     "strategy": "BALANCED_GEM",
     "entry_price": 3.356e-05,
     "invested_usd": 10.0,
-    "remaining_usd": 5.0,
+    "remaining_usd": 0.0,
     "targets": {
       "profile": "عملة صغيرة / صيد حوت (أهداف طموحة)",
       "be_mult": 1.32,
@@ -476,11 +476,12 @@
       "sl_mult": 0.64
     },
     "source_wallets": [],
-    "status": "open",
+    "status": "closed",
     "source": "auto_radar",
     "alerted": [
       "be_armed",
-      "t1"
+      "t1",
+      "sl"
     ],
     "opened_at": "2026-12-25 01:16"
   }
