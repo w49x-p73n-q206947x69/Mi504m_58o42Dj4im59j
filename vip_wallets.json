@@ -59,17 +59,6 @@
     "banned": true,
     "banned_until": 1798341621.4428773
   },
-  "6sF5zCbWCAUSZbMGGG1Gb8S85ds3gCxzo8uDzMrw5hwx": {
-    "label": "Whale_WAVE",
-    "wins": 1,
-    "roi_pct": 55.1,
-    "max_hit_pct": 55.1,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797746422.331984,
-    "banned": false,
-    "added_at": "2026-12-20 08:00"
-  },
   "8HsWLPiN96TfazTd15hAWJ7nsUXSJzCG4ZyLPJuQZrzX": {
     "label": "Whale_WAVE",
     "wins": 1,
