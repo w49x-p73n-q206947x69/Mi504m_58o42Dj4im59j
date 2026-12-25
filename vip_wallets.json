@@ -55,17 +55,6 @@
     "banned": true,
     "banned_until": 1798398617.6749773
   },
-  "F4FKpJpfPGij4ApdPwxqnsc2hU56SE4bfLUwSqbX9aj5": {
-    "label": "Whale_RUNES",
-    "wins": 1,
-    "roi_pct": 301.5,
-    "max_hit_pct": 301.5,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797798924.4501626,
-    "banned": false,
-    "added_at": "2026-12-20 22:35"
-  },
   "GynGzLxJbiymVKFK3Ba4UUtYFTkAYW6Ht8yCNh4Gnv7T": {
     "banned": true,
     "banned_until": 1798404918.185491
