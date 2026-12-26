@@ -18,5 +18,10 @@
     "symbol": "GENESIS",
     "price": 2.81e-05,
     "timestamp": 1798245372.2278209
+  },
+  "G1YHssBEgqtFhnx2NwRdevXkLeAsqVtMz88uGaaKpump": {
+    "symbol": "Fuku ",
+    "price": 3.037e-05,
+    "timestamp": 1798280771.5058146
   }
 }
