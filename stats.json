@@ -366,6 +366,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-26 17:40"
+    },
+    {
+      "symbol": "FORK",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 9.242e-05,
+      "exit": 5.581e-05,
+      "invested_usd": 10.0,
+      "net_usd": -4.16,
+      "net_pct": -41.61,
+      "outcome": "loss",
+      "is_partial": false,
+      "closed_at": "2026-12-27 00:35"
     }
   ]
 }
