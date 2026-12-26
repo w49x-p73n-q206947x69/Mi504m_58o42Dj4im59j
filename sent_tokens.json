@@ -1,9 +1,4 @@
 {
-  "EFVFJzM2WsjzXim2gQmXsmS6T7H8tu8uA3LdeRCSREPL": {
-    "symbol": "REPL",
-    "price": 0.0001153,
-    "timestamp": 1798210267.4647484
-  },
   "FYtmzgvspFbjPYXcgZWcX8wnh75jUt9i6zaMK3Gwpump": {
     "symbol": "FUKU",
     "price": 2.53e-05,
@@ -28,5 +23,10 @@
     "symbol": "GROK",
     "price": 2.624e-05,
     "timestamp": 1798283775.613957
+  },
+  "AHAsanvQ4MmWPKdTpiY3rCRPU7JejMfC3SFeqZCAtech": {
+    "symbol": "INFR",
+    "price": 0.0001256,
+    "timestamp": 1798298282.8090537
   }
 }
