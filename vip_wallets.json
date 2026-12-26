@@ -392,5 +392,16 @@
   "FJeWS8DCYAJSTWAB42zXnL3YrKaumt2qZnNXJqgLC4v4": {
     "banned": true,
     "banned_until": 1798848920.1075702
+  },
+  "5WTXjMMdoqyBFHuj7DZ5yXNcBj8pBHuxUYjZkXabvvHv": {
+    "label": "Whale_ARRAKEEN",
+    "wins": 1,
+    "roi_pct": 168.1,
+    "max_hit_pct": 306.5,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798260021.601604,
+    "banned": false,
+    "added_at": "2026-12-26 06:40"
   }
 }
