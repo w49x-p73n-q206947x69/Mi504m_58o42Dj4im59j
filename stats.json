@@ -314,6 +314,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-25 20:25"
+    },
+    {
+      "symbol": "GENESIS",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 2.81e-05,
+      "exit": 1.729e-05,
+      "invested_usd": 10.0,
+      "net_usd": -4.05,
+      "net_pct": -40.47,
+      "outcome": "loss",
+      "is_partial": false,
+      "closed_at": "2026-12-26 03:00"
     }
   ]
 }
