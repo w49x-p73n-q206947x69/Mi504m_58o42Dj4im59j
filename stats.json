@@ -353,6 +353,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-26 16:40"
+    },
+    {
+      "symbol": "INFR",
+      "dex": "METEORA",
+      "strategy": "BALANCED_GEM",
+      "entry": 0.0001256,
+      "exit": 8.415e-05,
+      "invested_usd": 10.0,
+      "net_usd": -3.5,
+      "net_pct": -35.0,
+      "outcome": "loss",
+      "is_partial": false,
+      "closed_at": "2026-12-26 17:40"
     }
   ]
 }
