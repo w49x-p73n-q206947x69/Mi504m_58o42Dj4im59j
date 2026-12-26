@@ -1,19 +1,4 @@
 {
-  "BHpznM3keSTmC7KvQCRxYGhVMqV7NXcBfriMWouuARNx": {
-    "symbol": "RAIL",
-    "price": 4.32e-05,
-    "timestamp": 1798136504.7945316
-  },
-  "7yHvbLxa4NMpifPty4MKmJH78nkuTnKdUry9PfponvSu": {
-    "symbol": "SEALX",
-    "price": 5.251e-05,
-    "timestamp": 1798139612.3628771
-  },
-  "4qz4JjW7zv8mr1PT3o7szqSce72gFz8vuAaZMBQstack": {
-    "symbol": "STACK",
-    "price": 3.356e-05,
-    "timestamp": 1798154166.2747242
-  },
   "EFVFJzM2WsjzXim2gQmXsmS6T7H8tu8uA3LdeRCSREPL": {
     "symbol": "REPL",
     "price": 0.0001153,
@@ -28,5 +13,10 @@
     "symbol": "UNOBI",
     "price": 3.027e-05,
     "timestamp": 1798222579.256298
+  },
+  "HFM7vTd3u9C1VXtJ9NgtPjmmsoJqmbbQhrUx5DKFpvde": {
+    "symbol": "GENESIS",
+    "price": 2.81e-05,
+    "timestamp": 1798245372.2278209
   }
 }
