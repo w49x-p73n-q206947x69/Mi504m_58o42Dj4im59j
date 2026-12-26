@@ -340,6 +340,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-26 13:45"
+    },
+    {
+      "symbol": "Fuku ",
+      "dex": "PUMPSWAP",
+      "strategy": "BALANCED_GEM",
+      "entry": 3.037e-05,
+      "exit": 1.782e-05,
+      "invested_usd": 10.0,
+      "net_usd": -4.33,
+      "net_pct": -43.32,
+      "outcome": "loss",
+      "is_partial": false,
+      "closed_at": "2026-12-26 16:40"
     }
   ]
 }
