@@ -59,17 +59,6 @@
     "banned": true,
     "banned_until": 1798414223.2133172
   },
-  "ECYtm6NsZFKM6vhfa5FLKBPKr76YZuG3sJTxnaXnw5Xn": {
-    "label": "Whale_Hoppy",
-    "wins": 1,
-    "roi_pct": 42.4,
-    "max_hit_pct": 42.4,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1797811221.9844575,
-    "banned": false,
-    "added_at": "2026-12-21 02:00"
-  },
   "7VVn7RyRCWmskSC43oPCBtjgrGVmnemhNRLfqak7WHKw": {
     "banned": true,
     "banned_until": 1798438815.8103883
