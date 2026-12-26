@@ -1,4 +1,39 @@
 {
+  "AEXgH2mZsFadjsV1cdHWjU8GGHrS5SVKMcfW3CK2u4qo": {
+    "wins": 1,
+    "last_seen": 1798320915.6329987,
+    "tokens": [
+      "ZAPP"
+    ]
+  },
+  "CmZaZXygHGt1HdtuXGeG5HYxJNzSAJz9ung1yaFKULgZ": {
+    "wins": 1,
+    "last_seen": 1798320915.6329987,
+    "tokens": [
+      "ZAPP"
+    ]
+  },
+  "AevHUi1rkAsi6kFZ7rnw6ZzrJ4U8rf3GCVhvAFCFeFFU": {
+    "wins": 1,
+    "last_seen": 1798320915.6329987,
+    "tokens": [
+      "ZAPP"
+    ]
+  },
+  "3mgNFZJzG2YC8XWG2gK9rErhKGQWmZq2ntFyuQTnM8Ei": {
+    "wins": 1,
+    "last_seen": 1798320915.6329987,
+    "tokens": [
+      "ZAPP"
+    ]
+  },
+  "9VzktfQNT4CHJtdNoALYZYDRbVcjVvz7fvtBUNevuh9q": {
+    "wins": 1,
+    "last_seen": 1798320915.6329987,
+    "tokens": [
+      "ZAPP"
+    ]
+  },
   "EHwVZHVdnbH52cCN6oJQdjHsV2ySD31phUjSa7cMKwFJ": {
     "wins": 1,
     "last_seen": 1798294221.837314,
@@ -522,34 +557,6 @@
     "last_seen": 1798025716.6815596,
     "tokens": [
       "ROKKO"
-    ]
-  },
-  "8ReMProQz51AuLeq3oEADk6wFzNffRuKrymwN1H34A8U": {
-    "wins": 1,
-    "last_seen": 1797991818.711187,
-    "tokens": [
-      "ZECC"
-    ]
-  },
-  "8mbv5NdYoTtDWKB7GcPpaHSXErtec3juDnGLvREUvPoq": {
-    "wins": 1,
-    "last_seen": 1797990919.827116,
-    "tokens": [
-      "Blizzard"
-    ]
-  },
-  "8HGydJu7B95mkRy7B5pyakgYVs87fPmSRbvMhGCf5pxJ": {
-    "wins": 1,
-    "last_seen": 1797973817.8707788,
-    "tokens": [
-      "Grumpy"
-    ]
-  },
-  "9SoDrhj8a3qau1gELbkYd3vGjD2gxBC5heGbZoKLZXag": {
-    "wins": 1,
-    "last_seen": 1797973817.8707788,
-    "tokens": [
-      "Grumpy"
     ]
   }
 }
