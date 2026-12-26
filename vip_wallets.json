@@ -418,5 +418,16 @@
   "81PZvvSBWzarvUKTy93e3xnb9YN7bKehVuLv4R8T8PPv": {
     "banned": true,
     "banned_until": 1798876217.1708555
+  },
+  "AM1ksSyoYnpDhDEPjWry6tKGQ8KKyQhECKXqzgE5X8sr": {
+    "label": "Whale_CC",
+    "wins": 1,
+    "roi_pct": 207.8,
+    "max_hit_pct": 207.8,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798274133.617943,
+    "banned": false,
+    "added_at": "2026-12-26 10:35"
   }
 }
