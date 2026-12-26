@@ -1,4 +1,18 @@
 {
+  "F4Kkgt889UoSApef8ZbB1zbsS76yQHFkdjAit6ycevUV": {
+    "wins": 1,
+    "last_seen": 1798273215.7918112,
+    "tokens": [
+      "CC"
+    ]
+  },
+  "ES8Pw2CTPsoBCv4GE3pkBEa5rbFahQSF4hyRYHmRqrs7": {
+    "wins": 1,
+    "last_seen": 1798273215.7918112,
+    "tokens": [
+      "CC"
+    ]
+  },
   "3khjzx9KE5qzC2DnAt6m8peNk5gH8aCEYy2cDbyy2iYu": {
     "wins": 1,
     "last_seen": 1798264215.2913377,
@@ -543,13 +557,6 @@
     "last_seen": 1797973542.2897456,
     "tokens": [
       "Grumpy"
-    ]
-  },
-  "EzCtEXt9KCwYE5fyYYb4sNEBxxUJ6UqYjjyZK9VAXcJy": {
-    "wins": 1,
-    "last_seen": 1797950118.7087452,
-    "tokens": [
-      "KESTREL"
     ]
   }
 }
