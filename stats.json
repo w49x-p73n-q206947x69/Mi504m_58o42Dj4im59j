@@ -327,6 +327,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-26 03:00"
+    },
+    {
+      "symbol": "GROK",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 2.624e-05,
+      "exit": 1.433e-05,
+      "invested_usd": 10.0,
+      "net_usd": -4.74,
+      "net_pct": -47.39,
+      "outcome": "loss",
+      "is_partial": false,
+      "closed_at": "2026-12-26 13:45"
     }
   ]
 }
