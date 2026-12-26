@@ -403,5 +403,16 @@
   "7jsxZTjXyVzE2w8MSkbiwEAKU9hsaxGNz3pyM6JKGr9X": {
     "banned": true,
     "banned_until": 1798866318.0834484
+  },
+  "3khjzx9KE5qzC2DnAt6m8peNk5gH8aCEYy2cDbyy2iYu": {
+    "label": "Whale_FlyTrader",
+    "wins": 1,
+    "roi_pct": 589.4,
+    "max_hit_pct": 589.4,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798268714.7720094,
+    "banned": false,
+    "added_at": "2026-12-26 09:05"
   }
 }
