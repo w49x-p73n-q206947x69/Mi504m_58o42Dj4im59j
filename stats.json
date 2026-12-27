@@ -379,6 +379,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-27 00:35"
+    },
+    {
+      "symbol": "UASF",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 4.622e-05,
+      "exit": 4.702e-05,
+      "invested_usd": 10.0,
+      "net_usd": -0.03,
+      "net_pct": -0.27,
+      "outcome": "breakeven",
+      "is_partial": false,
+      "closed_at": "2026-12-27 16:50"
     }
   ]
 }
