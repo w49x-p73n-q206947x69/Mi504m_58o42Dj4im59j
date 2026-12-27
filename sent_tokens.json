@@ -1,9 +1,4 @@
 {
-  "AHAsanvQ4MmWPKdTpiY3rCRPU7JejMfC3SFeqZCAtech": {
-    "symbol": "INFR",
-    "price": 0.0001256,
-    "timestamp": 1798298282.8090537
-  },
   "5aXKxK2JM4cezktAzzwu6oSL1BtivLyJa1byCSeFfork": {
     "symbol": "FORK",
     "price": 0.0001269,
@@ -13,5 +8,10 @@
     "symbol": "UASF",
     "price": 4.622e-05,
     "timestamp": 1798382176.246872
+  },
+  "2egvfkeDNvEShcRkRCyWitcm7eR5pRxJaarHyyXRperc": {
+    "symbol": "PERC",
+    "price": 0.0001013,
+    "timestamp": 1798392097.5475824
   }
 }
