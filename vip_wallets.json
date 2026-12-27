@@ -410,5 +410,16 @@
     "last_active": 1798341027.4944766,
     "banned": false,
     "added_at": "2026-12-27 05:11"
+  },
+  "H2AaVFjSTNdsjuGzeXtBRmPe9h677JGPDEcXg2wnm1os": {
+    "label": "Whale_TORRES",
+    "wins": 1,
+    "roi_pct": 129.7,
+    "max_hit_pct": 129.7,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798343116.1176462,
+    "banned": false,
+    "added_at": "2026-12-27 05:45"
   }
 }
