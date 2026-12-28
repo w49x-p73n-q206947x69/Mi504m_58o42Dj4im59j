@@ -13,5 +13,10 @@
     "symbol": "PERC",
     "price": 8.478e-05,
     "timestamp": 1798413805.7761815
+  },
+  "DfjXPZWHhYem1Rd7FZgPxKkrU9YDjEpsyXDMHC8buEEE": {
+    "symbol": "SUST",
+    "price": 3.12e-05,
+    "timestamp": 1798439554.186907
   }
 }
