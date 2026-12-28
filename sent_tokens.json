@@ -1,14 +1,4 @@
 {
-  "5aXKxK2JM4cezktAzzwu6oSL1BtivLyJa1byCSeFfork": {
-    "symbol": "FORK",
-    "price": 0.0001269,
-    "timestamp": 1798379473.858906
-  },
-  "BxTE4rUXAZa57ku6Kid4MYAh1YpgSyRZGoTiQsEsuasf": {
-    "symbol": "UASF",
-    "price": 4.622e-05,
-    "timestamp": 1798382176.246872
-  },
   "2egvfkeDNvEShcRkRCyWitcm7eR5pRxJaarHyyXRperc": {
     "symbol": "PERC",
     "price": 8.478e-05,
@@ -18,5 +8,10 @@
     "symbol": "SUST",
     "price": 3.12e-05,
     "timestamp": 1798439554.186907
+  },
+  "ALJkae914uHWkhYpNakWU9FUdxJGzEwVd2zGJyqk4iMS": {
+    "symbol": "GEMBER",
+    "price": 5.868e-05,
+    "timestamp": 1798478483.068465
   }
 }
