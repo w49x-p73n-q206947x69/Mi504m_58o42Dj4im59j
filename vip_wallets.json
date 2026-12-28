@@ -428,5 +428,16 @@
   "HnJJJBkdjMUwF4BS4krQUDDQgLo1AGDHW19ju8yqy3yD": {
     "banned": true,
     "banned_until": 1799063419.577532
+  },
+  "2rYJx9gkWBFgAtyybz8YJXCba17ATBo9AbJJZVvD3jx8": {
+    "label": "Whale_reCash",
+    "wins": 1,
+    "roi_pct": 43.3,
+    "max_hit_pct": 116.3,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798471824.3536563,
+    "banned": false,
+    "added_at": "2026-12-28 17:30"
   }
 }
