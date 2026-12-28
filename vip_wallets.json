@@ -394,5 +394,16 @@
   "7Y473pQsbfyooqWuZ88iTTv3MVh4cFLsJKBbPdavQFNm": {
     "banned": true,
     "banned_until": 1799031624.6073256
+  },
+  "2LJ7e9rdgQuvXB45fxuksJ1vbJgTziSwUXrpScRKm2er": {
+    "label": "Whale_NORA",
+    "wins": 1,
+    "roi_pct": 106.1,
+    "max_hit_pct": 106.1,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798439716.3490014,
+    "banned": false,
+    "added_at": "2026-12-28 08:35"
   }
 }
