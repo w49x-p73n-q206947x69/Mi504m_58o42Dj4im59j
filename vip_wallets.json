@@ -405,5 +405,16 @@
     "last_active": 1798439716.3490014,
     "banned": false,
     "added_at": "2026-12-28 08:35"
+  },
+  "2rwgcgC5vUKrBxmRhBUzy4a4YVRiDofFAaaD4ok5RZcE": {
+    "label": "Whale_TROLLCLAWD",
+    "wins": 1,
+    "roi_pct": 356.4,
+    "max_hit_pct": 356.4,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798442122.8941002,
+    "banned": false,
+    "added_at": "2026-12-28 09:15"
   }
 }
