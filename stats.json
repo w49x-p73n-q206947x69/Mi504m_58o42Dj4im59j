@@ -444,6 +444,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-28 09:25"
+    },
+    {
+      "symbol": "PERC",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 8.478e-05,
+      "exit": 5.108e-05,
+      "invested_usd": 5.0,
+      "net_usd": -2.09,
+      "net_pct": -41.75,
+      "outcome": "loss",
+      "is_partial": false,
+      "closed_at": "2026-12-28 13:45"
     }
   ]
 }
