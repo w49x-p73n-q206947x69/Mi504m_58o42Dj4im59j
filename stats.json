@@ -457,6 +457,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-28 13:45"
+    },
+    {
+      "symbol": "ASC",
+      "dex": "METEORA",
+      "strategy": "BALANCED_GEM",
+      "entry": 0.0002163,
+      "exit": 0.0001581,
+      "invested_usd": 10.0,
+      "net_usd": -2.89,
+      "net_pct": -28.91,
+      "outcome": "loss",
+      "is_partial": false,
+      "closed_at": "2026-12-28 20:05"
     }
   ]
 }
