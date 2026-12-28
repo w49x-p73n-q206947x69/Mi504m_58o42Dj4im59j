@@ -470,6 +470,19 @@
       "outcome": "loss",
       "is_partial": false,
       "closed_at": "2026-12-28 20:05"
+    },
+    {
+      "symbol": "GEMBER",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 5.868e-05,
+      "exit": 3.692e-05,
+      "invested_usd": 10.0,
+      "net_usd": -3.91,
+      "net_pct": -39.08,
+      "outcome": "loss",
+      "is_partial": false,
+      "closed_at": "2026-12-28 23:50"
     }
   ]
 }
