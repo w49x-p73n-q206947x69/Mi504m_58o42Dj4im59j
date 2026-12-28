@@ -431,6 +431,19 @@
       "outcome": "win",
       "is_partial": true,
       "closed_at": "2026-12-28 01:35"
+    },
+    {
+      "symbol": "SUST",
+      "dex": "RAYDIUM",
+      "strategy": "BALANCED_GEM",
+      "entry": 3.12e-05,
+      "exit": 1.855e-05,
+      "invested_usd": 10.0,
+      "net_usd": -4.25,
+      "net_pct": -42.54,
+      "outcome": "loss",
+      "is_partial": false,
+      "closed_at": "2026-12-28 09:25"
     }
   ]
 }
