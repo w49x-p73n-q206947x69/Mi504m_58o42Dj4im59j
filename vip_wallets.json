@@ -414,5 +414,16 @@
     "last_active": 1798573818.1522315,
     "banned": false,
     "added_at": "2026-12-29 21:50"
+  },
+  "5F3jPv9tXMvBxGw946fG7NJe2B9Soxc7sZKzPSnLZveD": {
+    "label": "Whale_2028",
+    "wins": 1,
+    "roi_pct": 83.6,
+    "max_hit_pct": 83.6,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798576222.2392843,
+    "banned": false,
+    "added_at": "2026-12-29 22:31"
   }
 }
