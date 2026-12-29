@@ -67,17 +67,6 @@
     "banned": true,
     "banned_until": 1798729521.1641607
   },
-  "728HdT6ME7V8xYqiKzXurEefKeZWFRNHtMmge3gddgGG": {
-    "label": "Whale_PUDGE",
-    "wins": 1,
-    "roi_pct": 50.6,
-    "max_hit_pct": 50.6,
-    "manual": false,
-    "consecutive_losses": 1,
-    "last_active": 1798126536.4154217,
-    "banned": false,
-    "added_at": "2026-12-24 17:35"
-  },
   "H641QgmctKopK1f9UxEkggL1Cu7xgmy5JpQRwYDNWtkn": {
     "banned": true,
     "banned_until": 1798743918.6466184
