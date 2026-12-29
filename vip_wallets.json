@@ -435,5 +435,16 @@
     "last_active": 1798471824.3536563,
     "banned": false,
     "added_at": "2026-12-28 17:30"
+  },
+  "7W4gTBJicg64yVtabPBp8GNheAaNwi2n2V9kqJD1s3rW": {
+    "label": "Whale_XCOL",
+    "wins": 1,
+    "roi_pct": 80.7,
+    "max_hit_pct": 80.7,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798504391.3425481,
+    "banned": false,
+    "added_at": "2026-12-29 02:34"
   }
 }
