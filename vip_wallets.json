@@ -1,8 +1,4 @@
 {
-  "71q4RfJpRHbFBMyVGKbYZ19QAzPkHPsKPjZLir6thjFj": {
-    "banned": true,
-    "banned_until": 1798572641.3301399
-  },
   "mATtYiy3Cn1Bihg3aMaWDzWsWN33txxtnhDyJcFFiWZ": {
     "banned": true,
     "banned_until": 1798586422.1163921
@@ -403,5 +399,9 @@
     "last_active": 1798507826.6757095,
     "banned": false,
     "added_at": "2026-12-29 03:31"
+  },
+  "DXchjnWf8Z7mLTYWNwK6vdAaTN9zV4HcQnu9grfkRPsw": {
+    "banned": true,
+    "banned_until": 1799177718.763009
   }
 }
