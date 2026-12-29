@@ -457,5 +457,16 @@
     "last_active": 1798505433.6893072,
     "banned": false,
     "added_at": "2026-12-29 02:51"
+  },
+  "AU7DS9kmSSDjzygF7hshXU44wSWAUB4mA4KEud4sDb7g": {
+    "label": "Whale_PQC",
+    "wins": 1,
+    "roi_pct": 338.4,
+    "max_hit_pct": 338.4,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798507826.6757095,
+    "banned": false,
+    "added_at": "2026-12-29 03:31"
   }
 }
