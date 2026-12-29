@@ -403,5 +403,16 @@
   "DXchjnWf8Z7mLTYWNwK6vdAaTN9zV4HcQnu9grfkRPsw": {
     "banned": true,
     "banned_until": 1799177718.763009
+  },
+  "GWTCEZpfNvApAtePBZAbY3WMPL8AUDahxeMFUgHnWmrr": {
+    "label": "Whale_2028",
+    "wins": 1,
+    "roi_pct": 53.4,
+    "max_hit_pct": 67.8,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798573818.1522315,
+    "banned": false,
+    "added_at": "2026-12-29 21:50"
   }
 }
