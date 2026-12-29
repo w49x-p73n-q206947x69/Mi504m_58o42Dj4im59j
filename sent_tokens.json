@@ -1,14 +1,4 @@
 {
-  "2egvfkeDNvEShcRkRCyWitcm7eR5pRxJaarHyyXRperc": {
-    "symbol": "PERC",
-    "price": 8.478e-05,
-    "timestamp": 1798413805.7761815
-  },
-  "DfjXPZWHhYem1Rd7FZgPxKkrU9YDjEpsyXDMHC8buEEE": {
-    "symbol": "SUST",
-    "price": 3.12e-05,
-    "timestamp": 1798439554.186907
-  },
   "ALJkae914uHWkhYpNakWU9FUdxJGzEwVd2zGJyqk4iMS": {
     "symbol": "GEMBER",
     "price": 5.868e-05,
@@ -18,5 +8,10 @@
     "symbol": "ASC",
     "price": 0.0002163,
     "timestamp": 1798479711.7789068
+  },
+  "8EMvv5vb2eaTbPVpj5BGVyhQwdqe5eoyCSHGkEkNbond": {
+    "symbol": "BOPZOP",
+    "price": 4.366e-05,
+    "timestamp": 1798563419.4289193
   }
 }
