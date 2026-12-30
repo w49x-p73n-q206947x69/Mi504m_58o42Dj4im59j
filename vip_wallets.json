@@ -59,17 +59,6 @@
     "banned": true,
     "banned_until": 1798804216.2094505
   },
-  "GPAR4xSLEfpVN2e1bj55xM3b7utBL984CELgSicEdiy": {
-    "label": "Whale_SKYNETCAT",
-    "wins": 1,
-    "roi_pct": 105.7,
-    "max_hit_pct": 105.7,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1798238716.3113577,
-    "banned": false,
-    "added_at": "2026-12-26 00:45"
-  },
   "GpMDMbFbL7bohBHysaYZjSmCmXEumTRyiDMrDk9X5uHa": {
     "label": "Whale_2027",
     "wins": 1,
