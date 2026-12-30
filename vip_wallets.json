@@ -1,8 +1,4 @@
 {
-  "CZ5VZ4nSk3Qev4H5KWoTiTwqGZ2S9oUgGBRP2oscYF6N": {
-    "banned": true,
-    "banned_until": 1798608917.7322254
-  },
   "Fzh54fCsuKiwaDWppRddp2jyV3T8qP3qDGH7F6DouMqX": {
     "banned": true,
     "banned_until": 1798614021.97195
@@ -50,17 +46,6 @@
   "HbNS4pnGKP5JZPpff3nFQPsWidazbpTTjMHibTA4JaCR": {
     "banned": true,
     "banned_until": 1798780820.1799102
-  },
-  "ArnJ3mRXtY2Nz1ciGNBNo4t6goHEk8kkTdZpjPuNaxoH": {
-    "label": "Whale_67MAS",
-    "wins": 1,
-    "roi_pct": 159.8,
-    "max_hit_pct": 159.8,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1798176922.8036587,
-    "banned": false,
-    "added_at": "2026-12-25 07:35"
   },
   "HroHoPbestQrejFxNUr1iiJC6cBnmypo5d8A8pi8YFB": {
     "banned": true,
