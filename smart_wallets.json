@@ -8,6 +8,13 @@
       "$250"
     ]
   },
+  "4oFkqkrGYZGhuUA5sY6AT1Z3kNdXt2byfnK8QqKPD5RU": {
+    "wins": 1,
+    "last_seen": 1798604421.7716944,
+    "tokens": [
+      "MAX"
+    ]
+  },
   "GWTCEZpfNvApAtePBZAbY3WMPL8AUDahxeMFUgHnWmrr": {
     "wins": 1,
     "last_seen": 1798572918.763009,
@@ -550,13 +557,6 @@
   "GsuLhBfhYxrZ8qSRn8msh5Lgi1fW4r7h7LBoWjdV55UV": {
     "wins": 1,
     "last_seen": 1798027519.8629951,
-    "tokens": [
-      "ROKKO"
-    ]
-  },
-  "8a73puq93Gi9m6abTUWDCZxVfKMMwtzUj9CwMFdSc1KG": {
-    "wins": 1,
-    "last_seen": 1798027222.4047198,
     "tokens": [
       "ROKKO"
     ]
