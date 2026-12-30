@@ -402,5 +402,16 @@
   "3eFe3j32x21jhNrnxnFktYR2aYx4nTVpGpaHjHgmmD6U": {
     "banned": true,
     "banned_until": 1799217321.6476333
+  },
+  "2JW7hnXAzr1g9GFMhxAZovsyCZhkp57Ve4NiFPLYYEYE": {
+    "label": "Whale_DOF",
+    "wins": 1,
+    "roi_pct": 44.8,
+    "max_hit_pct": 55.2,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798613115.9326131,
+    "banned": false,
+    "added_at": "2026-12-30 08:45"
   }
 }
