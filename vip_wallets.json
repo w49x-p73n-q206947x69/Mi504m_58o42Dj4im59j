@@ -1,8 +1,4 @@
 {
-  "H641QgmctKopK1f9UxEkggL1Cu7xgmy5JpQRwYDNWtkn": {
-    "banned": true,
-    "banned_until": 1798743918.6466184
-  },
   "DdQrYJnphQw2npXv9JHwRYw2vXkDt78vNmRN2i3qxiUf": {
     "banned": true,
     "banned_until": 1798752619.159432
@@ -276,5 +272,9 @@
   "5azRbmN2Kve1BrybL76Qu9LiYjsi8Gyh6pnAJbqxw2gh": {
     "banned": true,
     "banned_until": 1799316619.978739
+  },
+  "7BuczdZe9oAHt2vjBUz7LiR1mq2cRnu2TB4DqiasSeP7": {
+    "banned": true,
+    "banned_until": 1799349014.648305
   }
 }
