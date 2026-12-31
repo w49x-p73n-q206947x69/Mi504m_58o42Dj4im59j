@@ -67,17 +67,6 @@
     "banned": true,
     "banned_until": 1798929026.852138
   },
-  "AEXgH2mZsFadjsV1cdHWjU8GGHrS5SVKMcfW3CK2u4qo": {
-    "label": "Whale_ZAPP",
-    "wins": 1,
-    "roi_pct": 118.4,
-    "max_hit_pct": 118.4,
-    "manual": false,
-    "consecutive_losses": 0,
-    "last_active": 1798326620.8813396,
-    "banned": false,
-    "added_at": "2026-12-27 01:10"
-  },
   "Gg8tPopdDoxaPjEx8uYA2QSppo5zudo3wFSeYVQEwtyJ": {
     "label": "Whale_TORRES",
     "wins": 1,
