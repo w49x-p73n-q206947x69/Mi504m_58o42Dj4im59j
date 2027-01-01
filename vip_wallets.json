@@ -215,5 +215,16 @@
     "last_active": 1798783517.57576,
     "banned": false,
     "added_at": "2027-01-01 08:05"
+  },
+  "5xZBpq2mMZHmsFNdTRkbM8sgFvB8FzmC1ZixGjJc5KDa": {
+    "label": "Whale_NEMOTRON",
+    "wins": 1,
+    "roi_pct": 192.1,
+    "max_hit_pct": 192.1,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798833016.3476062,
+    "banned": false,
+    "added_at": "2027-01-01 21:50"
   }
 }
