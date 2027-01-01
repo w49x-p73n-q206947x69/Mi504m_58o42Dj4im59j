@@ -939,7 +939,9 @@
     "source_wallets": [],
     "status": "open",
     "source": "auto_radar",
-    "alerted": [],
+    "alerted": [
+      "be_armed"
+    ],
     "opened_at": "2027-01-01 23:11"
   }
 ]
