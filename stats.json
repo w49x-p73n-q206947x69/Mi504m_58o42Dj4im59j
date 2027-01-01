@@ -509,6 +509,19 @@
       "outcome": "win",
       "is_partial": false,
       "closed_at": "2027-01-01 10:20"
+    },
+    {
+      "symbol": "Ξ (الهدف 1)",
+      "dex": "METEORA",
+      "strategy": "BALANCED_GEM",
+      "entry": 4.309e-05,
+      "exit": 8.813e-05,
+      "invested_usd": 5.0,
+      "net_usd": 5.13,
+      "net_pct": 102.53,
+      "outcome": "win",
+      "is_partial": true,
+      "closed_at": "2027-01-01 23:35"
     }
   ]
 }
