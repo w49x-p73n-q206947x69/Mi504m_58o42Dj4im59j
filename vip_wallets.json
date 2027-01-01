@@ -228,5 +228,16 @@
   "56RqXK1oW14qGcxapKBRLGTVJ1s4VU2H2Ak2G3mGJRSh": {
     "banned": true,
     "banned_until": 1799356534.3224072
+  },
+  "C6Dxa14K2unyD6e2fkQuKWpSBT1rjuKdoxyooJiepEHN": {
+    "label": "Whale_$1",
+    "wins": 1,
+    "roi_pct": 56.4,
+    "max_hit_pct": 56.4,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798783517.57576,
+    "banned": false,
+    "added_at": "2027-01-01 08:05"
   }
 }
