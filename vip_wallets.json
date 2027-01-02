@@ -211,5 +211,16 @@
     "last_active": 1798833016.3476062,
     "banned": false,
     "added_at": "2027-01-01 21:50"
+  },
+  "6bdkfmZsgGb8sDDheZXLrRNT2TgsVSB3wVNhA43B7QfE": {
+    "label": "Whale_SOMM",
+    "wins": 1,
+    "roi_pct": 203.9,
+    "max_hit_pct": 203.9,
+    "manual": false,
+    "consecutive_losses": 0,
+    "last_active": 1798851931.5163395,
+    "banned": false,
+    "added_at": "2027-01-02 03:05"
   }
 }
